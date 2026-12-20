@@ -1,0 +1,344 @@
+---
+import GuideLayout from "../layouts/GuideLayout.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+
+const toc = [
+  ["install", "01", "Quick start"],
+  ["frameworks", "02", "Frameworks"],
+  ["exports", "03", "Tree-shaking"],
+  ["theming", "04", "Theming"],
+  ["architecture", "05", "Architecture"],
+] as const;
+
+const cssExports = [
+  ["@polyzero/ui/css", "All layers in order."],
+  ["@polyzero/ui/tokens.css", "Themes, tokens, font variables, :not(:defined) guards."],
+  [
+    "@polyzero/ui/primitives.css",
+    "Buttons, inputs, cards, tables, alerts, meters, nav.",
+  ],
+  [
+    "@polyzero/ui/borders.css",
+    "Optional stone rails, wood rails, cloud panel, stepped edges.",
+  ],
+  ["@polyzero/ui/dither.css", "Bayer dither backgrounds and motion utilities."],
+];
+
+const browserSupport = [
+  ["CSS @layer", "Chrome 99+, Safari 15.4+, Firefox 97+"],
+  ["light-dark()", "Chrome 123+, Safari 17.5+, Firefox 120+"],
+  ["color-mix()", "Chrome 111+, Safari 16.2+, Firefox 113+"],
+  ["Native <dialog>", "Chrome 37+, Safari 15.4+, Firefox 98+"],
+  ["ElementInternals", "Chrome 77+, Safari 16.4+, Firefox 98+"],
+  ["Baseline", "Chrome/Edge 123+, Safari 17.5+, Firefox 120+"],
+];
+
+const installCmd = `bun add @polyzero/ui
+# or
+npm install @polyzero/ui`;
+
+const fullImport = `import "@polyzero/ui/css";
+import "@polyzero/ui";`;
+
+const selectiveImport = `import "@polyzero/ui/tokens.css";
+import "@polyzero/ui/primitives.css";
+import "@polyzero/ui/components/dialog";
+import "@polyzero/ui/components/combobox";`;
+
+const htmlSetup = `<!doctype html>
+<html lang="en" data-px-theme="cloud">
+  <head>
+    <link rel="stylesheet" href="/node_modules/@polyzero/ui/src/styles/pxui.css" />
+  </head>
+  <body>
+    <button class="px-btn" data-variant="primary">Save</button>
+    <script type="module" src="/node_modules/@polyzero/ui/src/index.js"></script>
+  </body>
+</html>`;
+
+const astroSetup = `---
+import "@polyzero/ui/css";
+---
+<html lang="en" data-px-theme="cloud">
+  <body>
+    <slot />
+    <script>
+      import "@polyzero/ui";
+    </script>
+  </body>
+</html>`;
+
+const svelteSetup = `<script>
+  import { onMount } from "svelte";
+  import "@polyzero/ui/css";
+
+  onMount(() => {
+    import("@polyzero/ui");
+  });
+</script>
+
+<px-combobox multiple name="stack" placeholder="Pick tools...">
+  <option value="svelte">Svelte 5</option>
+  <option value="astro">Astro</option>
+</px-combobox>`;
+
+const reactSetup = `import { useEffect } from "react";
+import "@polyzero/ui/css";
+
+export function App() {
+  useEffect(() => {
+    import("@polyzero/ui");
+  }, []);
+
+  return (
+    <button className="px-btn" data-variant="primary">
+      Save
+    </button>
+  );
+}`;
+
+const vueSetup = `// vite.config.ts
+import vue from "@vitejs/plugin-vue";
+
+export default {
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag.startsWith("px-"),
+        },
+      },
+    }),
+  ],
+};`;
+
+const themeSnippet = `<html lang="en" data-px-theme="stone" data-px-mode="dark">
+
+<section data-px-theme="wood" data-px-mode="light">
+  <button class="px-btn" data-variant="accent">Amber</button>
+</section>`;
+---
+
+<GuideLayout
+  title="Docs"
+  description="Installation guide, framework setup, and technical architecture for pxui."
+  heading="Installation & architecture"
+  lead="pxui is a zero-dependency UI kit built on CSS tokens, native HTML, and Web Components. This page covers install, framework setup, tree-shaking, and technical details."
+  tocTitle="Docs"
+  toc={toc}
+>
+  <section id="install" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">01</span>
+      <h2>Quick start</h2>
+    </div>
+    <p>
+      Install the package, then import the stylesheet and element registry once.
+    </p>
+    <CodeBlock code={installCmd} label="Shell" />
+    <CodeBlock code={fullImport} label="JS / TS" />
+    <p class="px-muted docs-note">
+      Fonts are optional and fall back to system monospace. Self-host{" "}
+      <code>Silkscreen</code>, <code>Departure Mono</code>, and{" "}
+      <code>IBM Plex Mono</code> to match this site.
+    </p>
+  </section>
+
+  <section id="frameworks" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">02</span>
+      <h2>Frameworks</h2>
+    </div>
+    <p>
+      TypeScript types ship in <code>types/index.d.ts</code> with tag and custom
+      event augmentations.
+    </p>
+    <px-tabs value="html" label="Framework setup">
+      <button slot="tab" data-value="html">
+        HTML
+      </button>
+      <button slot="tab" data-value="astro">
+        Astro
+      </button>
+      <button slot="tab" data-value="svelte">
+        Svelte
+      </button>
+      <button slot="tab" data-value="react">
+        React
+      </button>
+      <button slot="tab" data-value="vue">
+        Vue
+      </button>
+
+      <div slot="panel" class="docs-tab-panel">
+        <CodeBlock code={htmlSetup} label="index.html" />
+      </div>
+      <div slot="panel" class="docs-tab-panel">
+        <CodeBlock code={astroSetup} label="Layout.astro" />
+      </div>
+      <div slot="panel" class="docs-tab-panel">
+        <CodeBlock code={svelteSetup} label="Component.svelte" />
+      </div>
+      <div slot="panel" class="docs-tab-panel">
+        <CodeBlock code={reactSetup} label="App.tsx" />
+      </div>
+      <div slot="panel" class="docs-tab-panel">
+        <CodeBlock code={vueSetup} label="vite.config.ts" />
+      </div>
+    </px-tabs>
+  </section>
+
+  <section id="exports" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">03</span>
+      <h2>Tree-shaking</h2>
+    </div>
+    <p>
+      Import only the CSS layers and components you need. Each component subpath
+      registers its own custom element in the browser.
+    </p>
+    <CodeBlock code={selectiveImport} label="Selective imports" />
+
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table px-table-compact">
+        <thead>
+          <tr>
+            <th>Stylesheet</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cssExports.map(([exp, desc]) => (
+            <tr>
+              <td>
+                <code>{exp}</code>
+              </td>
+              <td>{desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="px-muted docs-note">
+      Individual Web Components live under{" "}
+      <code>@polyzero/ui/components/&lt;name&gt;</code> (for example <code>dialog</code>
+      , <code>combobox</code>, <code>select</code>, <code>tabs</code>, and{" "}
+      <code>toast</code>). See <a href="/components">Components</a> for the full
+      list.
+    </p>
+  </section>
+
+  <section id="theming" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">04</span>
+      <h2>Theming</h2>
+    </div>
+    <p>
+      Four themes (<code>base</code>, <code>cloud</code>, <code>stone</code>,{" "}
+      <code>wood</code>) adapt to light and dark mode via{" "}
+      <code>light-dark()</code>. Scope them globally or per container.
+    </p>
+    <CodeBlock code={themeSnippet} label="HTML" />
+    <p class="px-muted docs-note">
+      For tokens, color palettes, typography scale, and spacing rules, see{" "}
+      <a href="/system">System</a>.
+    </p>
+  </section>
+
+  <section id="architecture" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">05</span>
+      <h2>Architecture</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="docs-card">
+        <strong>Zero runtime dependencies</strong>
+        <p>
+          Plain CSS and vanilla ES2022 Web Components. No framework runtime or
+          icon pack is bundled.
+        </p>
+      </div>
+      <div class="docs-card">
+        <strong>CSS cascade layers</strong>
+        <p>
+          Declared as{" "}
+          <code>
+            pxui.tokens, pxui.base, pxui.borders, pxui.dither, pxui.primitives
+          </code>{" "}
+          so unlayered app CSS overrides cleanly.
+        </p>
+      </div>
+      <div class="docs-card">
+        <strong>Native platform APIs</strong>
+        <p>
+          Native <code>&lt;dialog&gt;</code> top-layer overlays,{" "}
+          <code>ElementInternals</code> form controls, and Light DOM ARIA for{" "}
+          <code>px-tabs</code>.
+        </p>
+      </div>
+      <div class="docs-card">
+        <strong>SSR &amp; accessibility</strong>
+        <p>
+          Node/SSR-safe imports, <code>:not(:defined)</code> FOUC guards,
+          keyboard navigation, and <code>prefers-reduced-motion: reduce</code>.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="guide-subhead">Browser baseline</h3>
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table px-table-compact">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Support</th>
+          </tr>
+        </thead>
+        <tbody>
+          {browserSupport.map(([feature, support]) => (
+            <tr>
+              <td>
+                <code>{feature}</code>
+              </td>
+              <td>{support}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GuideLayout>
+
+<style>
+  .docs-note {
+    font-size: 0.84rem;
+  }
+
+  .docs-note a {
+    color: var(--px-fg);
+    text-underline-offset: 3px;
+  }
+
+  .docs-card {
+    background-color: var(--px-surface);
+    border: 1px solid var(--px-border);
+    padding: 18px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .docs-card strong {
+    font-family: var(--px-font-meta);
+    font-size: 0.82rem;
+    color: var(--px-fg);
+  }
+
+  .docs-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--px-fg-muted);
+  }
+</style>

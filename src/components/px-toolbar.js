@@ -1,0 +1,66 @@
+const BaseElement = typeof HTMLElement === 'undefined' ? class {} : HTMLElement;
+
+export class PxToolbar extends BaseElement {
+  #onKeyDown = (e) => {
+    const items = this.#items();
+    const idx = items.indexOf(e.target);
+    if (idx === -1 || !items.length) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % items.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + items.length) % items.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = items.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      items[idx].tabIndex = -1;
+      items[next].tabIndex = 0;
+      items[next].focus();
+    }
+  };
+
+  constructor() {
+    super();
+    if (typeof this.attachShadow !== 'function') return;
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `
+      <style>
+        :host {
+          display: inline-flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 4px;
+          padding: 4px;
+          background-color: var(--px-surface, #ffffff);
+          border: 1px solid var(--px-border, #d0dde5);
+        }
+      </style>
+      <slot></slot>
+    `;
+  }
+
+  connectedCallback() {
+    if (!this.hasAttribute('role')) this.setAttribute('role', 'toolbar');
+    this.#initTabIndex();
+    this.addEventListener('keydown', this.#onKeyDown);
+  }
+
+  disconnectedCallback() {
+    this.removeEventListener('keydown', this.#onKeyDown);
+  }
+
+  #items() {
+    return Array.from(this.querySelectorAll('button:not(:disabled), a[href], px-toggle:not([disabled])'));
+  }
+
+  #initTabIndex() {
+    this.#items().forEach((el, i) => { el.tabIndex = i === 0 ? 0 : -1; });
+  }
+}
+
+export function definePxToolbar(tagName = 'px-toolbar') {
+  if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
+    customElements.define(tagName, PxToolbar);
+  }
+}
+
+definePxToolbar();

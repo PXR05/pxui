@@ -1,0 +1,164 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import ExampleBlock from "../../components/ExampleBlock.astro";
+import PxDocIcon from "../../components/PxDocIcon.astro";
+import { CATALOG, type DocItem } from "../../data/catalog";
+
+export function getStaticPaths() {
+  return CATALOG.map((item, index) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      prev: CATALOG[index - 1] ?? null,
+      next: CATALOG[index + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  item: DocItem;
+  prev: DocItem | null;
+  next: DocItem | null;
+}
+
+const { item, prev, next } = Astro.props;
+---
+
+<DocsLayout
+  title={item.title}
+  description={item.summary}
+  activeSlug={item.slug}
+>
+  <header class="doc-header">
+    <div class="doc-title-row">
+      <h1 class="doc-title">{item.title}</h1>
+      <span class="px-badge" data-tone="accent">
+        {item.kind === "Web Component"
+          ? "WC"
+          : item.kind === "CSS Primitive"
+            ? "CSS"
+            : "Base"}
+      </span>
+    </div>
+    <p class="px-muted doc-summary">{item.summary}</p>
+  </header>
+
+  <div class="doc-examples">
+    {item.examples.map((ex) => (
+      <ExampleBlock
+        title={ex.title}
+        description={ex.description}
+        preview={ex.preview}
+        code={ex.code}
+        defaultOpen={ex.defaultOpen}
+      />
+    ))}
+  </div>
+
+  <section class="doc-api">
+    <h2 class="doc-api-title">Api reference</h2>
+    <div class="px-table-wrap doc-api-wrap">
+      <table class="px-table px-table-compact">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Kind</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {item.api.map(([name, kind, desc]) => (
+            <tr>
+              <td>
+                <code>{name}</code>
+              </td>
+              <td>{kind}</td>
+              <td>{desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="pager">
+    {prev ? (
+      <a class="px-btn" href={`/components/${prev.slug}`}>
+        <PxDocIcon name="arrow-left" size={14} />
+        <span>{prev.title}</span>
+      </a>
+    ) : (
+      <span />
+    )}
+    {next ? (
+      <a class="px-btn" href={`/components/${next.slug}`}>
+        <span>{next.title}</span>
+        <PxDocIcon name="arrow-right" size={14} />
+      </a>
+    ) : (
+      <span />
+    )}
+  </div>
+</DocsLayout>
+
+<style>
+  .doc-header {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--px-border);
+  }
+
+  .doc-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .doc-title {
+    margin: 0;
+    font-family: var(--px-font-display);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.08;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .doc-summary {
+    margin: 0;
+    max-width: 64ch;
+    font-size: 0.96rem;
+  }
+
+  .doc-examples {
+    display: grid;
+    gap: 28px;
+  }
+
+  .doc-api {
+    display: grid;
+    gap: 12px;
+  }
+
+  .doc-api-title {
+    margin: 0;
+    font-family: var(--px-font-display);
+    font-size: 1.15rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--px-border);
+    color: var(--px-fg);
+  }
+
+  .doc-api-wrap {
+    border: 1px solid var(--px-border);
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--px-border);
+  }
+</style>

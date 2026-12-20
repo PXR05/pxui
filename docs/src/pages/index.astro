@@ -1,0 +1,1363 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PxDocIcon from "../components/PxDocIcon.astro";
+---
+
+<BaseLayout title="Zero-Dependency Pixel UI Kit">
+  <main class="container">
+    <section class="hero">
+      <h1>Pixel UI components.</h1>
+      <p class="hero-copy">
+        CSS tokens, native HTML primitives, and Web Components. Zero
+        dependencies. Four themes in light and dark.
+      </p>
+      <div class="row hero-actions">
+        <a
+          href="/components"
+          class="px-btn"
+          data-variant="primary"
+          data-size="lg"
+        >
+          Components →
+        </a>
+        <a
+          href="/docs"
+          class="px-btn"
+          data-variant="outline"
+          data-size="lg"
+        >
+          Install
+        </a>
+      </div>
+    </section>
+
+    <section class="showcase-grid mock-app" aria-label="Release console showcase">
+      <div class="shell-chrome">
+        <div class="row">
+          <div class="shell-dots" aria-hidden="true">
+            <span class="shell-dot shell-dot-danger"></span>
+            <span class="shell-dot shell-dot-warn"></span>
+            <span class="shell-dot shell-dot-ok"></span>
+          </div>
+          <span class="px-meta shell-title">
+            app.example.dev — Release Console
+          </span>
+        </div>
+        <span class="px-meta px-muted s-meta-xs">v0.4.2 · staging</span>
+      </div>
+
+      <div class="shell-frame">
+        <aside class="shell-sidebar" aria-label="Console navigation">
+          <div class="shell-brand">
+            <strong class="px-display">Workspace</strong>
+            <span class="px-badge">v0.4</span>
+          </div>
+
+          <nav class="shell-nav" aria-label="Console sections">
+            <button
+              type="button"
+              class="shell-nav-item"
+              data-view="overview"
+              aria-current="page"
+            >
+              <span>Overview</span>
+            </button>
+            <button type="button" class="shell-nav-item" data-view="notes">
+              <span>Release notes</span>
+            </button>
+            <button type="button" class="shell-nav-item" data-view="reviewers">
+              <span>Reviewers</span>
+              <span class="shell-nav-count">9</span>
+            </button>
+            <button type="button" class="shell-nav-item" data-view="deploy">
+              <span>Deploy &amp; workers</span>
+            </button>
+            <button type="button" class="shell-nav-item" data-view="runbook">
+              <span>Runbook</span>
+            </button>
+          </nav>
+
+          <div class="shell-sidebar-foot">
+            <button
+              type="button"
+              class="px-btn"
+              data-variant="outline"
+              data-size="sm"
+              data-open="s-wood-dialog"
+            >
+              Ship's log
+            </button>
+            <button
+              type="button"
+              class="px-btn"
+              data-variant="ghost"
+              data-size="sm"
+              data-toast-tone="warning"
+            >
+              Ping on-call
+            </button>
+          </div>
+        </aside>
+
+        <div class="shell-content">
+          <header class="mock-topbar">
+            <div class="row">
+              <nav class="px-breadcrumb" aria-label="Release path">
+                <span>workspace</span>
+                <span>/</span>
+                <span>web</span>
+                <span>/</span>
+                <span id="s-crumb-page">Overview</span>
+              </nav>
+              <span class="px-badge" data-tone="accent">Staging</span>
+            </div>
+
+            <div class="row">
+              <div class="px-avatar-group">
+                <span class="px-avatar" data-size="sm">U1</span>
+                <span class="px-avatar" data-size="sm">U2</span>
+                <span class="px-avatar" data-size="sm">U3</span>
+              </div>
+              <px-tooltip text="Revert to v0.4.1" placement="top">
+                <button
+                  type="button"
+                  class="px-btn"
+                  data-variant="danger"
+                  data-size="sm"
+                  data-open="s-alert"
+                >
+                  Rollback
+                </button>
+              </px-tooltip>
+              <button
+                type="button"
+                class="px-btn"
+                data-variant="primary"
+                data-size="sm"
+                data-toast-tone="success"
+              >
+                Ship v0.4.2
+              </button>
+              <px-dropdown align="end">
+                <button
+                  slot="trigger"
+                  type="button"
+                  class="px-btn"
+                  data-variant="outline"
+                  data-size="sm"
+                >
+                  <span>Actions</span>
+                  <PxDocIcon name="chevron-down" size={14} />
+                </button>
+                <button slot="item" data-value="Export CSV">Export CSV</button>
+                <button slot="item" data-value="Copy invite link">
+                  Copy invite link
+                </button>
+                <button slot="item" data-value="Audit log">Audit log</button>
+              </px-dropdown>
+            </div>
+          </header>
+
+          <div class="s-dither-bar px-dither-25" aria-hidden="true"></div>
+
+          <div class="shell-pages">
+            <section class="shell-page" data-page-view="overview">
+              <div class="px-steps">
+                <div class="px-step" data-done>
+                  <span>Test</span>
+                  <span>✓</span>
+                </div>
+                <div class="px-step" aria-current="step">
+                  <span>Build</span>
+                </div>
+                <div class="px-step">
+                  <span>Publish</span>
+                </div>
+              </div>
+
+              <div class="px-alert s-alert" data-tone="success">
+                41 static routes verified. Zero regressions.
+              </div>
+
+              <div class="page-grid-2">
+                <article class="px-card s-card">
+                  <div class="px-card-header">
+                    <span>Build telemetry</span>
+                    <span class="px-meta px-muted s-meta-xs">v0.4.2</span>
+                  </div>
+                  <div class="px-card-body s-stack">
+                    <div class="s-field">
+                      <div class="row-between">
+                        <span class="px-label">Bundle upload</span>
+                        <span class="px-meta px-muted s-meta-xs">78%</span>
+                      </div>
+                      <progress
+                        class="px-progress"
+                        value="78"
+                        max="100"
+                      ></progress>
+                    </div>
+                    <div class="s-field">
+                      <div class="row-between">
+                        <span class="px-label">Cache hit rate</span>
+                        <span class="px-meta px-muted s-meta-xs">84%</span>
+                      </div>
+                      <meter
+                        class="px-meter"
+                        min="0"
+                        max="100"
+                        low="33"
+                        high="66"
+                        optimum="80"
+                        value="84"
+                      ></meter>
+                    </div>
+                  </div>
+                  <div class="px-card-footer s-footer-between">
+                    <button
+                      type="button"
+                      class="px-btn"
+                      data-variant="ghost"
+                      data-size="sm"
+                      data-goto="deploy"
+                    >
+                      Configure workers →
+                    </button>
+                  </div>
+                </article>
+
+                <article class="px-card s-card">
+                  <div class="px-card-header">
+                    <span>Build output</span>
+                  </div>
+                  <div class="px-card-body s-stack">
+                    <px-collapsible open>
+                      <button
+                        slot="trigger"
+                        type="button"
+                        class="px-btn"
+                        data-variant="outline"
+                        data-size="sm"
+                      >
+                        Build log
+                      </button>
+                      <div class="px-scroll-area s-log">
+                        <div>11:50:17 [types] Generated 108ms</div>
+                        <div>11:50:18 [vite] built client in 364ms</div>
+                        <div>11:50:18 [build] /components/dialog/index.html</div>
+                        <div>11:50:18 [build] /components/themes/index.html</div>
+                        <div>11:50:19 [build] /system/index.html</div>
+                        <div>11:50:19 [build] 41 page(s) built in 1.64s</div>
+                      </div>
+                    </px-collapsible>
+                  </div>
+                  <div class="px-card-footer">
+                    <button
+                      type="button"
+                      class="px-btn"
+                      data-variant="outline"
+                      data-size="sm"
+                      data-goto="notes"
+                    >
+                      Edit notes
+                    </button>
+                    <button
+                      type="button"
+                      class="px-btn"
+                      data-variant="primary"
+                      data-size="sm"
+                      data-goto="reviewers"
+                    >
+                      Reviewers
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="shell-page" data-page-view="notes" hidden>
+              <article class="px-card s-card">
+                <div class="px-card-header">
+                  <div class="row">
+                    <span>Release notes</span>
+                    <span class="px-badge">Draft</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="outline"
+                    data-size="sm"
+                    data-open="s-drawer"
+                  >
+                    Inspect
+                  </button>
+                </div>
+                <div class="px-card-body s-stack">
+                  <px-toolbar aria-label="Formatting">
+                    <px-toggle value="bold" pressed>B</px-toggle>
+                    <px-toggle value="italic">I</px-toggle>
+                    <px-toggle-group type="single">
+                      <px-toggle value="left" pressed aria-label="Align left">
+                        <PxDocIcon name="text-align-left" size={14} />
+                      </px-toggle>
+                      <px-toggle value="center" aria-label="Align center">
+                        <PxDocIcon name="text-align-center" size={14} />
+                      </px-toggle>
+                      <px-toggle value="right" aria-label="Align right">
+                        <PxDocIcon name="text-align-right" size={14} />
+                      </px-toggle>
+                    </px-toggle-group>
+                    <px-popover placement="bottom">
+                      <px-tooltip
+                        slot="trigger"
+                        text="Insert block"
+                        placement="top"
+                      >
+                        <button
+                          type="button"
+                          class="px-btn"
+                          data-variant="outline"
+                          data-size="sm"
+                          aria-label="Insert block"
+                        >
+                          +
+                        </button>
+                      </px-tooltip>
+                      <div class="s-popover-list">
+                        <span class="px-meta">Quick blocks</span>
+                        <code>/callout</code>
+                        <code>/table</code>
+                        <code>/code</code>
+                      </div>
+                    </px-popover>
+                  </px-toolbar>
+
+                  <px-tabs value="write" label="Note editor">
+                    <button slot="tab" data-value="write">Write</button>
+                    <button slot="tab" data-value="preview">Preview</button>
+                    <div slot="panel" class="s-tab-panel">
+                      <textarea
+                        class="px-textarea s-textarea"
+                        rows="6"
+                        aria-label="Release note markdown"
+                      ># v0.4.2 Highlights
+- Darker midnight cloud &amp; cabin wood palettes
+- Opt-in pixel wood frame for px-dialog
+- Cleaner native input resets</textarea>
+                    </div>
+                    <div slot="panel" class="s-tab-panel s-stack">
+                      <div class="px-dither-dots s-preview-banner">
+                        <strong class="px-display">v0.4.2 Highlights</strong>
+                      </div>
+                      <p class="s-preview-copy">
+                        Refined dark-mode contrast, added the timber dialog
+                        frame, and removed default browser input chrome.
+                      </p>
+                      <div class="row">
+                        <span class="px-badge" data-tone="accent">UI</span>
+                        <span class="px-badge" data-tone="success">CSS</span>
+                      </div>
+                    </div>
+                  </px-tabs>
+                </div>
+                <div class="px-card-footer">
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="ghost"
+                    data-size="sm"
+                  >
+                    Discard
+                  </button>
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-toast-tone="info"
+                  >
+                    Publish notes
+                  </button>
+                </div>
+              </article>
+            </section>
+
+            <section class="shell-page" data-page-view="reviewers" hidden>
+              <article class="px-card s-card">
+                <div class="px-card-header">
+                  <span>Reviewers</span>
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-open="s-dialog"
+                  >
+                    Invite
+                  </button>
+                </div>
+                <div class="px-card-body s-stack">
+                  <input
+                    id="s-team-filter"
+                    type="search"
+                    class="px-input s-filter-input"
+                    placeholder="Filter members..."
+                    aria-label="Filter members"
+                  />
+
+                  <px-context-menu>
+                    <div class="px-table-wrap">
+                      <table class="px-table px-table-compact">
+                        <thead>
+                          <tr>
+                            <th>Member</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr data-member-row="user-01 owner active">
+                            <td>user-01</td>
+                            <td>Owner</td>
+                            <td>
+                              <span class="px-badge" data-tone="success">
+                                Active
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-02 design away">
+                            <td>user-02</td>
+                            <td>Design</td>
+                            <td>
+                              <span class="px-badge" data-tone="warning">
+                                Away
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-03 infra offline">
+                            <td>user-03</td>
+                            <td>Infra</td>
+                            <td>
+                              <span class="px-badge" data-tone="danger">
+                                Offline
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-04 qa active" hidden>
+                            <td>user-04</td>
+                            <td>QA</td>
+                            <td>
+                              <span class="px-badge" data-tone="success">
+                                Active
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-05 backend active" hidden>
+                            <td>user-05</td>
+                            <td>Backend</td>
+                            <td>
+                              <span class="px-badge" data-tone="success">
+                                Active
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-06 frontend away" hidden>
+                            <td>user-06</td>
+                            <td>Frontend</td>
+                            <td>
+                              <span class="px-badge" data-tone="warning">
+                                Away
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-07 release active" hidden>
+                            <td>user-07</td>
+                            <td>Release</td>
+                            <td>
+                              <span class="px-badge" data-tone="success">
+                                Active
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-08 security offline" hidden>
+                            <td>user-08</td>
+                            <td>Security</td>
+                            <td>
+                              <span class="px-badge" data-tone="danger">
+                                Offline
+                              </span>
+                            </td>
+                          </tr>
+                          <tr data-member-row="user-09 docs away" hidden>
+                            <td>user-09</td>
+                            <td>Docs</td>
+                            <td>
+                              <span class="px-badge" data-tone="warning">
+                                Away
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <button slot="item" data-value="Edit role">Edit role</button>
+                    <button slot="item" data-value="Send message">
+                      Send message
+                    </button>
+                    <button slot="item" data-value="Revoke access">
+                      Revoke access
+                    </button>
+                  </px-context-menu>
+                  <div class="px-meta px-muted s-hint">
+                    Right-click any row for actions.
+                  </div>
+                </div>
+                <div class="px-card-footer s-footer-between">
+                  <nav
+                    id="s-team-pagination"
+                    class="px-pagination"
+                    aria-label="Team pages"
+                  >
+                    <button
+                      type="button"
+                      data-page="prev"
+                      aria-label="Previous page"
+                      disabled
+                    >
+                      ←
+                    </button>
+                    <button type="button" data-page="1" aria-current="page">
+                      1
+                    </button>
+                    <button type="button" data-page="2">2</button>
+                    <button type="button" data-page="3">3</button>
+                    <button
+                      type="button"
+                      data-page="next"
+                      aria-label="Next page"
+                    >
+                      →
+                    </button>
+                  </nav>
+                  <span id="s-team-count" class="px-meta px-muted s-meta-xs">
+                    1–3 of 9
+                  </span>
+                </div>
+              </article>
+            </section>
+
+            <section class="shell-page" data-page-view="deploy" hidden>
+              <div class="page-grid-2">
+                <article class="px-card s-card">
+                  <div class="px-card-header">
+                    <span>Deploy settings</span>
+                  </div>
+                  <div class="px-card-body s-stack">
+                    <div class="px-field">
+                      <label class="px-label" for="s-domain">Domain</label>
+                      <div class="px-input-group">
+                        <span class="px-input-addon">https://</span>
+                        <input
+                          id="s-domain"
+                          class="px-input"
+                          value="app.example.dev"
+                        />
+                      </div>
+                    </div>
+                    <div class="px-field">
+                      <label class="px-label">Region</label>
+                      <px-select value="us" label="Region">
+                        <option value="us">us-east</option>
+                        <option value="eu">eu-west</option>
+                        <option value="ap">ap-south</option>
+                      </px-select>
+                    </div>
+                    <div class="px-field">
+                      <label class="px-label">Build target</label>
+                      <px-combobox
+                        value="astro"
+                        placeholder="Filter target..."
+                        label="Build target"
+                      >
+                        <option value="astro">Astro</option>
+                        <option value="svelte">Svelte</option>
+                        <option value="react">React</option>
+                        <option value="vue">Vue</option>
+                        <option value="html">Plain HTML</option>
+                      </px-combobox>
+                    </div>
+                    <hr class="px-separator" />
+                    <label class="px-check">
+                      <input class="px-checkbox" type="checkbox" checked />
+                      Enable preview URLs on PRs
+                    </label>
+                  </div>
+                  <div class="px-card-footer">
+                    <button
+                      type="button"
+                      class="px-btn"
+                      data-variant="ghost"
+                      data-size="sm"
+                    >
+                      Reset
+                    </button>
+                    <button
+                      type="button"
+                      class="px-btn"
+                      data-variant="primary"
+                      data-size="sm"
+                      data-toast-tone="success"
+                    >
+                      Save settings
+                    </button>
+                  </div>
+                </article>
+
+                <article class="px-card s-card">
+                  <div class="px-card-header">
+                    <span>Build workers</span>
+                  </div>
+                  <div class="px-card-body s-stack">
+                    <px-switch checked>Incremental cache</px-switch>
+                    <px-switch>Strict typecheck</px-switch>
+                    <div class="px-field">
+                      <label class="px-label">Parallel workers</label>
+                      <px-number-field
+                        value="4"
+                        min="1"
+                        max="16"
+                        step="1"
+                        label="Parallel workers"
+                      ></px-number-field>
+                    </div>
+                    <div class="px-field">
+                      <div class="row-between">
+                        <label class="px-label" for="s-cpu">CPU budget</label>
+                        <span id="s-cpu-val" class="px-meta px-muted s-meta-xs">
+                          68%
+                        </span>
+                      </div>
+                      <input
+                        id="s-cpu"
+                        class="px-range"
+                        type="range"
+                        min="10"
+                        max="100"
+                        value="68"
+                      />
+                    </div>
+                    <div class="px-separator-label">RUNNER TIER</div>
+                    <label class="px-radio-card">
+                      <input
+                        class="px-radio"
+                        type="radio"
+                        name="s-profile"
+                        checked
+                      />
+                      <span>
+                        <span class="px-radio-card-title">Standard</span>
+                        <span class="px-radio-card-desc">
+                          Shared 4-core runners for routine builds.
+                        </span>
+                      </span>
+                    </label>
+                    <label class="px-radio-card">
+                      <input class="px-radio" type="radio" name="s-profile" />
+                      <span>
+                        <span class="px-radio-card-title">Dedicated</span>
+                        <span class="px-radio-card-desc">
+                          Isolated nodes for fast release pipelines.
+                        </span>
+                      </span>
+                    </label>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="shell-page" data-page-view="runbook" hidden>
+              <article class="px-card s-card">
+                <div class="px-card-header">
+                  <span>Release runbook</span>
+                  <span class="px-badge">v0.4.2</span>
+                </div>
+                <div class="px-card-body">
+                  <px-accordion exclusive>
+                    <details class="px-details" open>
+                      <summary>Pre-flight checks</summary>
+                      <div class="px-details-body">
+                        Verify all 41 static routes build cleanly and smoke-test
+                        staging before promoting.
+                      </div>
+                    </details>
+                    <details class="px-details">
+                      <summary>Rollback procedure</summary>
+                      <div class="px-details-body">
+                        Use Rollback in the top bar to revert production back to{" "}
+                        <code>v0.4.1</code>.
+                      </div>
+                    </details>
+                    <details class="px-details">
+                      <summary>Post-deploy sign-off</summary>
+                      <div class="px-details-body">
+                        Confirm error rates stay nominal, publish the release
+                        note, and notify reviewers.
+                      </div>
+                    </details>
+                  </px-accordion>
+                </div>
+                <div class="px-card-footer">
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="outline"
+                    data-size="sm"
+                    data-open="s-wood-dialog"
+                  >
+                    Ship's log
+                  </button>
+                  <button
+                    type="button"
+                    class="px-btn"
+                    data-variant="ghost"
+                    data-size="sm"
+                    data-toast-tone="warning"
+                  >
+                    Ping on-call
+                  </button>
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <footer class="shell-statusbar">
+        <span class="px-meta px-muted s-meta-xs">Branch: main · 4f8a2c</span>
+        <span class="px-meta px-muted s-meta-xs">
+          4 workers ready · us-east
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <px-dialog id="s-dialog" label="Invite teammate" size="sm">
+    <span slot="title">Invite teammate</span>
+    <div class="s-stack">
+      <div class="px-field">
+        <label class="px-label" for="s-invite-email">Email</label>
+        <input
+          id="s-invite-email"
+          type="email"
+          class="px-input"
+          placeholder="user@example.dev"
+        />
+      </div>
+      <div class="px-field">
+        <label class="px-label">Role</label>
+        <px-select value="member" label="Invite role">
+          <option value="owner">Owner</option>
+          <option value="member">Member</option>
+          <option value="viewer">Viewer</option>
+        </px-select>
+      </div>
+    </div>
+    <div slot="footer" class="row overlay-footer">
+      <button type="button" class="px-btn" data-close-parent>Cancel</button>
+      <button
+        type="button"
+        class="px-btn"
+        data-variant="primary"
+        data-close-parent
+        data-toast-tone="success"
+      >
+        Send invite
+      </button>
+    </div>
+  </px-dialog>
+
+  <px-alert-dialog id="s-alert" label="Confirm rollback">
+    <span slot="title">Rollback to v0.4.1?</span>
+    <p class="overlay-copy-plain">
+      This reverts production from <code>v0.4.2</code> back to{" "}
+      <code>v0.4.1</code>. Escape and backdrop dismissal are disabled.
+    </p>
+    <div slot="footer">
+      <button type="button" class="px-btn" data-close-parent>Cancel</button>
+      <button
+        type="button"
+        class="px-btn"
+        data-variant="danger"
+        data-close-parent
+        data-toast-tone="warning"
+      >
+        Rollback
+      </button>
+    </div>
+  </px-alert-dialog>
+
+  <px-drawer id="s-drawer" side="right" label="Note inspector">
+    <span slot="title">Note inspector</span>
+    <div class="s-stack overlay-copy">
+      <div class="row-between">
+        <span class="px-muted">Status</span>
+        <span class="px-badge">Draft</span>
+      </div>
+      <div class="row-between">
+        <span class="px-muted">Word count</span>
+        <span class="px-meta">24 words</span>
+      </div>
+      <div class="row-between">
+        <span class="px-muted">Target branch</span>
+        <code>main</code>
+      </div>
+    </div>
+    <div slot="footer" class="row overlay-footer">
+      <button
+        type="button"
+        class="px-btn"
+        data-variant="primary"
+        data-close-parent
+      >
+        Done
+      </button>
+    </div>
+  </px-drawer>
+
+  <px-dialog
+    id="s-wood-dialog"
+    frame="wood"
+    label="Ship's log v0.4.2"
+    size="sm"
+  >
+    <span slot="title">Ship's log · v0.4.2</span>
+    <p class="overlay-copy">
+      All 41 routes verified on staging. Ready to promote once on-call signs
+      off.
+    </p>
+    <div slot="footer" class="row overlay-footer">
+      <button
+        type="button"
+        class="px-btn"
+        data-variant="primary"
+        data-close-parent
+      >
+        Close
+      </button>
+    </div>
+  </px-dialog>
+
+  <script>
+    const VIEW_LABELS: Record<string, string> = {
+      overview: "Overview",
+      notes: "Release notes",
+      reviewers: "Reviewers",
+      deploy: "Deploy & workers",
+      runbook: "Runbook",
+    };
+
+    const crumbPage = document.getElementById("s-crumb-page");
+    const navButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-view]"),
+    );
+    const pageViews = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-page-view]"),
+    );
+
+    function setView(view: string) {
+      if (!VIEW_LABELS[view]) return;
+      for (const page of pageViews) {
+        page.hidden = page.dataset.pageView !== view;
+      }
+      for (const btn of navButtons) {
+        if (btn.dataset.view === view) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      }
+      if (crumbPage) crumbPage.textContent = VIEW_LABELS[view];
+    }
+
+    for (const btn of navButtons) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.view) setView(btn.dataset.view);
+      });
+    }
+
+    for (const btn of document.querySelectorAll<HTMLElement>("[data-goto]")) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.goto) setView(btn.dataset.goto);
+      });
+    }
+
+    const PAGE_SIZE = 3;
+    let currentPage = 1;
+    const teamFilter = document.getElementById(
+      "s-team-filter",
+    ) as HTMLInputElement | null;
+    const teamPagination = document.getElementById("s-team-pagination");
+    const teamCount = document.getElementById("s-team-count");
+    const allRows = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-member-row]"),
+    );
+
+    function renderTeam() {
+      const q = teamFilter?.value.trim().toLowerCase() || "";
+      const filtered = allRows.filter(
+        (row) => !q || (row.dataset.memberRow || "").includes(q),
+      );
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = Math.min(start + PAGE_SIZE, filtered.length);
+      const visible = new Set(filtered.slice(start, end));
+
+      for (const row of allRows) {
+        row.hidden = !visible.has(row);
+      }
+
+      if (teamCount) {
+        teamCount.textContent =
+          filtered.length === 0
+            ? "0 of 0"
+            : `${start + 1}–${end} of ${filtered.length}`;
+      }
+
+      if (teamPagination) {
+        for (const btn of teamPagination.querySelectorAll<HTMLButtonElement>(
+          "button[data-page]",
+        )) {
+          const val = btn.dataset.page || "";
+          if (val === "prev") {
+            btn.disabled = currentPage <= 1;
+          } else if (val === "next") {
+            btn.disabled = currentPage >= totalPages;
+          } else {
+            const pageNum = Number(val);
+            btn.disabled = pageNum > totalPages;
+            if (pageNum === currentPage) {
+              btn.setAttribute("aria-current", "page");
+            } else {
+              btn.removeAttribute("aria-current");
+            }
+          }
+        }
+      }
+    }
+
+    teamPagination?.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+        "button[data-page]",
+      );
+      if (!btn || btn.disabled) return;
+      const val = btn.dataset.page;
+      if (val === "prev") currentPage--;
+      else if (val === "next") currentPage++;
+      else currentPage = Number(val) || 1;
+      renderTeam();
+    });
+
+    const onFilter = () => {
+      currentPage = 1;
+      renderTeam();
+    };
+    teamFilter?.addEventListener("input", onFilter);
+    teamFilter?.addEventListener("search", onFilter);
+    renderTeam();
+
+    const cpu = document.getElementById("s-cpu") as HTMLInputElement | null;
+    const cpuVal = document.getElementById("s-cpu-val");
+    cpu?.addEventListener("input", () => {
+      if (cpuVal) cpuVal.textContent = `${cpu.value}%`;
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 72px 0 48px;
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--px-font-display);
+    font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+
+  .hero-copy {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--px-fg-muted);
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  /* App Shell */
+  .mock-app {
+    margin-bottom: 64px;
+    border: 2px solid var(--px-border-strong);
+    background-color: var(--px-bg);
+    max-width: 100%;
+  }
+
+  .shell-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background-color: var(--px-surface-2);
+    border-bottom: 1px solid var(--px-border);
+  }
+
+  .shell-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .shell-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+  }
+
+  .shell-dot-danger {
+    background-color: var(--px-danger);
+  }
+
+  .shell-dot-warn {
+    background-color: var(--px-warning);
+  }
+
+  .shell-dot-ok {
+    background-color: var(--px-success);
+  }
+
+  .shell-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--px-fg);
+  }
+
+  .shell-frame {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .shell-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 12px;
+    background-color: var(--px-surface);
+    border-right: 1px solid var(--px-border);
+    min-width: 0;
+  }
+
+  .shell-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px 10px;
+    border-bottom: 1px solid var(--px-border);
+    font-size: 0.88rem;
+  }
+
+  .shell-nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  .shell-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    font-family: var(--px-font-meta);
+    font-size: 0.74rem;
+    color: var(--px-fg-muted);
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .shell-nav-item:hover {
+    background-color: var(--px-surface-2);
+    color: var(--px-fg);
+  }
+
+  .shell-nav-item[aria-current="page"] {
+    background-color: var(--px-surface-2);
+    color: var(--px-fg);
+    font-weight: 700;
+    border-left: 3px solid var(--px-accent);
+    padding-left: 7px;
+  }
+
+  .shell-nav-count {
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    background-color: var(--px-bg);
+    color: var(--px-fg-muted);
+  }
+
+  .shell-sidebar-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--px-border);
+    display: grid;
+    gap: 6px;
+  }
+
+  .shell-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .shell-pages {
+    padding: 16px;
+    min-width: 0;
+    min-height: 440px;
+  }
+
+  .shell-page {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    align-content: start;
+  }
+
+  .shell-page[hidden] {
+    display: none;
+  }
+
+  .page-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+  }
+
+  @media (max-width: 820px) {
+    .page-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .shell-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 14px;
+    background-color: var(--px-surface-2);
+    border-top: 1px solid var(--px-border);
+  }
+
+  .mock-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: var(--px-surface);
+  }
+
+  @media (max-width: 960px) {
+    .shell-frame {
+      grid-template-columns: 1fr;
+    }
+
+    .shell-sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--px-border);
+      gap: 10px;
+    }
+
+    .shell-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shell-nav-item {
+      width: auto;
+    }
+
+    .shell-nav-item[aria-current="page"] {
+      border-left: 0;
+      border-bottom: 2px solid var(--px-accent);
+      padding-left: 10px;
+    }
+
+    .shell-sidebar-foot {
+      margin-top: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .shell-pages {
+      min-height: 0;
+    }
+  }
+
+  /* Overflow guards for primitives and custom elements */
+  .mock-app :global(.px-card-header),
+  .mock-app :global(.px-card-footer),
+  .mock-app :global(.px-pagination) {
+    flex-wrap: wrap;
+  }
+
+  .mock-app :global(.px-pagination button:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .mock-app :global(.px-steps) {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  }
+
+  .mock-app :global(px-context-menu),
+  .mock-app :global(px-tabs),
+  .mock-app :global(px-select),
+  .mock-app :global(px-combobox),
+  .mock-app :global(px-number-field),
+  .mock-app :global(px-accordion),
+  .mock-app :global(px-collapsible) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .mock-app :global(px-toolbar) {
+    max-width: 100%;
+  }
+
+  .s-card {
+    border: 1px solid var(--px-border);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .s-stack {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .s-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .s-footer-between {
+    justify-content: space-between;
+  }
+
+  .s-dither-bar {
+    height: 6px;
+    border-top: 1px solid var(--px-border);
+    border-bottom: 1px solid var(--px-border);
+  }
+
+  .s-log {
+    margin-top: 8px;
+    max-height: 150px;
+    padding: 8px 10px;
+    background-color: var(--px-surface-input);
+    border: 1px solid var(--px-border);
+    font-family: var(--px-font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--px-fg-muted);
+  }
+
+  .s-textarea {
+    min-height: 132px;
+    font-size: 0.84rem;
+  }
+
+  .s-popover-list {
+    display: grid;
+    gap: 4px;
+    font-size: 0.78rem;
+    min-width: 120px;
+  }
+
+  .s-preview-banner {
+    padding: 12px;
+    border: 1px solid var(--px-border);
+    font-size: 0.9rem;
+  }
+
+  .s-preview-copy {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--px-fg-muted);
+  }
+
+  .s-filter-input {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .s-hint {
+    font-size: 0.7rem;
+  }
+
+  .s-meta-xs {
+    font-size: 0.72rem;
+  }
+
+  .s-alert {
+    font-size: 0.8rem;
+  }
+
+  .s-tab-panel {
+    padding: 10px 0 0;
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  .overlay-copy {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  .overlay-copy-plain {
+    margin: 0;
+  }
+
+  .overlay-footer {
+    justify-content: flex-end;
+  }
+</style>

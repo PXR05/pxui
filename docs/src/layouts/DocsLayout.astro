@@ -1,0 +1,171 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { CATEGORIES, CATALOG } from '../data/catalog';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeSlug?: string;
+}
+const { title, description, activeSlug = '' } = Astro.props;
+---
+<BaseLayout title={title} description={description} bodyClass="docs-page" activeSlug={activeSlug}>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Component navigation">
+      {CATEGORIES.map((category) => {
+        const items = CATALOG.filter((item) => item.category === category);
+        return (
+          <div class="docs-group">
+            <div class="docs-group-title">{category}</div>
+            {items.map((item) => (
+              <a
+                href={`/components/${item.slug}`}
+                class="docs-link"
+                aria-current={item.slug === activeSlug ? 'page' : undefined}
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        );
+      })}
+    </aside>
+    <script is:inline>
+      (() => {
+        const el = document.getElementById('docs-sidebar');
+        if (!el) return;
+        try {
+          const saved = sessionStorage.getItem('pxui-sidebar-scroll');
+          if (saved !== null) {
+            el.scrollTop = Number(saved) || 0;
+          } else {
+            const active = el.querySelector('[aria-current="page"]');
+            if (active) active.scrollIntoView({ block: 'center' });
+          }
+          el.addEventListener('scroll', () => {
+            sessionStorage.setItem('pxui-sidebar-scroll', String(el.scrollTop));
+          }, { passive: true });
+          window.addEventListener('beforeunload', () => {
+            sessionStorage.setItem('pxui-sidebar-scroll', String(el.scrollTop));
+          });
+        } catch {}
+      })();
+    </script>
+    <main class="docs-main">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-group {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--px-border);
+    display: grid;
+    gap: 3px;
+  }
+
+  .docs-group:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .docs-group-title {
+    font-family: var(--px-font-meta);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--px-fg);
+    padding: 0 8px 6px;
+  }
+
+  .docs-link {
+    padding: 5px 8px;
+    font-family: var(--px-font-meta);
+    font-size: 0.72rem;
+    color: var(--px-fg-muted);
+    text-decoration: none;
+    border-inline-start: 2px solid transparent;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .docs-link:hover {
+    color: var(--px-fg);
+    background-color: var(--px-surface-2);
+  }
+
+  .docs-link[aria-current="page"] {
+    color: var(--px-fg);
+    background-color: var(--px-surface-2);
+    border-inline-start-color: var(--px-accent);
+    font-weight: 700;
+  }
+
+  @media (min-width: 861px) {
+    :global(html:has(body.docs-page)),
+    :global(body.docs-page) {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    :global(body.docs-page) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .docs-shell {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 56px;
+      overflow: hidden;
+    }
+
+    .docs-sidebar {
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 36px 8px 64px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--px-border) transparent;
+    }
+
+    .docs-main {
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 36px 24px 96px 0;
+      display: grid;
+      gap: 40px;
+      min-width: 0;
+      align-content: start;
+      scrollbar-width: thin;
+      scrollbar-color: var(--px-border) transparent;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .docs-sidebar {
+      display: none;
+    }
+
+    .docs-shell {
+      display: block;
+      padding: 24px 16px 72px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .docs-main {
+      display: grid;
+      gap: 32px;
+      padding: 0;
+      min-width: 0;
+    }
+  }
+</style>

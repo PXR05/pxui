@@ -1,0 +1,87 @@
+@layer pxui.borders {
+  .px-stone-rails {
+    background: var(--px-stone-face);
+  }
+
+  @media (min-width: 640px) {
+    .px-stone-rails {
+      background: linear-gradient(
+        to right,
+        var(--px-stone-light) 0%,
+        var(--px-stone-light) 0.8333%,
+        var(--px-stone-mid) 0.8333%,
+        var(--px-stone-mid) 1.6667%,
+        var(--px-stone-face) 1.6667%,
+        var(--px-stone-face) 98.3333%,
+        var(--px-stone-dark) 98.3333%,
+        var(--px-stone-dark) 99.1667%,
+        var(--px-stone-deep) 99.1667%,
+        var(--px-stone-deep) 100%
+      );
+    }
+  }
+
+  .px-wood-rails {
+    background: var(--px-wood-face);
+  }
+
+  @media (min-width: 640px) {
+    .px-wood-rails {
+      background: linear-gradient(
+        to right,
+        var(--px-wood-light) 0%,
+        var(--px-wood-light) 0.8333%,
+        var(--px-wood-mid) 0.8333%,
+        var(--px-wood-mid) 1.6667%,
+        var(--px-wood-face) 1.6667%,
+        var(--px-wood-face) 98.3333%,
+        var(--px-wood-dark) 98.3333%,
+        var(--px-wood-dark) 99.1667%,
+        var(--px-wood-deep) 99.1667%,
+        var(--px-wood-deep) 100%
+      );
+    }
+  }
+
+  .px-cloud-panel {
+    background-color: var(--px-cloud-light);
+    color: var(--px-ink);
+    border-top: 2px solid #ffffff;
+    border-bottom: 4px solid var(--px-cloud-shadow);
+  }
+
+  .px-border-all {
+    border: 2px solid var(--px-border);
+  }
+
+  .px-border-top {
+    border-top: 2px solid var(--px-border);
+  }
+
+  .px-stepped-edge {
+    clip-path: polygon(
+      4px 0%,
+      calc(100% - 4px) 0%,
+      100% 4px,
+      100% calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      4px 100%,
+      0% calc(100% - 4px),
+      0% 4px
+    );
+  }
+
+  .px-blur-top {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+  }
+
+  .px-blur-bottom {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+  }
+}

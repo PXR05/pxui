@@ -1,0 +1,116 @@
+---
+import CodeBlock from './CodeBlock.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  preview: string;
+  code: string;
+  defaultOpen?: boolean;
+}
+const { title, description, preview, code, defaultOpen = false } = Astro.props;
+---
+<section class="example-block">
+  <div class="example-head">
+    <h3 class="example-title">{title}</h3>
+  </div>
+  {description && <p class="example-desc">{description}</p>}
+
+  <div class="example-card">
+    <div class="example-preview" set:html={preview} />
+    <CodeBlock code={code} label="Html" collapsible defaultOpen={defaultOpen} bordered={false} />
+  </div>
+</section>
+
+<style>
+  .example-block {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .example-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .example-title {
+    margin: 0;
+    font-family: var(--px-font-meta);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--px-fg);
+  }
+
+  .example-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--px-fg-muted);
+  }
+
+  .example-card {
+    background-color: var(--px-surface);
+    border: 1px solid var(--px-border);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .example-preview {
+    padding: 24px 20px;
+    display: grid;
+    gap: 14px;
+    align-items: start;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  @media (max-width: 640px) {
+    .example-preview {
+      padding: 16px;
+    }
+  }
+
+  .example-preview :global(.demo-narrow) { max-width: 280px; }
+  .example-preview :global(.demo-narrow-sm) { max-width: 240px; }
+  .example-preview :global(.demo-narrow-md) { max-width: 340px; }
+  .example-preview :global(.demo-narrow-lg) { max-width: 380px; }
+  .example-preview :global(.demo-stack) { display: grid; gap: 10px; }
+  .example-preview :global(.demo-stack-sm) { display: grid; gap: 8px; }
+  .example-preview :global(.demo-stack-md) { display: grid; gap: 12px; }
+  .example-preview :global(.demo-stack-lg) { display: grid; gap: 14px; }
+  .example-preview :global(.demo-p0) { margin: 0; }
+  .example-preview :global(.demo-mt) { margin-top: 8px; }
+  .example-preview :global(.demo-mt0) { margin-top: 0; }
+  .example-preview :global(.demo-mb0) { margin-bottom: 0; }
+  .example-preview :global(.demo-end) { justify-content: flex-end; }
+  .example-preview :global(.demo-meta-sm) { font-size: 0.74rem; }
+  .example-preview :global(.demo-panel) { padding: 14px; }
+  .example-preview :global(.demo-scroll) { height: 120px; padding: 12px; }
+  .example-preview :global(.demo-sep-row) { height: 24px; }
+  .example-preview :global(.demo-skel) { width: 180px; }
+  .example-preview :global(.demo-context-zone) {
+    padding: 28px;
+    background: var(--px-surface-2);
+    border: 1px dashed var(--px-border);
+    text-align: center;
+    font-family: var(--px-font-meta);
+    font-size: 0.76rem;
+  }
+  .example-preview :global(.demo-theme-tile) {
+    padding: 14px;
+    background: var(--px-bg);
+    color: var(--px-fg);
+    border: 1px solid var(--px-border);
+  }
+  .example-preview :global(.demo-dither-tile) {
+    height: 68px;
+    border: 1px solid var(--px-border);
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+  }
+</style>

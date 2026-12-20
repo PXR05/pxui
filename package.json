@@ -1,0 +1,110 @@
+{
+  "name": "@polyzero/ui",
+  "version": "0.1.0",
+  "description": "Pixel UI components built with CSS tokens, native HTML, and Web Components.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.pxr0.dev",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./css": "./src/styles/pxui.css",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./borders.css": "./src/styles/borders.css",
+    "./dither.css": "./src/styles/dither.css",
+    "./primitives.css": "./src/styles/primitives.css",
+    "./pixel-grid": {
+      "types": "./types/index.d.ts",
+      "import": "./src/utils/pixel-grid.js"
+    },
+    "./components/dialog": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-dialog.js"
+    },
+    "./components/alert-dialog": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-alert-dialog.js"
+    },
+    "./components/drawer": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-drawer.js"
+    },
+    "./components/tabs": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-tabs.js"
+    },
+    "./components/accordion": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-accordion.js"
+    },
+    "./components/collapsible": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-collapsible.js"
+    },
+    "./components/combobox": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-combobox.js"
+    },
+    "./components/select": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-select.js"
+    },
+    "./components/number-field": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-number-field.js"
+    },
+    "./components/switch": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-switch.js"
+    },
+    "./components/toggle": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-toggle.js"
+    },
+    "./components/toolbar": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-toolbar.js"
+    },
+    "./components/dropdown": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-dropdown.js"
+    },
+    "./components/context-menu": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-context-menu.js"
+    },
+    "./components/popover": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-popover.js"
+    },
+    "./components/tooltip": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-tooltip.js"
+    },
+    "./components/toast": {
+      "types": "./types/index.d.ts",
+      "import": "./src/components/px-toast.js"
+    }
+  },
+  "files": ["src", "types", "README.md", "LICENSE"],
+  "scripts": {
+    "dev": "bun run --cwd docs dev",
+    "build:docs": "bun run --cwd docs build",
+    "test": "node scripts/check.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": ["pixel-ui", "design-system", "web-components", "zero-dependency", "accessibility", "css"],
+  "sideEffects": ["*.css", "./src/index.js", "./src/components/*.js"],
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

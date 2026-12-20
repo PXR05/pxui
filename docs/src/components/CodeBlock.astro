@@ -1,0 +1,166 @@
+---
+import { Code } from "astro:components";
+import { createCssVariablesTheme } from "shiki";
+import PxDocIcon from "./PxDocIcon.astro";
+
+interface Props {
+  code: string;
+  label?: string;
+  lang?: string;
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+  bordered?: boolean;
+}
+
+const {
+  code,
+  label = "Html",
+  lang,
+  collapsible = false,
+  defaultOpen = true,
+  bordered = true,
+} = Astro.props;
+
+function inferLang(lbl: string): string {
+  const s = lbl.toLowerCase();
+  if (s.includes("astro")) return "astro";
+  if (s.includes("svelte")) return "svelte";
+  if (s.includes("tsx")) return "tsx";
+  if (s.includes("ts") || s.includes("js") || s.includes("entrypoint") || s.includes("imports")) return "ts";
+  if (s.includes("shell") || s.includes("bash") || s.includes("sh")) return "bash";
+  if (s.includes("css")) return "css";
+  return "html";
+}
+
+const resolvedLang = lang ?? inferLang(label);
+
+const pxuiTheme = createCssVariablesTheme({
+  name: "pxui-vars",
+  variablePrefix: "--px-shiki-",
+  variableDefaults: {},
+});
+
+const isOpen = collapsible ? defaultOpen : true;
+---
+<div class:list={["code-block", bordered && "code-block-bordered"]}>
+  <div class="code-block-bar">
+    <span class="code-block-label">{label}</span>
+    <div class="code-block-actions">
+      {collapsible && (
+        <button
+          type="button"
+          class="px-btn"
+          data-size="sm"
+          data-variant="ghost"
+          data-toggle-code
+          aria-expanded={String(isOpen)}
+        >
+          {isOpen ? "Hide Code" : "View Code"}
+        </button>
+      )}
+      <button type="button" class="px-btn" data-size="sm" data-copy-code>
+        <PxDocIcon name="copy" size={13} />
+        <span>Copy</span>
+      </button>
+    </div>
+  </div>
+  <div class="code-block-wrap" hidden={!isOpen}>
+    <Code code={code} lang={resolvedLang as any} theme={pxuiTheme} class="px-code" />
+  </div>
+</div>
+
+<style>
+  .code-block {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .code-block-bordered {
+    border: 1px solid var(--px-border);
+  }
+
+  .code-block-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background-color: var(--px-surface-2);
+    border-top: 1px solid var(--px-border);
+  }
+
+  .code-block-bordered .code-block-bar {
+    border-top: 0;
+  }
+
+  .code-block-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .code-block-label {
+    font-family: var(--px-font-meta);
+    font-size: 0.68rem;
+    color: var(--px-fg-muted);
+  }
+
+  .code-block-wrap {
+    --px-shiki-foreground: var(--px-fg);
+    --px-shiki-background: transparent;
+    --px-shiki-token-comment: var(--px-fg-muted);
+    --px-shiki-token-punctuation: var(--px-fg-muted);
+    --px-shiki-token-keyword: var(--px-accent);
+    --px-shiki-token-function: var(--px-accent-hover);
+    --px-shiki-token-constant: var(--px-warning);
+    --px-shiki-token-string: var(--px-success);
+    --px-shiki-token-string-expression: var(--px-success);
+    --px-shiki-token-parameter: var(--px-fg);
+    --px-shiki-token-link: var(--px-accent);
+    border-top: 1px solid var(--px-border);
+    background-color: var(--px-surface-input);
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  :global([data-px-theme="stone"]) .code-block-wrap {
+    --px-shiki-token-string: var(--px-warning);
+    --px-shiki-token-string-expression: var(--px-warning);
+    --px-shiki-token-constant: var(--px-danger);
+  }
+
+  :global([data-px-theme="wood"]) .code-block-wrap {
+    --px-shiki-token-constant: var(--px-danger);
+  }
+
+  :global([data-px-theme="base"]) .code-block-wrap {
+    --px-shiki-token-keyword: var(--px-fg);
+    --px-shiki-token-function: var(--px-fg);
+    --px-shiki-token-constant: var(--px-fg);
+    --px-shiki-token-string: var(--px-fg-muted);
+    --px-shiki-token-string-expression: var(--px-fg-muted);
+    --px-shiki-token-link: var(--px-fg);
+  }
+
+  .code-block-wrap :global(pre.astro-code) {
+    margin: 0;
+    padding: 14px 16px;
+    background-color: transparent !important;
+    font-family: var(--px-font-mono);
+    font-weight: 500;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  .code-block-wrap :global(pre.astro-code code) {
+    font-family: inherit;
+    background: transparent;
+    padding: 0;
+  }
+
+  .code-block-wrap[hidden] {
+    display: none;
+  }
+</style>

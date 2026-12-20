@@ -1,0 +1,138 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { CATEGORIES, CATALOG } from "../../data/catalog";
+---
+
+<DocsLayout
+  title="Components"
+  description="Browse all pxui primitives and Web Components."
+>
+  <div class="dir-header">
+    <h1 class="dir-title">Components</h1>
+    <p class="px-muted dir-lead">
+      HTML primitives and Web Components. Select one for examples and code.
+    </p>
+    <div class="dir-search-wrap">
+      <input
+        id="dir-search"
+        class="px-input"
+        type="search"
+        placeholder="Search..."
+        aria-label="Search components"
+      />
+    </div>
+  </div>
+
+  {CATEGORIES.map((category) => {
+    const items = CATALOG.filter((item) => item.category === category);
+    return (
+      <section class="dir-section" data-doc-section>
+        <h2 class="dir-cat">{category}</h2>
+        <div class="grid-3">
+          {items.map((item) => (
+            <a
+              href={`/components/${item.slug}`}
+              class="dir-card"
+              data-doc-card={`${item.title} ${item.slug} ${item.summary}`.toLowerCase()}
+            >
+              <div class="row-between">
+                <strong class="px-display dir-card-title">
+                  {item.title}
+                </strong>
+                <span class="px-badge">
+                  {item.kind === "Web Component"
+                    ? "WC"
+                    : item.kind === "CSS Primitive"
+                      ? "CSS"
+                      : "BASE"}
+                </span>
+              </div>
+              <span class="px-muted dir-card-desc">
+                {item.summary}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <p id="dir-empty" class="px-muted dir-empty" hidden>No matching components.</p>
+</DocsLayout>
+
+<style>
+  .dir-header {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--px-border);
+  }
+
+  .dir-title {
+    margin: 0;
+    font-family: var(--px-font-display);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.08;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .dir-lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.96rem;
+  }
+
+  .dir-search-wrap {
+    max-width: 340px;
+    margin-top: 6px;
+  }
+
+  .dir-section {
+    display: grid;
+    gap: 14px;
+  }
+
+  .dir-cat {
+    margin: 0;
+    font-family: var(--px-font-display);
+    font-size: 1.15rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--px-border);
+  }
+
+  .dir-card {
+    display: grid;
+    gap: 8px;
+    padding: 18px;
+    background-color: var(--px-surface);
+    border: 1px solid var(--px-border);
+    text-decoration: none;
+    color: var(--px-fg);
+    min-width: 0;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .dir-card:hover {
+    border-color: var(--px-accent);
+    background-color: color-mix(in srgb, var(--px-surface) 92%, var(--px-accent));
+  }
+
+  .dir-card-title {
+    font-size: 0.9rem;
+  }
+
+  .dir-card-desc {
+    font-size: 0.78rem;
+  }
+
+  .dir-card[hidden],
+  .dir-section[hidden],
+  .dir-empty[hidden] {
+    display: none;
+  }
+
+  .dir-empty {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>
