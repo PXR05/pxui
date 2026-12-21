@@ -5,6 +5,13 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://ui.pxr0.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PXR05/pxui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PXR05/pxui/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
