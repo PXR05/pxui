@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - name: Detect package version
         id: meta
@@ -53,13 +52,11 @@ jobs:
 
       - name: Build docs for verification
         if: steps.meta.outputs.should_release == 'true'
-        run: bun install --cwd docs --frozen-lockfile && bun run --cwd docs build
+        run: bun install --cwd docs && bun run --cwd docs build
 
       - name: Publish package to npm
         if: steps.meta.outputs.should_release == 'true'
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Tag and create GitHub Release
         if: steps.meta.outputs.should_release == 'true'
