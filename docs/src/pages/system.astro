@@ -106,673 +106,644 @@ import '@polyzero/ui';
   tocTitle="System"
   toc={chapters}
 >
-
-      <section id="principles" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">01</span>
-          <h2>Principles</h2>
-        </div>
+  <section id="principles" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">01</span>
+      <h2>Principles</h2>
+    </div>
+    <p>
+      Every component follows four constraints. Keeping them strict stops
+      individual controls from drifting and makes themes predictable across
+      light and dark modes.
+    </p>
+    <div class="grid-2">
+      <div class="sys-note">
+        <strong>Zero radius, zero shadow</strong>
         <p>
-          Every component follows four constraints. Keeping them strict stops
-          individual controls from drifting and makes themes predictable across
-          light and dark modes.
+          <code>border-radius: 0</code> and <code>box-shadow: none</code> are
+          enforced globally. Hard corners keep pixel art, borders, and
+          typography aligned on the same grid.
         </p>
-        <div class="grid-2">
-          <div class="sys-note">
-            <strong>Zero radius, zero shadow</strong>
-            <p>
-              <code>border-radius: 0</code> and <code>box-shadow: none</code>{" "}
-              are enforced globally. Hard corners keep pixel art, borders, and
-              typography aligned on the same grid.
-            </p>
-          </div>
-          <div class="sys-note">
-            <strong>Edge-to-edge hairline grid</strong>
-            <p>
-              No outer paddings—only inner cell padding. Elements adapt to cell
-              width and height (<code>min-height</code> + <code>stretch</code>),
-              and separation is handled by non-overlapping 1px borders (
-              <code>.px-grid</code>), surface contrast (<code>--px-bg</code> →{" "}
-              <code>--px-surface</code> → <code>--px-surface-2</code>), or
-              typography.
-            </p>
-          </div>
-          <div class="sys-note">
-            <strong>Native HTML first</strong>
-            <p>
-              Buttons, checkboxes, radios, sliders, meters, progress, and
-              disclosures stay native elements styled with classes. Custom
-              elements exist only when state or keyboard logic is required.
-            </p>
-          </div>
-          <div class="sys-note">
-            <strong>Zero runtime weight</strong>
-            <p>
-              No framework runtime, no icon package, no build step required for
-              consumers. Import the CSS and ES modules directly in Svelte,
-              React, Vue, Astro, or plain HTML.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="typography" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">02</span>
-          <h2>Typography</h2>
-        </div>
+      </div>
+      <div class="sys-note">
+        <strong>Edge-to-edge hairline grid</strong>
         <p>
-          Three monospace fonts split display, UI chrome, and reading text.
-          Departure Mono sits between Silkscreen and IBM Plex Mono so controls
-          still feel pixel-native without hurting legibility.
+          No outer paddings—only inner cell padding. Elements adapt to cell
+          width and height, and separation is handled by non-overlapping 1px
+          borders, surface contrast, or typography.
         </p>
-
-        <div class="px-table-wrap guide-table-wrap">
-          <table class="px-table">
-            <thead>
-              <tr>
-                <th>Role</th>
-                <th>Font</th>
-                <th>Size / LH</th>
-                <th>Sample</th>
-              </tr>
-            </thead>
-            <tbody>
-              {typeScale.map(
-                ([role, font, size, lh, _use, cls, sampleSize]) => (
-                  <tr>
-                    <td>
-                      <strong>{role}</strong>
-                    </td>
-                    <td>{font}</td>
-                    <td>
-                      <code>{size}</code> / {lh}
-                    </td>
-                    <td>
-                      <span
-                        class={cls}
-                        style={`font-size: ${sampleSize}; line-height: ${lh};`}
-                      >
-                        Aa 0123
-                      </span>
-                    </td>
-                  </tr>
-                ),
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sys-specimen-card">
-          <span class="px-meta px-muted sys-meta-sm">
-            Release note · Departure Mono
-          </span>
-          <h3 class="px-display sys-sample-heading">
-            Version 0.1.0
-          </h3>
-          <p class="sys-sample-body">
-            IBM Plex Mono carries paragraphs, table data, and form values.
-            Silkscreen anchors page titles. Departure Mono labels buttons, tabs,
-            badges, and navigation links.
-          </p>
-          <div class="row">
-            <button
-              type="button"
-              class="px-btn"
-              data-variant="primary"
-              data-size="sm"
-            >
-              Deploy
-            </button>
-            <button
-              type="button"
-              class="px-btn"
-              data-variant="outline"
-              data-size="sm"
-            >
-              Changelog
-            </button>
-            <span class="px-badge">Ready</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="color" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">03</span>
-          <h2>Color &amp; themes</h2>
-        </div>
+      </div>
+      <div class="sys-note">
+        <strong>Native HTML first</strong>
         <p>
-          Components never reference raw hex values. They read semantic tokens
-          bound via CSS <code>light-dark()</code>{" "}
-          with a <code>prefers-color-scheme</code> fallback. Switch the header
-          theme and mode controls to inspect every swatch below live.
+          Buttons, checkboxes, radios, sliders, meters, progress, and
+          disclosures stay native elements styled with classes. Custom elements
+          exist only when state or keyboard logic is required.
         </p>
+      </div>
+      <div class="sys-note">
+        <strong>Zero runtime weight</strong>
+        <p>
+          No framework runtime, no icon package, no build step required for
+          consumers. Import the CSS and ES modules directly in Svelte, React,
+          Vue, Astro, or plain HTML.
+        </p>
+      </div>
+    </div>
+  </section>
 
-        <div class="sys-color-groups">
-          {colorGroups.map(([group, toks]) => (
-            <div class="sys-color-group">
-              <div class="sys-subhead">{group}</div>
-              <div class="sys-swatch-row">
-                {toks.map((tok) => (
-                  <div class="sys-swatch">
-                    <div
-                      class="sys-swatch-fill"
-                      style={`background: var(${tok});`}
-                    ></div>
-                    <code>{tok}</code>
-                  </div>
-                ))}
-              </div>
-            </div>
+  <section id="typography" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">02</span>
+      <h2>Typography</h2>
+    </div>
+    <p>
+      Three monospace fonts split display, UI chrome, and reading text.
+      Departure Mono sits between Silkscreen and IBM Plex Mono so controls still
+      feel pixel-native without hurting legibility.
+    </p>
+
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Font</th>
+            <th>Size / LH</th>
+            <th>Sample</th>
+          </tr>
+        </thead>
+        <tbody>
+          {typeScale.map(([role, font, size, lh, _use, cls, sampleSize]) => (
+            <tr>
+              <td>
+                <strong>{role}</strong>
+              </td>
+              <td>{font}</td>
+              <td>
+                <code>{size}</code> / {lh}
+              </td>
+              <td>
+                <span
+                  class={cls}
+                  style={`font-size: ${sampleSize}; line-height: ${lh};`}
+                >
+                  Aa 0123
+                </span>
+              </td>
+            </tr>
           ))}
-        </div>
+        </tbody>
+      </table>
+    </div>
 
-        <p class="sys-p-mt">
-          Four themes ship out of the box, each supporting light and dark mode
-          on <code>&lt;html&gt;</code> or any scoped subtree:
-        </p>
-        <div class="grid-2">
-          <div class="sys-theme-card" data-px-theme="base" data-px-mode="light">
-            <div class="row-between">
-              <strong class="px-display">Base</strong>
-              <span class="px-meta px-muted">light · mono</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="outline"
-                data-size="sm"
-              >
-                Outline
-              </button>
-            </div>
-          </div>
-          <div class="sys-theme-card" data-px-theme="base" data-px-mode="dark">
-            <div class="row-between">
-              <strong class="px-display">Base</strong>
-              <span class="px-meta px-muted">dark · mono</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="outline"
-                data-size="sm"
-              >
-                Outline
-              </button>
-            </div>
-          </div>
-          <div
-            class="sys-theme-card"
-            data-px-theme="cloud"
-            data-px-mode="light"
-          >
-            <div class="row-between">
-              <strong class="px-display">Cloud</strong>
-              <span class="px-meta px-muted">light · sky</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Accent
-              </button>
-            </div>
-          </div>
-          <div class="sys-theme-card" data-px-theme="cloud" data-px-mode="dark">
-            <div class="row-between">
-              <strong class="px-display">Cloud</strong>
-              <span class="px-meta px-muted">dark · sky</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Accent
-              </button>
-            </div>
-          </div>
-          <div
-            class="sys-theme-card"
-            data-px-theme="stone"
-            data-px-mode="light"
-          >
-            <div class="row-between">
-              <strong class="px-display">Stone</strong>
-              <span class="px-meta px-muted">light · moss</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Moss
-              </button>
-            </div>
-          </div>
-          <div class="sys-theme-card" data-px-theme="stone" data-px-mode="dark">
-            <div class="row-between">
-              <strong class="px-display">Stone</strong>
-              <span class="px-meta px-muted">dark · moss</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Moss
-              </button>
-            </div>
-          </div>
-          <div class="sys-theme-card" data-px-theme="wood" data-px-mode="light">
-            <div class="row-between">
-              <strong class="px-display">Wood</strong>
-              <span class="px-meta px-muted">light · amber</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Amber
-              </button>
-            </div>
-          </div>
-          <div class="sys-theme-card" data-px-theme="wood" data-px-mode="dark">
-            <div class="row-between">
-              <strong class="px-display">Wood</strong>
-              <span class="px-meta px-muted">dark · amber</span>
-            </div>
-            <div class="row">
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="primary"
-                data-size="sm"
-              >
-                Primary
-              </button>
-              <button
-                type="button"
-                class="px-btn"
-                data-variant="accent"
-                data-size="sm"
-              >
-                Amber
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div class="sys-specimen-card">
+      <span class="px-meta px-muted sys-meta-sm">
+        Release note · Departure Mono
+      </span>
+      <h3 class="px-display sys-sample-heading">Version 0.1.0</h3>
+      <p class="sys-sample-body">
+        IBM Plex Mono carries paragraphs, table data, and form values.
+        Silkscreen anchors page titles. Departure Mono labels buttons, tabs,
+        badges, and navigation links.
+      </p>
+      <div class="row">
+        <button
+          type="button"
+          class="px-btn"
+          data-variant="primary"
+          data-size="sm"
+        >
+          Deploy
+        </button>
+        <button
+          type="button"
+          class="px-btn"
+          data-variant="outline"
+          data-size="sm"
+        >
+          Changelog
+        </button>
+        <span class="px-badge">Ready</span>
+      </div>
+    </div>
+  </section>
 
-      <section id="spacing" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">04</span>
-          <h2>Spacing &amp; layers</h2>
-        </div>
-        <p>
-          Spacing follows a 4px inner-padding grid with zero outer gutters. Use{" "}
-          <code>.px-grid</code> (<code>gap: 1px</code> over{" "}
-          <code>--px-border</code>) so adjacent cells share single non-overlapping
-          1px dividers, keep inner cell padding at <code>12px–16px</code>, and
-          size controls with adaptive <code>--px-h-sm</code> /{" "}
-          <code>--px-h-md</code> / <code>--px-h-lg</code> tokens plus the integer
-          type ramp (<code>12px / 13px / 14px / 16px</code>).
-        </p>
+  <section id="color" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">03</span>
+      <h2>Color &amp; themes</h2>
+    </div>
+    <p>
+      Components never reference raw hex values. They read semantic tokens bound
+      via CSS <code>light-dark()</code> with a <code>prefers-color-scheme</code>{" "}
+      fallback. Switch the header theme and mode controls to inspect every
+      swatch below live.
+    </p>
 
-        <div class="sys-panel">
-          {spaces.map(([tok, val, use]) => (
-            <div class="sys-space-row">
-              <code>{tok}</code>
-              <span class="px-muted">{val}</span>
-              <div class="sys-space-track">
-                <div class="sys-space-bar" style={`width: ${val};`}></div>
+    <div class="sys-color-groups">
+      {colorGroups.map(([group, toks]) => (
+        <div class="sys-color-group">
+          <div class="sys-subhead">{group}</div>
+          <div class="sys-swatch-row">
+            {toks.map((tok) => (
+              <div class="sys-swatch">
+                <div
+                  class="sys-swatch-fill"
+                  style={`background: var(${tok});`}
+                ></div>
+                <code>{tok}</code>
               </div>
-              <span class="px-muted sys-space-use">{use}</span>
-            </div>
-          ))}
-        </div>
-
-        <p class="sys-p-mt">
-          All stylesheets declare explicit CSS cascade layers in{" "}
-          <code>@polyzero/ui/css</code>. Consumer styles placed outside these layers win
-          automatically without specificity hacks:
-        </p>
-        <div class="sys-layers">
-          <span>pxui.tokens</span>
-          <span>pxui.base</span>
-          <span>pxui.borders</span>
-          <span>pxui.dither</span>
-          <span>pxui.primitives</span>
-        </div>
-      </section>
-
-      <section id="surfaces" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">05</span>
-          <h2>Surfaces &amp; frames</h2>
-        </div>
-        <p>
-          Decorative material rails and RLE pixel SVG modal caps are opt-in
-          utilities. Default components stay neutral and minimal so they fit any
-          layout.
-        </p>
-        <div class="grid-3">
-          <div class="px-cloud-panel sys-tile">.px-cloud-panel</div>
-          <div class="px-stone-rails sys-tile sys-tile-stone">
-            .px-stone-rails
+            ))}
           </div>
-          <div class="px-wood-rails sys-tile sys-tile-wood">
-            .px-wood-rails
-          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="sys-p-mt">
+      Four themes ship out of the box, each supporting light and dark mode on{" "}
+      <code>&lt;html&gt;</code> or any scoped subtree:
+    </p>
+    <div class="grid-2">
+      <div class="sys-theme-card" data-px-theme="base" data-px-mode="light">
+        <div class="row-between">
+          <strong class="px-display">Base</strong>
+          <span class="px-meta px-muted">light · mono</span>
         </div>
         <div class="row">
           <button
             type="button"
             class="px-btn"
+            data-variant="primary"
             data-size="sm"
-            data-open="sys-dlg-cloud"
           >
-            Preview cloud frame
+            Primary
           </button>
           <button
             type="button"
             class="px-btn"
+            data-variant="outline"
             data-size="sm"
-            data-open="sys-dlg-stone"
           >
-            Preview stone frame
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-size="sm"
-            data-open="sys-dlg-wood"
-          >
-            Preview wood frame
+            Outline
           </button>
         </div>
-      </section>
+      </div>
+      <div class="sys-theme-card" data-px-theme="base" data-px-mode="dark">
+        <div class="row-between">
+          <strong class="px-display">Base</strong>
+          <span class="px-meta px-muted">dark · mono</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="outline"
+            data-size="sm"
+          >
+            Outline
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="cloud" data-px-mode="light">
+        <div class="row-between">
+          <strong class="px-display">Cloud</strong>
+          <span class="px-meta px-muted">light · sky</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Accent
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="cloud" data-px-mode="dark">
+        <div class="row-between">
+          <strong class="px-display">Cloud</strong>
+          <span class="px-meta px-muted">dark · sky</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Accent
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="stone" data-px-mode="light">
+        <div class="row-between">
+          <strong class="px-display">Stone</strong>
+          <span class="px-meta px-muted">light · moss</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Moss
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="stone" data-px-mode="dark">
+        <div class="row-between">
+          <strong class="px-display">Stone</strong>
+          <span class="px-meta px-muted">dark · moss</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Moss
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="wood" data-px-mode="light">
+        <div class="row-between">
+          <strong class="px-display">Wood</strong>
+          <span class="px-meta px-muted">light · amber</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Amber
+          </button>
+        </div>
+      </div>
+      <div class="sys-theme-card" data-px-theme="wood" data-px-mode="dark">
+        <div class="row-between">
+          <strong class="px-display">Wood</strong>
+          <span class="px-meta px-muted">dark · amber</span>
+        </div>
+        <div class="row">
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="primary"
+            data-size="sm"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            class="px-btn"
+            data-variant="accent"
+            data-size="sm"
+          >
+            Amber
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <section id="motion" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">06</span>
-          <h2>Dither &amp; motion</h2>
+  <section id="spacing" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">04</span>
+      <h2>Spacing &amp; layers</h2>
+    </div>
+    <p>
+      Spacing follows a 4px inner-padding grid with zero outer gutters. Use{" "}
+      <code>.px-grid</code> (<code>gap: 1px</code> over <code>--px-border</code>
+      ) so adjacent cells share single non-overlapping 1px dividers, keep inner
+      cell padding at <code>12px–16px</code>, and size controls with adaptive{" "}
+      <code>--px-h-sm</code> / <code>--px-h-md</code> / <code>--px-h-lg</code>{" "}
+      tokens plus the integer type ramp (<code>12px / 13px / 14px / 16px</code>
+      ).
+    </p>
+
+    <div class="sys-panel">
+      {spaces.map(([tok, val, use]) => (
+        <div class="sys-space-row">
+          <code>{tok}</code>
+          <span class="px-muted">{val}</span>
+          <div class="sys-space-track">
+            <div class="sys-space-bar" style={`width: ${val};`}></div>
+          </div>
+          <span class="px-muted sys-space-use">{use}</span>
         </div>
-        <p>
-          Dither patterns add subtle texture using pure CSS gradients, with no image
-          assets. Motion stays short (<code>80ms–160ms</code>) so controls feel
-          immediate, and every animation disables under{" "}
-          <code>prefers-reduced-motion: reduce</code>.
-        </p>
-        <div class="grid-3">
-          <div data-dither-box class="px-dither-25 sys-dither-tile">
-            .px-dither-25
-          </div>
-          <div data-dither-box class="px-dither-50 sys-dither-tile">
-            .px-dither-50
-          </div>
-          <div data-dither-box class="px-dither-dots sys-dither-tile">
-            .px-dither-dots
-          </div>
-        </div>
-        <div>
-          <button
-            type="button"
-            class="px-btn"
-            data-size="sm"
-            id="replay-dither"
-          >
-            Replay Bayer dither-in
+      ))}
+    </div>
+
+    <p class="sys-p-mt">
+      All stylesheets declare explicit CSS cascade layers in{" "}
+      <code>@polyzero/ui/css</code>. Consumer styles placed outside these layers
+      win automatically without specificity hacks:
+    </p>
+    <div class="sys-layers">
+      <span>pxui.tokens</span>
+      <span>pxui.base</span>
+      <span>pxui.borders</span>
+      <span>pxui.dither</span>
+      <span>pxui.primitives</span>
+    </div>
+  </section>
+
+  <section id="surfaces" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">05</span>
+      <h2>Surfaces &amp; frames</h2>
+    </div>
+    <p>
+      Decorative material rails and RLE pixel SVG modal caps are opt-in
+      utilities. Default components stay neutral and minimal so they fit any
+      layout.
+    </p>
+    <div class="grid-3">
+      <div class="px-cloud-panel sys-tile">.px-cloud-panel</div>
+      <div class="px-stone-rails sys-tile sys-tile-stone">.px-stone-rails</div>
+      <div class="px-wood-rails sys-tile sys-tile-wood">.px-wood-rails</div>
+    </div>
+    <div class="row">
+      <button
+        type="button"
+        class="px-btn"
+        data-size="sm"
+        data-open="sys-dlg-cloud"
+      >
+        Preview cloud frame
+      </button>
+      <button
+        type="button"
+        class="px-btn"
+        data-size="sm"
+        data-open="sys-dlg-stone"
+      >
+        Preview stone frame
+      </button>
+      <button
+        type="button"
+        class="px-btn"
+        data-size="sm"
+        data-open="sys-dlg-wood"
+      >
+        Preview wood frame
+      </button>
+    </div>
+  </section>
+
+  <section id="motion" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">06</span>
+      <h2>Dither &amp; motion</h2>
+    </div>
+    <p>
+      Dither patterns add subtle texture using pure CSS gradients, with no image
+      assets. Motion stays short (<code>80ms–160ms</code>) so controls feel
+      immediate, and every animation disables under{" "}
+      <code>prefers-reduced-motion: reduce</code>.
+    </p>
+    <div class="grid-3">
+      <div data-dither-box class="px-dither-25 sys-dither-tile">
+        .px-dither-25
+      </div>
+      <div data-dither-box class="px-dither-50 sys-dither-tile">
+        .px-dither-50
+      </div>
+      <div data-dither-box class="px-dither-dots sys-dither-tile">
+        .px-dither-dots
+      </div>
+    </div>
+    <div>
+      <button type="button" class="px-btn" data-size="sm" id="replay-dither">
+        Replay Bayer dither-in
+      </button>
+    </div>
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table px-table-compact">
+        <thead>
+          <tr>
+            <th>Transition</th>
+            <th>Duration</th>
+            <th>Easing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Button press / hover</td>
+            <td>80ms / 120ms</td>
+            <td>ease</td>
+          </tr>
+          <tr>
+            <td>Menus, popovers, selects, combobox</td>
+            <td>120ms</td>
+            <td>ease-out</td>
+          </tr>
+          <tr>
+            <td>Switch thumb glide</td>
+            <td>150ms</td>
+            <td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+          </tr>
+          <tr>
+            <td>Dialog / alert-dialog / toast</td>
+            <td>140ms–150ms</td>
+            <td>ease-out / ease-in</td>
+          </tr>
+          <tr>
+            <td>Drawer slide</td>
+            <td>160ms</td>
+            <td>ease-out / ease-in</td>
+          </tr>
+          <tr>
+            <td>Bayer mask reveal</td>
+            <td>400ms</td>
+            <td>ease-out</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="states" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">07</span>
+      <h2>Interaction states</h2>
+    </div>
+    <p>
+      Focus uses a <code>2px</code> solid outline in <code>--px-focus</code>{" "}
+      with offset. Validation errors use <code>aria-invalid="true"</code> so
+      styling and accessibility stay coupled.
+    </p>
+    <div class="grid-2">
+      <div class="sys-panel sys-panel-stack">
+        <span class="sys-subhead">Buttons</span>
+        <div class="row">
+          <button type="button" class="px-btn" data-variant="primary">
+            Default
+          </button>
+          <button type="button" class="px-btn" data-variant="outline">
+            Outline
+          </button>
+          <button type="button" class="px-btn" disabled>
+            Disabled
           </button>
         </div>
-        <div class="px-table-wrap guide-table-wrap">
-          <table class="px-table px-table-compact">
-            <thead>
-              <tr>
-                <th>Transition</th>
-                <th>Duration</th>
-                <th>Easing</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Button press / hover</td>
-                <td>80ms / 120ms</td>
-                <td>ease</td>
-              </tr>
-              <tr>
-                <td>Menus, popovers, selects, combobox</td>
-                <td>120ms</td>
-                <td>ease-out</td>
-              </tr>
-              <tr>
-                <td>Switch thumb glide</td>
-                <td>150ms</td>
-                <td>cubic-bezier(0.22, 1, 0.36, 1)</td>
-              </tr>
-              <tr>
-                <td>Dialog / alert-dialog / toast</td>
-                <td>140ms–150ms</td>
-                <td>ease-out / ease-in</td>
-              </tr>
-              <tr>
-                <td>Drawer slide</td>
-                <td>160ms</td>
-                <td>ease-out / ease-in</td>
-              </tr>
-              <tr>
-                <td>Bayer mask reveal</td>
-                <td>400ms</td>
-                <td>ease-out</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      </div>
+      <div class="sys-panel sys-panel-stack">
+        <span class="sys-subhead">Inputs</span>
+        <input class="px-input" placeholder="Default input" />
+        <input class="px-input" aria-invalid="true" value="Invalid value" />
+        <input class="px-input" disabled value="Disabled input" />
+      </div>
+    </div>
+  </section>
 
-      <section id="states" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">07</span>
-          <h2>Interaction states</h2>
-        </div>
-        <p>
-          Focus uses a <code>2px</code> solid outline in <code>--px-focus</code>{" "}
-          with offset. Validation errors use <code>aria-invalid="true"</code> so
-          styling and accessibility stay coupled.
-        </p>
-        <div class="grid-2">
-          <div class="sys-panel sys-panel-stack">
-            <span class="sys-subhead">Buttons</span>
-            <div class="row">
-              <button type="button" class="px-btn" data-variant="primary">
-                Default
-              </button>
-              <button type="button" class="px-btn" data-variant="outline">
-                Outline
-              </button>
-              <button type="button" class="px-btn" disabled>
-                Disabled
-              </button>
+  <section id="architecture" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">08</span>
+      <h2>Accessibility &amp; architecture</h2>
+    </div>
+    <p>
+      Shadow DOM encapsulates structure and styles, while semantic relationships
+      stay inside a single tree so screen readers never lose references across
+      shadow boundaries.
+    </p>
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Modals &amp; drawers</td>
+            <td>
+              Native <code>&lt;dialog&gt;</code> with{" "}
+              <code>overscroll-behavior: contain</code>, <code>closedby</code>{" "}
+              fallback, and <code>returnValue</code> reset.
+            </td>
+          </tr>
+          <tr>
+            <td>Tabs</td>
+            <td>
+              Light DOM tabs and panels so <code>aria-labelledby</code> resolves
+              natively; <code>hidden="until-found"</code> with{" "}
+              <code>beforematch</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>Form controls</td>
+            <td>
+              <code>px-combobox</code>, <code>px-select</code>,{" "}
+              <code>px-number-field</code>, and <code>px-switch</code> use{" "}
+              <code>ElementInternals</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>Keyboard</td>
+            <td>
+              Roving <code>tabindex</code> on tabs, toggle groups, and toolbars.
+              Nested popups call <code>stopPropagation()</code> on{" "}
+              <code>Escape</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>FOUC guard</td>
+            <td>
+              <code>:not(:defined)</code> hides closed overlays and raw slots
+              until custom elements upgrade.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="setup" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">09</span>
+      <h2>Setup &amp; component map</h2>
+    </div>
+    <CodeBlock code={setupCode} label="Entrypoint" />
+
+    <div class="sys-map-grid">
+      {CATEGORIES.map((category) => {
+        const items = CATALOG.filter((item) => item.category === category);
+        return (
+          <div class="sys-map-card">
+            <div class="row-between">
+              <strong class="px-meta sys-meta-md">{category}</strong>
+              <span class="px-badge">{items.length}</span>
+            </div>
+            <div class="sys-map-links">
+              {items.map((item) => (
+                <a href={`/components/${item.slug}`}>{item.title}</a>
+              ))}
             </div>
           </div>
-          <div class="sys-panel sys-panel-stack">
-            <span class="sys-subhead">Inputs</span>
-            <input class="px-input" placeholder="Default input" />
-            <input class="px-input" aria-invalid="true" value="Invalid value" />
-            <input class="px-input" disabled value="Disabled input" />
-          </div>
-        </div>
-      </section>
+        );
+      })}
+    </div>
+  </section>
 
-      <section id="architecture" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">08</span>
-          <h2>Accessibility &amp; architecture</h2>
-        </div>
-        <p>
-          Shadow DOM encapsulates structure and styles, while semantic
-          relationships stay inside a single tree so screen readers never lose
-          references across shadow boundaries.
-        </p>
-        <div class="px-table-wrap guide-table-wrap">
-          <table class="px-table">
-            <thead>
-              <tr>
-                <th>Area</th>
-                <th>Implementation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Modals &amp; drawers</td>
-                <td>
-                  Native <code>&lt;dialog&gt;</code> with{" "}
-                  <code>overscroll-behavior: contain</code>,{" "}
-                  <code>closedby</code> fallback, and <code>returnValue</code>{" "}
-                  reset.
-                </td>
-              </tr>
-              <tr>
-                <td>Tabs</td>
-                <td>
-                  Light DOM tabs and panels so <code>aria-labelledby</code>{" "}
-                  resolves natively; <code>hidden="until-found"</code> with{" "}
-                  <code>beforematch</code>.
-                </td>
-              </tr>
-              <tr>
-                <td>Form controls</td>
-                <td>
-                  <code>px-combobox</code>, <code>px-select</code>,{" "}
-                  <code>px-number-field</code>, and <code>px-switch</code> use{" "}
-                  <code>ElementInternals</code>.
-                </td>
-              </tr>
-              <tr>
-                <td>Keyboard</td>
-                <td>
-                  Roving <code>tabindex</code> on tabs, toggle groups, and
-                  toolbars. Nested popups call <code>stopPropagation()</code> on{" "}
-                  <code>Escape</code>.
-                </td>
-              </tr>
-              <tr>
-                <td>FOUC guard</td>
-                <td>
-                  <code>:not(:defined)</code> hides closed overlays and raw
-                  slots until custom elements upgrade.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="setup" class="guide-section">
-        <div class="guide-section-head">
-          <span class="guide-num">09</span>
-          <h2>Setup &amp; component map</h2>
-        </div>
-        <CodeBlock code={setupCode} label="Entrypoint" />
-
-        <div class="sys-map-grid">
-          {CATEGORIES.map((category) => {
-            const items = CATALOG.filter((item) => item.category === category);
-            return (
-              <div class="sys-map-card">
-                <div class="row-between">
-                  <strong class="px-meta sys-meta-md">
-                    {category}
-                  </strong>
-                  <span class="px-badge">{items.length}</span>
-                </div>
-                <div class="sys-map-links">
-                  {items.map((item) => (
-                    <a href={`/components/${item.slug}`}>{item.title}</a>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <p class="sys-closing">
-        In the end, this is all just a guide, treat it as one, not a strict
-        rule.
-      </p>
+  <p class="sys-closing">
+    In the end, this is all just a guide, treat it as one, not a strict rule.
+  </p>
 
   <px-dialog id="sys-dlg-cloud" frame="cloud" label="Cloud frame preview">
     <span slot="title">Cloud frame</span>
