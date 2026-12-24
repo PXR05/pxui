@@ -16,6 +16,7 @@ const TEMPLATE_HTML = `
     }
 
     dialog:modal {
+      box-sizing: border-box;
       overscroll-behavior: contain;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
@@ -93,13 +94,14 @@ const TEMPLATE_HTML = `
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px 20px;
+      padding: 16px 20px;
+      font-size: var(--px-text-md, 14px);
       overscroll-behavior: contain;
     }
 
     .footer {
       flex-shrink: 0;
-      padding: 14px 20px;
+      padding: 16px 20px;
       background-color: color-mix(in srgb, var(--_px-surface-2) 55%, transparent);
     }
     .footer:not(.has-content) { display: none; }

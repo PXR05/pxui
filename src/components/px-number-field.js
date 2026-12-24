@@ -19,7 +19,10 @@ const TEMPLATE_HTML = `
     .wrap {
       display: inline-flex;
       align-items: stretch;
+      height: var(--px-h-md, 36px);
       background-color: var(--_px-input);
+      border: 1px solid var(--px-border, #d0dde5);
+      box-sizing: border-box;
     }
 
     .wrap:focus-within {
@@ -29,8 +32,9 @@ const TEMPLATE_HTML = `
 
     button {
       font: inherit;
-      width: 34px;
-      min-height: 36px;
+      font-size: var(--px-text-md, 14px);
+      width: 36px;
+      height: 100%;
       border: 0;
       background-color: var(--_px-surface-2);
       color: var(--_px-fg);
@@ -38,6 +42,8 @@ const TEMPLATE_HTML = `
       display: grid;
       place-items: center;
     }
+    button.dec { border-inline-end: 1px solid var(--px-border, #d0dde5); }
+    button.inc { border-inline-start: 1px solid var(--px-border, #d0dde5); }
     button:hover { background-color: color-mix(in srgb, var(--_px-surface-2) 82%, var(--_px-fg)); }
 
     input {

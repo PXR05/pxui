@@ -8,6 +8,7 @@ const TEMPLATE_HTML = `
       --_px-surface-2: var(--px-surface-2, #e9f0f4);
       --_px-fg: var(--px-fg, #14232e);
       --_px-muted: var(--px-fg-muted, #445d6e);
+      --_px-info: var(--px-info, #5eaee6);
       --_px-accent: var(--px-accent, #4ca7d8);
       --_px-success: var(--px-success, #4f684a);
       --_px-warning: var(--px-warning, #d99b43);
@@ -36,11 +37,11 @@ const TEMPLATE_HTML = `
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 12px 16px;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
       border: 2px solid var(--_px-border);
-      border-inline-start: 4px solid var(--_px-accent);
+      border-inline-start: 4px solid var(--_px-info);
       font-family: var(--_px-font-mono);
       animation: toast-in 150ms ease-out;
     }
@@ -51,13 +52,13 @@ const TEMPLATE_HTML = `
 
     .title {
       font-family: var(--_px-font-meta);
-      font-size: 0.76rem;
+      font-size: var(--px-text-xs, 12px);
       font-weight: 700;
       margin: 0;
     }
 
     .desc {
-      font-size: 0.78rem;
+      font-size: var(--px-text-sm, 13px);
       color: var(--_px-muted);
       margin: 3px 0 0;
     }

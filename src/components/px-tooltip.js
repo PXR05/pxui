@@ -13,17 +13,17 @@ const TEMPLATE_HTML = `
     .tip {
       position: absolute;
       z-index: 60;
-      padding: 5px 9px;
+      padding: 4px 8px;
       background-color: var(--_px-tip-bg);
       color: var(--_px-tip-fg);
       font-family: var(--_px-font-meta);
-      font-size: 0.7rem;
+      font-size: var(--px-text-xs, 12px);
       line-height: 1.3;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
       transition: opacity 120ms ease-out, transform 120ms ease-out;
-      bottom: calc(100% + 6px);
+      bottom: calc(100% + 8px);
       left: 50%;
       transform: translate(-50%, 4px);
     }

@@ -92,19 +92,28 @@ const TEMPLATE_HTML = `
     :host([frame="cloud"]) .face {
       border: 0;
       background-color: var(--px-cloud-light, #f4fcf9);
-      color: var(--px-ink, #14232e);
+      color: #0e1b24;
+      --px-fg: #0e1b24;
+      --px-surface-2: #d5edf3;
+      --px-border: #b3d5e7;
     }
 
     :host([frame="stone"]) .face {
       border: 0;
       background-color: var(--px-stone-face, #d5dee3);
-      color: var(--px-stone-ink, #232e36);
+      color: #1f2930;
+      --px-fg: #1f2930;
+      --px-surface-2: #bec9d0;
+      --px-border: #95a3ad;
     }
 
     :host([frame="wood"]) .face {
       border: 0;
       background-color: var(--px-wood-face, #f5f0e2);
-      color: var(--px-wood-ink, #2b1d12);
+      color: #2b1d12;
+      --px-fg: #2b1d12;
+      --px-surface-2: #ded3b8;
+      --px-border: #baa47e;
     }
 
     @media (min-width: 640px) {
@@ -204,8 +213,11 @@ const TEMPLATE_HTML = `
     }
     .close:hover { background-color: color-mix(in srgb, var(--_px-surface-2) 80%, var(--_px-fg)); }
     .close:focus-visible { outline: 2px solid var(--_px-focus); outline-offset: 2px; }
-    :host([frame="wood"]) .close { background-color: color-mix(in srgb, var(--px-wood-mid, #7d5634) 18%, transparent); }
-    :host([frame="wood"]) .close:hover { background-color: color-mix(in srgb, var(--px-wood-mid, #7d5634) 28%, transparent); }
+    :host([frame="cloud"]) .close { background-color: color-mix(in srgb, var(--px-cloud-shadow, #b3d5e7) 55%, transparent); color: #0e1b24; }
+    :host([frame="cloud"]) .close:hover { background-color: var(--px-cloud-shadow, #b3d5e7); }
+    :host([frame="stone"]) .close { background-color: color-mix(in srgb, var(--px-stone-mid, #88949c) 28%, transparent); color: #1f2930; }
+    :host([frame="wood"]) .close { background-color: color-mix(in srgb, var(--px-wood-mid, #7d5634) 22%, transparent); color: #2b1d12; }
+    :host([frame="wood"]) .close:hover { background-color: color-mix(in srgb, var(--px-wood-mid, #7d5634) 34%, transparent); }
 
     @media (prefers-reduced-motion: reduce) {
       dialog[open], dialog[open]::backdrop, dialog[data-closing], dialog[data-closing]::backdrop, .rune-glow { animation: none; }

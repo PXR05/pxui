@@ -25,10 +25,10 @@ const TEMPLATE_HTML = `
 
     .trigger {
       font: inherit;
-      font-size: 0.875rem;
+      font-size: var(--px-text-md, 14px);
       width: 100%;
-      min-height: 38px;
-      height: 38px;
+      min-height: var(--px-h-md, 36px);
+      height: var(--px-h-md, 36px);
       padding: 0 0 0 12px;
       display: flex;
       align-items: center;
@@ -36,7 +36,7 @@ const TEMPLATE_HTML = `
       gap: 4px;
       background-color: var(--_px-input);
       color: var(--_px-fg);
-      border: 0;
+      border: 1px solid var(--_px-border);
       cursor: pointer;
       text-align: left;
     }
@@ -45,8 +45,8 @@ const TEMPLATE_HTML = `
     .placeholder { color: var(--_px-muted); }
 
     .chevron {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 100%;
       display: grid;
       place-items: center;
       flex: none;
@@ -71,7 +71,7 @@ const TEMPLATE_HTML = `
       inset: calc(100% + 4px) 0 auto 0;
       z-index: 45;
       margin: 0;
-      padding: 4px;
+      padding: 0;
       list-style: none;
       max-height: 220px;
       overflow-y: auto;
@@ -85,14 +85,16 @@ const TEMPLATE_HTML = `
     @media (prefers-reduced-motion: reduce) { .listbox:not([hidden]) { animation: none; } }
 
     .option {
-      padding: 8px 10px;
+      padding: 8px 12px;
       font-family: var(--_px-font-meta);
-      font-size: 0.78rem;
-      cursor: pointer;
+      font-size: var(--px-text-xs, 12px);
+      border-bottom: 1px solid var(--_px-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      cursor: pointer;
     }
+    .option:last-child { border-bottom: 0; }
 
     .option[data-active="true"],
     .option:hover { background-color: var(--_px-accent); color: var(--_px-accent-fg); font-weight: 700; }

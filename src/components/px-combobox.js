@@ -36,10 +36,11 @@ const TEMPLATE_HTML = `
     .control {
       display: flex;
       align-items: center;
-      min-height: 38px;
-      height: 38px;
+      min-height: var(--px-h-md, 36px);
+      height: var(--px-h-md, 36px);
       background-color: var(--_px-input);
-      transition: background-color 140ms ease;
+      border: 1px solid var(--_px-border);
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
 
     .control:focus-within {
@@ -50,13 +51,13 @@ const TEMPLATE_HTML = `
 
     input {
       font: inherit;
-      font-size: 0.875rem;
+      font-size: var(--px-text-md, 14px);
       line-height: 1.25;
       color: var(--_px-ink);
       background: transparent;
       border: 0;
-      padding: 8px 12px;
-      height: 38px;
+      padding: 0 12px;
+      height: 100%;
       flex: 1;
       min-width: 0;
       outline: none;
@@ -89,8 +90,8 @@ const TEMPLATE_HTML = `
       color: var(--_px-muted);
       background: transparent;
       border: 0;
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 100%;
       padding: 0;
       cursor: pointer;
       display: grid;
@@ -125,7 +126,7 @@ const TEMPLATE_HTML = `
       inset: calc(100% + 4px) 0 auto 0;
       z-index: 40;
       margin: 0;
-      padding: 4px;
+      padding: 0;
       list-style: none;
       max-height: 220px;
       overflow-y: auto;
@@ -152,16 +153,18 @@ const TEMPLATE_HTML = `
     }
 
     .option {
-      padding: 8px 10px;
+      padding: 8px 12px;
       font-family: var(--_px-font-meta);
-      font-size: 0.78rem;
+      font-size: var(--px-text-xs, 12px);
       color: var(--_px-ink);
+      border-bottom: 1px solid var(--_px-border);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+    .option:last-child { border-bottom: 0; }
 
     .option[data-active="true"],
     .option:hover {

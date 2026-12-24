@@ -1,6 +1,7 @@
 @layer pxui.borders {
   .px-stone-rails {
     background: var(--px-stone-face);
+    color: #1f2930;
   }
 
   @media (min-width: 640px) {
@@ -23,6 +24,7 @@
 
   .px-wood-rails {
     background: var(--px-wood-face);
+    color: #2b1d12;
   }
 
   @media (min-width: 640px) {
@@ -45,7 +47,7 @@
 
   .px-cloud-panel {
     background-color: var(--px-cloud-light);
-    color: var(--px-ink);
+    color: #0e1b24;
     border-top: 2px solid #ffffff;
     border-bottom: 4px solid var(--px-cloud-shadow);
   }

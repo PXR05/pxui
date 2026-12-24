@@ -32,13 +32,14 @@ const colorGroups = [
 ] as const;
 
 const spaces = [
-  ["--px-space-1", "4px", "Icon gaps, tight padding"],
-  ["--px-space-2", "8px", "Inline controls, badge row"],
-  ["--px-space-3", "12px", "Form field gaps, table cells"],
-  ["--px-space-4", "16px", "Card padding, grid gutter"],
-  ["--px-space-5", "24px", "Panel padding, mobile margin"],
-  ["--px-space-6", "32px", "Section gaps inside pages"],
-  ["--px-space-7", "48px", "Major vertical breaks"],
+  ["--px-space-1", "4px", "Tight inner badge/icon spacing"],
+  ["--px-space-2", "8px", "Inline label & control inner gaps"],
+  ["--px-space-3", "12px", "Compact cell & table inner padding"],
+  ["--px-space-4", "16px", "Default cell & card inner padding"],
+  ["--px-space-5", "24px", "Large panel inner padding"],
+  ["--px-h-sm", "32px", "Compact toolbar, toggle & pagination min-height"],
+  ["--px-h-md", "36px", "Default button, input & select min-height"],
+  ["--px-h-lg", "44px", "Hero & primary CTA min-height"],
 ];
 
 const typeScale = [
@@ -126,12 +127,14 @@ import '@polyzero/ui';
             </p>
           </div>
           <div class="sys-note">
-            <strong>Tone before outline</strong>
+            <strong>Edge-to-edge hairline grid</strong>
             <p>
-              Use background steps (<code>--px-bg</code> →{" "}
-              <code>--px-surface</code> → <code>--px-surface-2</code>) for
-              separation. Reserve strong borders for focus states, inputs, and
-              top-level containers.
+              No outer paddings—only inner cell padding. Elements adapt to cell
+              width and height (<code>min-height</code> + <code>stretch</code>),
+              and separation is handled by non-overlapping 1px borders (
+              <code>.px-grid</code>), surface contrast (<code>--px-bg</code> →{" "}
+              <code>--px-surface</code> → <code>--px-surface-2</code>), or
+              typography.
             </p>
           </div>
           <div class="sys-note">
@@ -241,7 +244,7 @@ import '@polyzero/ui';
         </div>
         <p>
           Components never reference raw hex values. They read semantic tokens
-          bound via CSS <code>light-dark()</code>
+          bound via CSS <code>light-dark()</code>{" "}
           with a <code>prefers-color-scheme</code> fallback. Switch the header
           theme and mode controls to inspect every swatch below live.
         </p>
@@ -479,10 +482,13 @@ import '@polyzero/ui';
           <h2>Spacing &amp; layers</h2>
         </div>
         <p>
-          Spacing follows a 4px base grid. Keep tight controls at{" "}
-          <code>8px–12px</code>, card padding at
-          <code>16px–24px</code>, and major section breaks at{" "}
-          <code>32px–48px</code>.
+          Spacing follows a 4px inner-padding grid with zero outer gutters. Use{" "}
+          <code>.px-grid</code> (<code>gap: 1px</code> over{" "}
+          <code>--px-border</code>) so adjacent cells share single non-overlapping
+          1px dividers, keep inner cell padding at <code>12px–16px</code>, and
+          size controls with adaptive <code>--px-h-sm</code> /{" "}
+          <code>--px-h-md</code> / <code>--px-h-lg</code> tokens plus the integer
+          type ramp (<code>12px / 13px / 14px / 16px</code>).
         </p>
 
         <div class="sys-panel">
@@ -567,7 +573,7 @@ import '@polyzero/ui';
         <p>
           Dither patterns add subtle texture using pure CSS gradients, with no image
           assets. Motion stays short (<code>80ms–160ms</code>) so controls feel
-          immediate, and every animation disables under
+          immediate, and every animation disables under{" "}
           <code>prefers-reduced-motion: reduce</code>.
         </p>
         <div class="grid-3">

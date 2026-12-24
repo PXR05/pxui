@@ -14,18 +14,18 @@ const TEMPLATE_HTML = `
       position: absolute;
       z-index: 50;
       min-width: 220px;
-      padding: 14px;
+      padding: 16px;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
       border: 2px solid var(--_px-border);
-      top: calc(100% + 6px);
+      top: calc(100% + 8px);
       left: 0;
     }
 
     :host([align="end"]) .panel { left: auto; right: 0; }
-    :host([placement="top"]) .panel { top: auto; bottom: calc(100% + 6px); }
-    :host([placement="right"]) .panel { top: 0; left: calc(100% + 6px); }
-    :host([placement="left"]) .panel { top: 0; left: auto; right: calc(100% + 6px); }
+    :host([placement="top"]) .panel { top: auto; bottom: calc(100% + 8px); }
+    :host([placement="right"]) .panel { top: 0; left: calc(100% + 8px); }
+    :host([placement="left"]) .panel { top: 0; left: auto; right: calc(100% + 8px); }
 
     .panel[hidden] { display: none; }
     .panel:not([hidden]) { animation: px-pop-in 120ms ease-out; }

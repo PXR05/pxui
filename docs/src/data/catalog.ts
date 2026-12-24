@@ -629,7 +629,7 @@ export const CATALOG: DocItem[] = [
   <button slot="trigger" type="button" class="px-btn" data-variant="primary"><span>Actions</span><svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M1 3h2v1H1V3zm7 0h2v1H8V3zM2 4h2v1H2V4zm5 0h2v1H7V4zM3 5h2v1H3V5zm3 0h2v1H6V5zM4 6h3v1H4V6zm1 1h1v1H5V7z"/></svg></button>
   <button slot="item" data-value="duplicate">Duplicate</button>
   <button slot="item" data-value="rename">Rename</button>
-  <button slot="item" data-value="delete">Delete</button>
+  <button slot="item" data-value="delete" data-tone="danger">Delete</button>
 </px-dropdown>`,
         code: `<px-dropdown align="start">
   <button slot="trigger" type="button" class="px-btn"><span>Actions</span><svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M1 3h2v1H1V3zm7 0h2v1H8V3zM2 4h2v1H2V4zm5 0h2v1H7V4zM3 5h2v1H3V5zm3 0h2v1H6V5zM4 6h3v1H4V6zm1 1h1v1H5V7z"/></svg></button>
@@ -739,12 +739,12 @@ export const CATALOG: DocItem[] = [
         title: "Basic Collapsible",
         defaultOpen: true,
         preview: `<px-collapsible>
-  <button slot="trigger" type="button" class="px-btn" data-variant="outline">Toggle Details</button>
-  <div class="px-alert demo-mt">Hidden content revealed on demand.</div>
+  <button slot="trigger" type="button" class="px-btn" data-variant="outline">Toggle Details ▾</button>
+  <div class="px-card demo-mt"><div class="px-card-body">Hidden content revealed on demand.</div></div>
 </px-collapsible>`,
         code: `<px-collapsible>
-  <button slot="trigger" type="button" class="px-btn">Toggle Details</button>
-  <div>Hidden content</div>
+  <button slot="trigger" type="button" class="px-btn" data-variant="outline">Toggle Details ▾</button>
+  <div class="px-card"><div class="px-card-body">Hidden content</div></div>
 </px-collapsible>`,
       },
     ],
@@ -822,9 +822,9 @@ export const CATALOG: DocItem[] = [
       {
         title: "Default Breadcrumb",
         defaultOpen: true,
-        preview: `<nav class="px-breadcrumb" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Docs</a><span>/</span><span>Breadcrumb</span></nav>`,
+        preview: `<nav class="px-breadcrumb" aria-label="Breadcrumb"><a href="#">Home</a><span aria-hidden="true">/</span><a href="#">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Breadcrumb</span></nav>`,
         code: `<nav class="px-breadcrumb" aria-label="Breadcrumb">
-  <a href="/">Home</a><span>/</span><a href="/docs">Docs</a><span>/</span><span>Current</span>
+  <a href="/">Home</a><span aria-hidden="true">/</span><a href="/docs">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Breadcrumb</span>
 </nav>`,
       },
     ],
@@ -949,16 +949,28 @@ export const CATALOG: DocItem[] = [
 </div>`,
       },
       {
-        title: "KPI Stat Tile",
-        preview: `<div class="px-stat demo-narrow-sm"><span class="px-stat-label">Active Users</span><span class="px-stat-value">4,820</span><span class="px-stat-delta">+12% MoM</span></div>`,
-        code: `<div class="px-stat">
-  <span class="px-stat-label">Active Users</span>
-  <span class="px-stat-value">4,820</span>
-  <span class="px-stat-delta">+12% MoM</span>
+        title: "Edge-to-Edge KPI Grid (.px-grid)",
+        description: "Zero outer padding, adaptive cell height, and non-overlapping 1px shared borders.",
+        defaultOpen: true,
+        preview: `<div class="px-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+  <div class="px-stat"><span class="px-stat-label">Active Users</span><span class="px-stat-value">4,820</span><span class="px-stat-delta">+12% MoM</span></div>
+  <div class="px-stat"><span class="px-stat-label">P95 Latency</span><span class="px-stat-value">18ms</span><span class="px-stat-delta">-4ms</span></div>
+  <div class="px-stat"><span class="px-stat-label">Uptime</span><span class="px-stat-value">99.98%</span><span class="px-stat-delta">Nominal</span></div>
+</div>`,
+        code: `<div class="px-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+  <div class="px-stat">
+    <span class="px-stat-label">Active Users</span>
+    <span class="px-stat-value">4,820</span>
+    <span class="px-stat-delta">+12% MoM</span>
+  </div>
+  <div class="px-stat">...</div>
+  <div class="px-stat">...</div>
 </div>`,
       },
     ],
     api: [
+      [".px-grid", "class", "Edge-to-edge hairline grid (1px non-overlapping cell seams, zero outer padding)."],
+      [".px-grid-flush", "class", "Borderless edge-to-edge hairline grid for nested panes."],
       [".px-card", "class", "Card with header/body/footer."],
       [".px-stat", "class", "KPI metric tile."],
     ],
@@ -998,10 +1010,10 @@ export const CATALOG: DocItem[] = [
         title: "Tones",
         defaultOpen: true,
         preview: `<div class="demo-stack-sm">
-  <div class="px-alert"><strong>Info:</strong> Tokens adapt automatically.</div>
-  <div class="px-alert" data-tone="success"><strong>Success:</strong> Build passed.</div>
-  <div class="px-alert" data-tone="warning"><strong>Warning:</strong> Quota at 82%.</div>
-  <div class="px-alert" data-tone="danger"><strong>Error:</strong> Unable to connect.</div>
+  <div class="px-alert" role="status"><strong>Info:</strong> Tokens adapt automatically.</div>
+  <div class="px-alert" data-tone="success" role="status"><strong>Success:</strong> Build passed.</div>
+  <div class="px-alert" data-tone="warning" role="alert"><strong>Warning:</strong> Quota at 82%.</div>
+  <div class="px-alert" data-tone="danger" role="alert"><strong>Error:</strong> Unable to connect.</div>
 </div>`,
         code: `<div class="px-alert" data-tone="success"><strong>Success:</strong> Build passed.</div>`,
       },
@@ -1123,7 +1135,7 @@ pxToast({
         preview: `<div class="demo-stack-lg">
   <hr class="px-separator" />
   <div class="px-separator-label">OR</div>
-  <div class="row demo-sep-row"><span>Left</span><div class="px-separator" data-orientation="vertical"></div><span>Right</span></div>
+  <div class="row demo-sep-row"><span>Left</span><div class="px-separator" role="separator" aria-orientation="vertical" data-orientation="vertical"></div><span>Right</span></div>
 </div>`,
         code: `<hr class="px-separator" />
 <div class="px-separator-label">OR</div>

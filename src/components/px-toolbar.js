@@ -25,13 +25,22 @@ export class PxToolbar extends BaseElement {
     root.innerHTML = `
       <style>
         :host {
+          --px-toggle-border: 0;
           display: inline-flex;
           flex-wrap: wrap;
-          align-items: center;
-          gap: 4px;
-          padding: 4px;
+          align-items: stretch;
+          gap: 0;
+          padding: 0;
           background-color: var(--px-surface, #ffffff);
           border: 1px solid var(--px-border, #d0dde5);
+        }
+        ::slotted(*) {
+          border: 0 !important;
+          border-inline-end: 1px solid var(--px-border, #d0dde5) !important;
+          height: auto;
+        }
+        ::slotted(:last-child) {
+          border-inline-end: 0 !important;
         }
       </style>
       <slot></slot>

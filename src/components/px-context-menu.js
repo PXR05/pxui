@@ -16,13 +16,13 @@ const TEMPLATE_HTML = `
       position: fixed;
       z-index: 80;
       min-width: 180px;
-      padding: 4px;
+      padding: 0;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
       border: 2px solid var(--_px-border);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 0;
     }
 
     .menu[hidden] { display: none; }
@@ -34,11 +34,12 @@ const TEMPLATE_HTML = `
       appearance: none;
       font: inherit;
       font-family: var(--_px-font-meta);
-      font-size: 0.76rem;
+      font-size: var(--px-text-xs, 12px);
       color: var(--_px-fg);
       background: transparent;
       border: 0;
-      padding: 8px 10px;
+      border-bottom: 1px solid var(--_px-border);
+      padding: 8px 12px;
       text-align: left;
       display: flex;
       align-items: center;
@@ -47,11 +48,25 @@ const TEMPLATE_HTML = `
       width: 100%;
     }
 
+    ::slotted([slot="item"]:last-of-type) {
+      border-bottom: 0;
+    }
+
     ::slotted([slot="item"]:hover),
     ::slotted([slot="item"]:focus-visible) {
       background-color: var(--_px-accent);
       color: var(--_px-accent-fg);
       outline: none;
+    }
+
+    ::slotted([slot="item"][data-tone="danger"]) {
+      color: var(--px-danger, #e06655);
+    }
+
+    ::slotted([slot="item"][data-tone="danger"]:hover),
+    ::slotted([slot="item"][data-tone="danger"]:focus-visible) {
+      background-color: var(--px-danger, #e06655);
+      color: var(--px-danger-fg, #08090c);
     }
   </style>
   <slot></slot>

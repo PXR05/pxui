@@ -29,11 +29,17 @@ const TEMPLATE_HTML = `
     .tablist {
       display: flex;
       flex-wrap: nowrap;
+      align-items: stretch;
       overflow-x: auto;
-      gap: 4px;
+      gap: 0;
       background-color: var(--_px-surface-slot);
-      padding: 4px;
+      border-bottom: 1px solid var(--px-border, #d0dde5);
+      padding: 0;
       scrollbar-width: thin;
+    }
+    :host([orientation="vertical"]) .tablist {
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--px-border, #d0dde5);
     }
 
     :host([orientation="vertical"]) .tablist {
@@ -49,13 +55,14 @@ const TEMPLATE_HTML = `
       appearance: none;
       font: inherit;
       font-family: var(--_px-font-meta);
-      font-size: 0.78rem;
+      font-size: var(--px-text-xs, 12px);
       font-weight: 400;
       color: var(--_px-fg-muted);
       background-color: transparent;
       border: 0;
+      border-inline-end: 1px solid var(--px-border, #d0dde5);
       border-bottom: 2px solid transparent;
-      padding: 8px 14px;
+      padding: 10px 16px;
       cursor: pointer;
       white-space: nowrap;
       margin: 0;
@@ -74,9 +81,17 @@ const TEMPLATE_HTML = `
       border-bottom: 2px solid var(--_px-accent-fg);
     }
 
-    :host([orientation="vertical"]) ::slotted([slot="tab"][aria-selected="true"]) {
+    :host([orientation="vertical"]) ::slotted([slot="tab"]) {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--px-border, #d0dde5);
+    }
+
+    :host([orientation="vertical"]) ::slotted([slot="tab"]:last-of-type) {
       border-bottom: 0;
-      border-right: 2px solid var(--_px-accent-fg);
+    }
+
+    :host([orientation="vertical"]) ::slotted([slot="tab"][aria-selected="true"]) {
+      border-inline-end: 2px solid var(--_px-accent-fg);
     }
 
     ::slotted([slot="tab"]:focus-visible) {

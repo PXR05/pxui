@@ -37,6 +37,15 @@
     --px-space-5: 24px;
     --px-space-6: 32px;
     --px-space-7: 48px;
+
+    --px-h-sm: 32px;
+    --px-h-md: 36px;
+    --px-h-lg: 44px;
+
+    --px-text-xs: 12px;
+    --px-text-sm: 13px;
+    --px-text-md: 14px;
+    --px-text-lg: 16px;
   }
 
   /* Explicit color-scheme mode overrides (work on <html> or any subtree) */
@@ -48,22 +57,22 @@
     --_bg-l: #f2f5f7;
     --_bg-d: #08090c;
     --_surf-l: #ffffff;
-    --_surf-d: #0e1015;
+    --_surf-d: #10141c;
     --_surf2-l: #e4ebf0;
-    --_surf2-d: #161921;
+    --_surf2-d: #191f2b;
     --_in-l: #edf2f5;
-    --_in-d: #0a0c10;
+    --_in-d: #0c0f15;
     --_brd-l: #c3d1db;
-    --_brd-d: #232833;
+    --_brd-d: #2d3545;
     --_brds-l: #0e1b24;
     --_brds-d: #5eaee6;
     --_fg-l: #0e1b24;
     --_fg-d: #e9eef5;
     --_mut-l: #3f5563;
     --_mut-d: #8d97a6;
-    --_acc-l: #348bc0;
+    --_acc-l: #2474a6;
     --_acc-d: #5eaee6;
-    --_acch-l: #2877a8;
+    --_acch-l: #1c5f8a;
     --_acch-d: #7bc0f0;
     --_accfg-l: #f8fbfc;
     --_accfg-d: #08090c;
@@ -73,16 +82,24 @@
     --_prih-d: #d0d8e3;
     --_prifg-l: #f6f9fb;
     --_prifg-d: #08090c;
+    --_inf-l: #2474a6;
+    --_inf-d: #5eaee6;
     --_suc-l: #4f684a;
     --_suc-d: #7ca362;
+    --_sucfg-l: #f4fcf9;
+    --_sucfg-d: #08090c;
     --_war-l: #c98b32;
     --_war-d: #e5ad57;
+    --_warfg-l: #14232e;
+    --_warfg-d: #08090c;
     --_dan-l: #a63426;
     --_dan-d: #e06655;
+    --_danfg-l: #ffffff;
+    --_danfg-d: #08090c;
     --_bdp-l: rgba(20, 35, 46, 0.38);
-    --_bdp-d: rgba(4, 5, 8, 0.74);
+    --_bdp-d: rgba(4, 5, 8, 0.78);
     --_dit-l: rgba(20, 35, 46, 0.1);
-    --_dit-d: rgba(94, 174, 230, 0.12);
+    --_dit-d: rgba(94, 174, 230, 0.14);
   }
 
   [data-px-theme="stone"] {
@@ -102,9 +119,9 @@
     --_fg-d: #e4ebef;
     --_mut-l: #4a5862;
     --_mut-d: #95a5b0;
-    --_acc-l: #5a8257;
+    --_acc-l: #476b44;
     --_acc-d: #8aad53;
-    --_acch-l: #4a6e47;
+    --_acch-l: #3a5a37;
     --_acch-d: #9ec267;
     --_accfg-l: #f4fcf9;
     --_accfg-d: #141d12;
@@ -114,14 +131,22 @@
     --_prih-d: #c3cfd6;
     --_prifg-l: #f4fcf9;
     --_prifg-d: #181e22;
+    --_inf-l: #2b6e99;
+    --_inf-d: #66b2e0;
     --_suc-l: #4f684a;
     --_suc-d: #8aad53;
+    --_sucfg-l: #f4fcf9;
+    --_sucfg-d: #141d12;
     --_war-l: #b87e28;
     --_war-d: #e0a54b;
+    --_warfg-l: #1f2930;
+    --_warfg-d: #181e22;
     --_dan-l: #9e3223;
     --_dan-d: #db6251;
+    --_danfg-l: #ffffff;
+    --_danfg-d: #181e22;
     --_bdp-l: rgba(31, 41, 48, 0.44);
-    --_bdp-d: rgba(10, 14, 18, 0.72);
+    --_bdp-d: rgba(10, 14, 18, 0.76);
     --_dit-l: rgba(31, 41, 48, 0.13);
     --_dit-d: rgba(138, 173, 83, 0.15);
   }
@@ -147,7 +172,7 @@
     --_acc-d: #e09c3e;
     --_acch-l: #b37524;
     --_acch-d: #edb15a;
-    --_accfg-l: #fffaf0;
+    --_accfg-l: #2b1d12;
     --_accfg-d: #110b07;
     --_pri-l: #382315;
     --_pri-d: #f3ead8;
@@ -155,14 +180,22 @@
     --_prih-d: #dfd2b8;
     --_prifg-l: #f5f0e2;
     --_prifg-d: #110b07;
+    --_inf-l: #2b6e99;
+    --_inf-d: #66b2e0;
     --_suc-l: #4f684a;
     --_suc-d: #8aad53;
+    --_sucfg-l: #f5f0e2;
+    --_sucfg-d: #110b07;
     --_war-l: #b5761e;
     --_war-d: #e5ad57;
+    --_warfg-l: #2b1d12;
+    --_warfg-d: #110b07;
     --_dan-l: #9e3223;
     --_dan-d: #e06655;
+    --_danfg-l: #ffffff;
+    --_danfg-d: #110b07;
     --_bdp-l: rgba(43, 29, 18, 0.44);
-    --_bdp-d: rgba(12, 7, 3, 0.74);
+    --_bdp-d: rgba(12, 7, 3, 0.78);
     --_dit-l: rgba(56, 35, 21, 0.12);
     --_dit-d: rgba(224, 156, 62, 0.14);
   }
@@ -176,18 +209,18 @@
     --_surf2-d: #222222;
     --_in-l: #f2f2f2;
     --_in-d: #121212;
-    --_brd-l: #d4d4d4;
-    --_brd-d: #333333;
+    --_brd-l: #cccccc;
+    --_brd-d: #383838;
     --_brds-l: #111111;
     --_brds-d: #f5f5f5;
     --_fg-l: #111111;
     --_fg-d: #f5f5f5;
     --_mut-l: #5c5c5c;
     --_mut-d: #9e9e9e;
-    --_acc-l: #111111;
-    --_acc-d: #f5f5f5;
-    --_acch-l: #333333;
-    --_acch-d: #d9d9d9;
+    --_acc-l: #3a3a3a;
+    --_acc-d: #c8c8c8;
+    --_acch-l: #525252;
+    --_acch-d: #dedede;
     --_accfg-l: #ffffff;
     --_accfg-d: #0d0d0d;
     --_pri-l: #111111;
@@ -196,14 +229,22 @@
     --_prih-d: #dcdcdc;
     --_prifg-l: #ffffff;
     --_prifg-d: #0d0d0d;
-    --_suc-l: #2e9e54;
+    --_inf-l: #2474a6;
+    --_inf-d: #5eaee6;
+    --_suc-l: #2e7d47;
     --_suc-d: #48b86e;
-    --_war-l: #d99018;
+    --_sucfg-l: #ffffff;
+    --_sucfg-d: #0d0d0d;
+    --_war-l: #c98614;
     --_war-d: #e5a93c;
-    --_dan-l: #c62828;
-    --_dan-d: #dc453a;
+    --_warfg-l: #111111;
+    --_warfg-d: #0d0d0d;
+    --_dan-l: #b82424;
+    --_dan-d: #e06655;
+    --_danfg-l: #ffffff;
+    --_danfg-d: #0d0d0d;
     --_bdp-l: rgba(0, 0, 0, 0.42);
-    --_bdp-d: rgba(0, 0, 0, 0.72);
+    --_bdp-d: rgba(0, 0, 0, 0.76);
     --_dit-l: rgba(0, 0, 0, 0.1);
     --_dit-d: rgba(255, 255, 255, 0.12);
   }
@@ -227,9 +268,13 @@
     --px-primary: var(--_pri-l);
     --px-primary-hover: var(--_prih-l);
     --px-primary-fg: var(--_prifg-l);
+    --px-info: var(--_inf-l);
     --px-success: var(--_suc-l);
+    --px-success-fg: var(--_sucfg-l);
     --px-warning: var(--_war-l);
+    --px-warning-fg: var(--_warfg-l);
     --px-danger: var(--_dan-l);
+    --px-danger-fg: var(--_danfg-l);
     --px-focus: var(--_acc-l);
     --px-backdrop: var(--_bdp-l);
     --px-dither-color: var(--_dit-l);
@@ -249,9 +294,13 @@
       --px-primary: var(--_pri-d);
       --px-primary-hover: var(--_prih-d);
       --px-primary-fg: var(--_prifg-d);
+      --px-info: var(--_inf-d);
       --px-success: var(--_suc-d);
+      --px-success-fg: var(--_sucfg-d);
       --px-warning: var(--_war-d);
+      --px-warning-fg: var(--_warfg-d);
       --px-danger: var(--_dan-d);
+      --px-danger-fg: var(--_danfg-d);
       --px-focus: var(--_acc-d);
       --px-backdrop: var(--_bdp-d);
       --px-dither-color: var(--_dit-d);
@@ -272,23 +321,27 @@
       --px-primary: light-dark(var(--_pri-l), var(--_pri-d));
       --px-primary-hover: light-dark(var(--_prih-l), var(--_prih-d));
       --px-primary-fg: light-dark(var(--_prifg-l), var(--_prifg-d));
+      --px-info: light-dark(var(--_inf-l), var(--_inf-d));
       --px-success: light-dark(var(--_suc-l), var(--_suc-d));
+      --px-success-fg: light-dark(var(--_sucfg-l), var(--_sucfg-d));
       --px-warning: light-dark(var(--_war-l), var(--_war-d));
+      --px-warning-fg: light-dark(var(--_warfg-l), var(--_warfg-d));
       --px-danger: light-dark(var(--_dan-l), var(--_dan-d));
+      --px-danger-fg: light-dark(var(--_danfg-l), var(--_danfg-d));
       --px-focus: light-dark(var(--_acc-l), var(--_acc-d));
       --px-backdrop: light-dark(var(--_bdp-l), var(--_bdp-d));
       --px-dither-color: light-dark(var(--_dit-l), var(--_dit-d));
     }
 
     accent-color: var(--px-accent);
-    scrollbar-color: var(--px-border) var(--px-surface-2);
+    scrollbar-color: var(--px-fg-muted) var(--px-surface-2);
   }
 
   @supports not (scrollbar-color: auto) {
     :root { scrollbar-width: auto; }
     :root::-webkit-scrollbar { width: 12px; height: 12px; }
     :root::-webkit-scrollbar-track { background: var(--px-surface-2); }
-    :root::-webkit-scrollbar-thumb { background: var(--px-border); }
+    :root::-webkit-scrollbar-thumb { background: var(--px-fg-muted); }
   }
 }
 

@@ -22,7 +22,9 @@ export class PxAccordion extends BaseElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <style>
-        :host { display: grid; gap: 6px; }
+        :host { display: grid; gap: 0; border: 1px solid var(--px-border, #d0dde5); }
+    ::slotted(*) { border: 0; border-bottom: 1px solid var(--px-border, #d0dde5); }
+    ::slotted(:last-child) { border-bottom: 0; }
       </style>
       <slot></slot>
     `;
