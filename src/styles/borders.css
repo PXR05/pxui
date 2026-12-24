@@ -74,16 +74,16 @@
   }
 
   .px-blur-top {
-    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
   }
 
   .px-blur-bottom {
-    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 100%);
   }
 }
