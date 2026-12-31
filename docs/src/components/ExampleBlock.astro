@@ -11,58 +11,62 @@ interface Props {
 const { title, description, preview, code, defaultOpen = false } = Astro.props;
 ---
 <section class="example-block">
-  <div class="example-head">
+  <div class="px-pane-header example-head">
     <h3 class="example-title">{title}</h3>
+    {description && <span class="example-desc">{description}</span>}
   </div>
-  {description && <p class="example-desc">{description}</p>}
 
   <div class="example-card">
     <div class="example-preview" set:html={preview} />
-    <CodeBlock code={code} label="Html" collapsible defaultOpen={defaultOpen} bordered={false} />
+    <CodeBlock code={code} label="HTML" collapsible defaultOpen={defaultOpen} bordered={false} />
   </div>
 </section>
 
 <style>
   .example-block {
-    display: grid;
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     max-width: 100%;
+    border-bottom: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
+  }
+
+  .example-block:last-child {
+    border-bottom: 0;
   }
 
   .example-head {
-    display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
+    height: auto;
+    min-height: 40px;
+    padding: 10px 32px;
   }
 
   .example-title {
     margin: 0;
     font-family: var(--px-font-meta);
-    font-size: 0.8rem;
+    font-size: 12px;
     font-weight: 700;
     color: var(--px-fg);
   }
 
   .example-desc {
     margin: 0;
-    font-size: 0.82rem;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--px-fg-muted);
   }
 
   .example-card {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
     min-width: 0;
     max-width: 100%;
   }
 
   .example-preview {
-    padding: 24px 20px;
+    padding: 32px;
     display: grid;
-    gap: 14px;
+    gap: 18px;
     align-items: start;
     min-width: 0;
     overflow: visible;
@@ -70,7 +74,7 @@ const { title, description, preview, code, defaultOpen = false } = Astro.props;
 
   @media (max-width: 640px) {
     .example-preview {
-      padding: 16px;
+      padding: 20px;
     }
   }
 

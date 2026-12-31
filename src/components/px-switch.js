@@ -13,6 +13,7 @@ const TEMPLATE_HTML = `
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: var(--px-h-sm, 32px);
       cursor: pointer;
       user-select: none;
       vertical-align: middle;
@@ -31,11 +32,11 @@ const TEMPLATE_HTML = `
 
     .track {
       position: relative;
-      width: 40px;
+      width: 36px;
       height: 20px;
       flex: none;
       background-color: var(--_px-slot);
-      transition: background-color 150ms ease;
+      transition: background-color var(--px-motion-fast, 90ms) steps(2, end);
     }
 
     .thumb {
@@ -47,7 +48,7 @@ const TEMPLATE_HTML = `
       background-color: var(--_px-off-thumb);
       display: grid;
       place-items: center;
-      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+      transition: transform var(--px-motion-fast, 90ms) steps(3, end), background-color var(--px-motion-fast, 90ms) steps(2, end);
     }
 
     .pip {
@@ -61,7 +62,7 @@ const TEMPLATE_HTML = `
     }
 
     :host([checked]) .thumb {
-      transform: translateX(20px);
+      transform: translateX(16px);
       background-color: var(--_px-rune-ink);
     }
 
@@ -71,7 +72,8 @@ const TEMPLATE_HTML = `
 
     .label {
       font-family: var(--_px-font-meta);
-      font-size: 0.78rem;
+      font-size: var(--px-text-xs, 12px);
+      line-height: 1;
       color: var(--_px-fg);
     }
   </style>

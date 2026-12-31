@@ -10,7 +10,7 @@ const TEMPLATE_HTML = `
       --_px-danger: var(--px-danger, #9e3223);
       --_px-backdrop: var(--px-backdrop, rgba(20, 35, 46, 0.48));
       --_px-font-display: var(--px-font-display, 'Silkscreen', ui-monospace, monospace);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
       display: contents;
     }
 
@@ -25,14 +25,20 @@ const TEMPLATE_HTML = `
       width: min(28rem, calc(100vw - 2rem));
       max-height: calc(100dvh - 2rem);
       overflow: hidden;
-      font-family: var(--_px-font-mono);
+      font-family: var(--_px-font-body);
     }
 
-    dialog[open] { display: flex; flex-direction: column; animation: ad-in 150ms ease-out; }
-    dialog[data-closing] { animation: ad-out 150ms ease-in forwards; }
-    dialog::backdrop { background-color: var(--_px-backdrop); overflow: hidden; overscroll-behavior: contain; }
-    dialog[open]::backdrop { animation: ad-bd-in 150ms ease-out; }
-    dialog[data-closing]::backdrop { animation: ad-bd-out 150ms ease-in forwards; }
+    dialog[open] { display: flex; flex-direction: column; animation: ad-in var(--px-motion-md, 140ms) steps(4, end); }
+    dialog[data-closing] { animation: ad-out var(--px-motion-md, 140ms) steps(4, end) forwards; }
+    dialog::backdrop {
+      background-color: var(--_px-backdrop);
+      background-image: repeating-conic-gradient(var(--px-dither-color, rgba(0, 0, 0, 0.16)) 0% 25%, transparent 0% 50%);
+      background-size: 4px 4px;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog[open]::backdrop { animation: ad-bd-in var(--px-motion-md, 140ms) steps(3, end); }
+    dialog[data-closing]::backdrop { animation: ad-bd-out var(--px-motion-md, 140ms) steps(3, end) forwards; }
 
     @keyframes ad-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes ad-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }

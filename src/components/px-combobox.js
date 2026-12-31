@@ -17,11 +17,11 @@ const TEMPLATE_HTML = `
       --_px-border: var(--px-border, #d0dde5);
       --_px-rune: var(--px-accent, #4ca7d8);
       --_px-rune-ink: var(--px-accent-fg, #0e1e29);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
       --_px-font-meta: var(--px-font-meta, 'Space Mono', ui-monospace, monospace);
       display: block;
       position: relative;
-      font-family: var(--_px-font-mono);
+      font-family: var(--_px-font-body);
     }
 
     :host([disabled]) {
@@ -39,7 +39,7 @@ const TEMPLATE_HTML = `
       min-height: var(--px-h-md, 36px);
       height: var(--px-h-md, 36px);
       background-color: var(--_px-input);
-      border: 1px solid var(--_px-border);
+      border: var(--px-bw, 1px) solid var(--_px-border);
       transition: background-color 140ms ease, border-color 140ms ease;
     }
 
@@ -131,7 +131,7 @@ const TEMPLATE_HTML = `
       max-height: 220px;
       overflow-y: auto;
       background-color: var(--_px-surface);
-      border: 2px solid var(--_px-border);
+      border: var(--px-bw, 1px) solid var(--_px-border);
     }
 
     .listbox[hidden] {

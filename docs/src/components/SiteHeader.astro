@@ -41,35 +41,14 @@ const isComponents = pathname.startsWith('/components');
     </div>
 
     <div class="header-right">
-      <px-dropdown align="end" id="theme-dropdown">
-        <button slot="trigger" type="button" class="header-ctrl" aria-label="Theme">
-          <PxDocIcon name="colors-swatch" size={15} />
-          <span id="theme-current" class="hide-xs">Cloud</span>
-          <PxDocIcon name="chevron-down" size={14} class="hide-xs" />
-        </button>
+      <button type="button" class="header-ctrl" id="cmd-trigger" aria-label="Open command palette">
+        <span>Cmd</span>
+        <span class="px-kbd hide-xs">Ctrl+K</span>
+      </button>
 
-        <button slot="item" type="button" data-value="base">
-          <span class="swatch-dot swatch-base"></span>
-          <span>Base</span>
-        </button>
-        <button slot="item" type="button" data-value="cloud">
-          <span class="swatch-dot swatch-cloud"></span>
-          <span>Cloud</span>
-        </button>
-        <button slot="item" type="button" data-value="stone">
-          <span class="swatch-dot swatch-stone"></span>
-          <span>Stone</span>
-        </button>
-        <button slot="item" type="button" data-value="wood">
-          <span class="swatch-dot swatch-wood"></span>
-          <span>Wood</span>
-        </button>
-      </px-dropdown>
-
-      <button type="button" class="header-ctrl" id="mode-toggle" aria-label="Toggle color mode">
-        <span data-icon-sun class="mode-icon"><PxDocIcon name="sun" size={15} /></span>
-        <span data-icon-moon class="mode-icon"><PxDocIcon name="moon" size={15} /></span>
-        <span id="mode-label" class="hide-xs">Dark</span>
+      <button type="button" class="header-ctrl" id="config-trigger" data-open="site-config-drawer" aria-label="Open configuration menu">
+        <PxDocIcon name="colors-swatch" size={15} />
+        <span>Config</span>
       </button>
     </div>
   </div>
@@ -81,45 +60,48 @@ const isComponents = pathname.startsWith('/components');
     top: 0;
     z-index: 45;
     flex-shrink: 0;
-    background-color: color-mix(in srgb, var(--px-bg) 92%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--px-border);
+    background-color: var(--px-surface);
+    border-bottom: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
   }
 
   .site-header-inner {
-    max-width: 1200px;
+    max-width: var(--px-shell-max, 1440px);
     margin: 0 auto;
-    padding: 0 24px;
-    height: 54px;
+    padding: 0;
+    height: 52px;
+    border-inline: var(--px-bw, 1px) solid var(--px-border);
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 12px;
+    gap: 0;
+    box-sizing: border-box;
   }
 
   .header-left,
   .header-right {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: stretch;
+    gap: 0;
     min-width: 0;
-  }
-
-  .header-left {
-    gap: 14px;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    padding: 0 20px;
+    border-inline-end: var(--px-bw, 1px) solid var(--px-border);
     text-decoration: none;
     color: var(--px-fg);
     font-family: var(--px-font-display);
-    font-size: 1.08rem;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1;
     flex: none;
+  }
+
+  .brand:hover {
+    background-color: var(--px-surface-2);
   }
 
   .brand-mark {
@@ -128,13 +110,18 @@ const isComponents = pathname.startsWith('/components');
   }
 
   .nav-link {
-    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 18px;
+    border-inline-end: var(--px-bw, 1px) solid var(--px-border);
     font-family: var(--px-font-meta);
-    font-size: 0.74rem;
+    font-size: 12px;
+    line-height: 1;
     color: var(--px-fg-muted);
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 120ms ease, color 120ms ease;
+    transition: background-color 75ms ease-out, color 75ms ease-out;
   }
 
   .nav-link:hover,
@@ -143,16 +130,23 @@ const isComponents = pathname.startsWith('/components');
     background-color: var(--px-surface-2);
   }
 
+  .header-right > :global(px-dropdown) {
+    display: flex;
+    align-items: stretch;
+  }
+
   .header-ctrl {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font: inherit;
     font-family: var(--px-font-meta);
-    font-size: 0.72rem;
-    height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--px-border);
+    font-size: 12px;
+    line-height: 1;
+    height: 100%;
+    padding: 0 14px;
+    border: 0;
+    border-inline-start: var(--px-bw, 1px) solid var(--px-border);
     background-color: var(--px-surface);
     color: var(--px-fg);
     cursor: pointer;
@@ -160,73 +154,18 @@ const isComponents = pathname.startsWith('/components');
     flex: none;
   }
 
-  .header-ctrl:hover {
-    border-color: var(--px-accent);
-    background-color: var(--px-surface-2);
-  }
-
-  .swatch-dot {
-    width: 10px;
-    height: 10px;
-    display: inline-block;
-    flex: none;
-  }
-
-  .swatch-base {
-    background: #111111;
-    border: 1px solid #888;
-  }
-
-  .swatch-cloud {
-    background: #3c94c4;
-  }
-
-  .swatch-stone {
-    background: #5a8257;
-  }
-
-  .swatch-wood {
-    background: #c98832;
-  }
-
-  .mode-icon {
+  .header-ctrl .px-kbd {
+    height: 18px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 1;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
   }
 
-  /* Show current mode icon: Sun in light mode, Moon in dark mode */
-  [data-icon-sun] {
-    display: inline-flex;
-  }
-
-  [data-icon-moon] {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-px-mode="light"])) [data-icon-sun] {
-      display: none;
-    }
-    :global(:root:not([data-px-mode="light"])) [data-icon-moon] {
-      display: inline-flex;
-    }
-  }
-
-  :global(:root[data-px-mode="dark"]) [data-icon-sun] {
-    display: none;
-  }
-
-  :global(:root[data-px-mode="dark"]) [data-icon-moon] {
-    display: inline-flex;
-  }
-
-  :global(:root[data-px-mode="light"]) [data-icon-sun] {
-    display: inline-flex;
-  }
-
-  :global(:root[data-px-mode="light"]) [data-icon-moon] {
-    display: none;
+  .header-ctrl:hover {
+    background-color: var(--px-surface-2);
+    color: var(--px-accent);
   }
 
   .mobile-menu-btn {
@@ -250,7 +189,8 @@ const isComponents = pathname.startsWith('/components');
       padding: 0 8px;
     }
     .site-header-inner {
-      padding: 0 14px;
+      padding: 0;
+      border-inline: 0;
     }
   }
 </style>

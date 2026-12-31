@@ -76,7 +76,7 @@ const isOpen = collapsible ? defaultOpen : true;
   }
 
   .code-block-bordered {
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
   }
 
   .code-block-bar {
@@ -84,9 +84,9 @@ const isOpen = collapsible ? defaultOpen : true;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 7px 12px;
+    padding: 8px 32px;
     background-color: var(--px-surface-2);
-    border-top: 1px solid var(--px-border);
+    border-top: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .code-block-bordered .code-block-bar {
@@ -118,7 +118,7 @@ const isOpen = collapsible ? defaultOpen : true;
     --px-shiki-token-string-expression: var(--px-success);
     --px-shiki-token-parameter: var(--px-fg);
     --px-shiki-token-link: var(--px-accent);
-    border-top: 1px solid var(--px-border);
+    border-top: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
     background-color: var(--px-surface-input);
     min-width: 0;
     overflow-x: auto;
@@ -145,7 +145,7 @@ const isOpen = collapsible ? defaultOpen : true;
 
   .code-block-wrap :global(pre.astro-code) {
     margin: 0;
-    padding: 14px 16px;
+    padding: 18px 32px;
     background-color: transparent !important;
     font-family: var(--px-font-mono);
     font-weight: 500;

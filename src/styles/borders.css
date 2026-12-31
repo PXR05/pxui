@@ -53,24 +53,59 @@
   }
 
   .px-border-all {
-    border: 2px solid var(--px-border);
+    border: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
   }
 
   .px-border-top {
-    border-top: 2px solid var(--px-border);
+    border-top: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
   }
 
   .px-stepped-edge {
+    --_s: calc(var(--px-unit, 2px) * 2);
     clip-path: polygon(
-      4px 0%,
-      calc(100% - 4px) 0%,
-      100% 4px,
-      100% calc(100% - 4px),
-      calc(100% - 4px) 100%,
-      4px 100%,
-      0% calc(100% - 4px),
-      0% 4px
+      var(--_s) 0%,
+      calc(100% - var(--_s)) 0%,
+      100% var(--_s),
+      100% calc(100% - var(--_s)),
+      calc(100% - var(--_s)) 100%,
+      var(--_s) 100%,
+      0% calc(100% - var(--_s)),
+      0% var(--_s)
     );
+  }
+
+  .px-notched {
+    --_n: var(--px-unit, 2px);
+    clip-path: polygon(
+      var(--_n) 0%,
+      calc(100% - var(--_n)) 0%,
+      100% var(--_n),
+      100% calc(100% - var(--_n)),
+      calc(100% - var(--_n)) 100%,
+      var(--_n) 100%,
+      0% calc(100% - var(--_n)),
+      0% var(--_n)
+    );
+  }
+
+  .px-chamfer {
+    --_c: calc(var(--px-unit, 2px) * 3);
+    clip-path: polygon(
+      var(--_c) 0%,
+      calc(100% - var(--_c)) 0%,
+      100% var(--_c),
+      100% calc(100% - var(--_c)),
+      calc(100% - var(--_c)) 100%,
+      var(--_c) 100%,
+      0% calc(100% - var(--_c)),
+      0% var(--_c)
+    );
+  }
+
+  .px-bezel {
+    border: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border-strong);
+    outline: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
+    outline-offset: calc(var(--px-bw, var(--px-unit, 2px)) * -2);
   }
 
   .px-blur-top {

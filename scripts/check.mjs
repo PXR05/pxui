@@ -30,10 +30,16 @@ test('all 18 Web Components/helpers and pixelGrid are SSR-safe in Node', async (
     'PxCombobox', 'PxSelect', 'PxNumberField', 'PxSwitch',
     'PxToggle', 'PxToggleGroup', 'PxToolbar',
     'PxDropdown', 'PxContextMenu', 'PxPopover', 'PxTooltip',
-    'PxToastRegion', 'pxToast', 'defineAll'
+    'PxToastRegion', 'pxToast',
+    'PxSplit', 'PxCommand', 'PxKnob', 'PxMeterBar', 'PxLogView',
+    'PxFader', 'PxXyPad', 'PxSparkline', 'PxLedMatrix',
+    'defineAll', 'installGridNav'
   ]) {
     assert.equal(typeof entry[name], 'function', `${name} must be exported as function`);
   }
+  assert.equal(typeof entry.sound.playTick, 'function');
+  assert.equal(typeof entry.pixelGrid.buildBezelFrame, 'function');
+  assert.ok(entry.pixelGrid.buildBezelFrame({ w: 32, h: 16 }).length > 0);
   assert.ok(entry.pixelGrid.CLOUD_TOP_RECTS.length > 0);
   assert.ok(entry.pixelGrid.STONE_TOP_RECTS.length > 0);
   assert.ok(entry.pixelGrid.WOOD_TOP_RECTS.length > 0);
@@ -47,6 +53,10 @@ test('tokens.css defines base, cloud (light/dark), stone (moss), and wood', asyn
     'data-px-theme="cloud"',
     'data-px-theme="stone"',
     'data-px-theme="wood"',
+    'data-px-theme="slate"',
+    'data-px-theme="paper"',
+    'data-px-theme="lcd"',
+    'data-px-theme="phosphor"',
     '#5a8257',
     '#8aad53',
     'data-px-mode="light"',
@@ -68,7 +78,8 @@ test('alert-dialog and drawer have enter/exit animation handling', async () => {
 test('Astro build generated showcase landing, components index, and individual pages', async () => {
   const landing = await fs.readFile(path.join(rootDir, 'docs/dist/index.html'), 'utf8');
   assert.match(landing, /showcase-grid/);
-  assert.match(landing, /id="theme-dropdown"/);
+  assert.match(landing, /id="site-config-drawer"/);
+  assert.match(landing, /id="config-trigger"/);
   assert.match(landing, /id="mobile-nav-drawer"/);
   const systemPage = await fs.readFile(path.join(rootDir, 'docs/dist/system/index.html'), 'utf8');
   assert.match(systemPage, /Design system/);

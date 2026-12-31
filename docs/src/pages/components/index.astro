@@ -27,8 +27,11 @@ import { CATEGORIES, CATALOG } from "../../data/catalog";
     const items = CATALOG.filter((item) => item.category === category);
     return (
       <section class="dir-section" data-doc-section>
-        <h2 class="dir-cat">{category}</h2>
-        <div class="grid-3">
+        <div class="px-pane-header dir-cat">
+          <span>{category}</span>
+          <span class="px-muted">{items.length}</span>
+        </div>
+        <div class="px-grid-flush dir-grid" data-cols="3">
           {items.map((item) => (
             <a
               href={`/components/${item.slug}`}
@@ -62,67 +65,67 @@ import { CATEGORIES, CATALOG } from "../../data/catalog";
 
 <style>
   .dir-header {
-    display: grid;
-    gap: 12px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--px-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px;
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .dir-title {
     margin: 0;
     font-family: var(--px-font-display);
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.08;
-    text-box: trim-both cap alphabetic;
   }
 
   .dir-lead {
-    margin: 0;
-    max-width: 62ch;
-    font-size: 0.96rem;
+    margin: 6px 0 0;
+    max-width: 56ch;
+    font-size: 0.88rem;
   }
 
   .dir-search-wrap {
-    max-width: 340px;
-    margin-top: 6px;
+    width: min(300px, 100%);
   }
 
   .dir-section {
-    display: grid;
-    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    border-bottom: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);
   }
 
   .dir-cat {
-    margin: 0;
-    font-family: var(--px-font-display);
-    font-size: 1.15rem;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--px-border);
+    height: 40px;
+    padding: 0 24px;
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .dir-card {
     display: grid;
-    gap: 8px;
-    padding: 18px;
+    gap: 10px;
+    padding: 24px;
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
     text-decoration: none;
     color: var(--px-fg);
     min-width: 0;
-    transition: border-color 120ms ease, background-color 120ms ease;
+    align-content: start;
+    transition: background-color var(--px-motion-fast, 90ms) steps(2, end);
   }
 
   .dir-card:hover {
-    border-color: var(--px-accent);
-    background-color: color-mix(in srgb, var(--px-surface) 92%, var(--px-accent));
+    background-color: var(--px-surface-2);
   }
 
   .dir-card-title {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   .dir-card-desc {
     font-size: 0.78rem;
+    line-height: 1.45;
   }
 
   .dir-card[hidden],
@@ -133,6 +136,7 @@ import { CATEGORIES, CATALOG } from "../../data/catalog";
 
   .dir-empty {
     margin: 0;
+    padding: 32px;
     font-size: 0.9rem;
   }
 </style>

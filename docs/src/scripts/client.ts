@@ -1,18 +1,14 @@
 import "@pxui/index.js";
-import { pxToast } from "@pxui/index.js";
+import { pxToast, sound } from "@pxui/index.js";
 
 const root = document.documentElement;
-const themeDropdown = document.getElementById("theme-dropdown");
-const themeCurrent = document.getElementById("theme-current");
-const modeBtn = document.getElementById("mode-toggle");
-const modeLabel = document.getElementById("mode-label");
-
-const THEME_LABELS: Record<string, string> = {
-  base: "Base",
-  cloud: "Cloud",
-  stone: "Stone",
-  wood: "Wood",
-};
+const cfgSoundSwitch = document.getElementById("cfg-sound-switch") as
+  | (HTMLElement & { checked?: boolean })
+  | null;
+const cmdTrigger = document.getElementById("cmd-trigger");
+const globalCmd = document.getElementById("global-command") as
+  | (HTMLElement & { showModal?: () => void })
+  | null;
 
 function getSystemDark() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -25,33 +21,110 @@ function getCurrentMode(): "light" | "dark" {
 }
 
 function syncThemeUI() {
-  const active = root.dataset.pxTheme || "cloud";
-  if (themeCurrent) {
-    themeCurrent.textContent = THEME_LABELS[active] || "Cloud";
+  const active = root.dataset.pxTheme || "slate";
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-theme]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cfgTheme === active));
   }
-  const isDark = getCurrentMode() === "dark";
-  if (modeLabel) {
-    modeLabel.textContent = isDark ? "Dark" : "Light";
+  const mode = getCurrentMode();
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-mode]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cfgMode === mode));
+  }
+  const borderVal = root.dataset.pxBorder || "1";
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-border]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cfgBorder === borderVal));
+  }
+  const sfxOn = root.dataset.pxSound === "on";
+  if (cfgSoundSwitch && Boolean(cfgSoundSwitch.checked) !== sfxOn) {
+    cfgSoundSwitch.checked = sfxOn;
   }
 }
 
-themeDropdown?.addEventListener("px-select", (e) => {
-  const ev = e as CustomEvent<{ value: string }>;
-  const theme = ev.detail.value || "cloud";
+function setTheme(theme: string) {
   root.dataset.pxTheme = theme;
   try {
     localStorage.setItem("pxui-theme", theme);
   } catch {}
   syncThemeUI();
-});
+  document.dispatchEvent(new CustomEvent("px-theme-change", { detail: { theme } }));
+}
 
-modeBtn?.addEventListener("click", () => {
-  const next = getCurrentMode() === "dark" ? "light" : "dark";
+function setMode(next: "light" | "dark") {
   root.dataset.pxMode = next;
   try {
     localStorage.setItem("pxui-mode", next);
   } catch {}
   syncThemeUI();
+}
+
+function toggleMode() {
+  setMode(getCurrentMode() === "dark" ? "light" : "dark");
+}
+
+function setSound(next: boolean) {
+  sound.setSoundEnabled(next);
+  try {
+    localStorage.setItem("pxui-sound", next ? "on" : "off");
+  } catch {}
+  if (next) sound.playToggle(true);
+  syncThemeUI();
+  document.dispatchEvent(new CustomEvent("px-sound-change", { detail: { enabled: next } }));
+}
+
+function toggleSound() {
+  setSound(root.dataset.pxSound !== "on");
+}
+
+function setBorder(next: string) {
+  root.dataset.pxBorder = next;
+  try {
+    localStorage.setItem("pxui-border", next);
+  } catch {}
+  syncThemeUI();
+  document.dispatchEvent(new CustomEvent("px-border-change", { detail: { border: Number(next) } }));
+}
+
+function toggleBorder() {
+  setBorder((root.dataset.pxBorder || "1") === "1" ? "2" : "1");
+}
+
+for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-theme]")) {
+  btn.addEventListener("click", () => setTheme(btn.dataset.cfgTheme || "slate"));
+}
+
+for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-mode]")) {
+  btn.addEventListener("click", () => setMode(btn.dataset.cfgMode === "light" ? "light" : "dark"));
+}
+
+for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-cfg-border]")) {
+  btn.addEventListener("click", () => setBorder(btn.dataset.cfgBorder || "1"));
+}
+
+cfgSoundSwitch?.addEventListener("px-change", (e) => {
+  const checked = Boolean((e as CustomEvent<{ checked: boolean }>).detail?.checked);
+  setSound(checked);
+});
+
+document.addEventListener("px-theme-change", syncThemeUI);
+document.addEventListener("px-sound-change", syncThemeUI);
+document.addEventListener("px-border-change", syncThemeUI);
+
+cmdTrigger?.addEventListener("click", () => globalCmd?.showModal?.());
+
+globalCmd?.addEventListener("px-select", (e) => {
+  const ev = e as CustomEvent<{ value: string; label: string }>;
+  const val = ev.detail.value || "";
+  if (val.startsWith("theme:")) {
+    setTheme(val.slice(6));
+    pxToast({ title: "Substrate switched", description: ev.detail.label });
+  } else if (val === "action:mode") {
+    toggleMode();
+  } else if (val === "action:border") {
+    toggleBorder();
+  } else if (val === "action:sound") {
+    toggleSound();
+  } else if (val.startsWith("nav:")) {
+    window.location.href = val.slice(4);
+  }
 });
 
 window

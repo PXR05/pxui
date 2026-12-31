@@ -15,7 +15,7 @@ const TEMPLATE_HTML = `
       --_px-danger: var(--px-danger, #9e3223);
       --_px-border: var(--px-border, #d0dde5);
       --_px-font-meta: var(--px-font-meta, 'Space Mono', ui-monospace, monospace);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
 
       position: fixed;
       z-index: 100;
@@ -42,8 +42,8 @@ const TEMPLATE_HTML = `
       color: var(--_px-fg);
       border: 2px solid var(--_px-border);
       border-inline-start: 4px solid var(--_px-info);
-      font-family: var(--_px-font-mono);
-      animation: toast-in 150ms ease-out;
+      font-family: var(--_px-font-body);
+      animation: toast-in var(--px-motion-md, 140ms) steps(4, end);
     }
 
     .toast[data-tone="success"] { border-inline-start-color: var(--_px-success); }

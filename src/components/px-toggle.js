@@ -20,7 +20,7 @@ const TOGGLE_TEMPLATE = `
       font-size: var(--px-text-xs, 12px);
       font-weight: 700;
       line-height: 1;
-      min-height: var(--px-h-sm, 32px);
+      min-height: var(--px-h-md, 36px);
       height: 100%;
       width: 100%;
       padding: 0 12px;
@@ -30,7 +30,7 @@ const TOGGLE_TEMPLATE = `
       gap: 8px;
       background-color: var(--_px-surface-2);
       color: var(--_px-fg);
-      border: var(--px-toggle-border, 1px solid var(--px-border, transparent));
+      border: var(--px-toggle-border, var(--px-bw, 1px) solid var(--px-border, transparent));
       cursor: pointer;
       transition: background-color 120ms ease, color 120ms ease;
     }
@@ -128,7 +128,7 @@ export class PxToggleGroup extends BaseElement {
     super();
     if (typeof this.attachShadow !== 'function') return;
     const root = this.attachShadow({ mode: 'open' });
-    root.innerHTML = `<style>:host { --px-toggle-border: 0; display: inline-flex; align-items: stretch; gap: 0; border: 1px solid var(--px-border, #d0dde5); } ::slotted(*) { border: 0 !important; border-inline-end: 1px solid var(--px-border, #d0dde5) !important; } ::slotted(:last-child) { border-inline-end: 0 !important; }</style><slot></slot>`;
+    root.innerHTML = `<style>:host { --px-toggle-border: 0; display: inline-flex; align-items: stretch; gap: 0; min-height: var(--px-h-md, 36px); border: var(--px-bw, 1px) solid var(--px-border, #d0dde5); vertical-align: middle; } ::slotted(*) { border: 0 !important; border-inline-end: var(--px-bw, 1px) solid var(--px-border, #d0dde5) !important; } ::slotted(:last-child) { border-inline-end: 0 !important; }</style><slot></slot>`;
   }
 
   connectedCallback() {

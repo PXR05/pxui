@@ -28,7 +28,7 @@ const TEMPLATE_HTML = `
     :host([placement="left"]) .panel { top: 0; left: auto; right: calc(100% + 8px); }
 
     .panel[hidden] { display: none; }
-    .panel:not([hidden]) { animation: px-pop-in 120ms ease-out; }
+    .panel:not([hidden]) { animation: px-pop-in var(--px-motion-fast, 90ms) steps(3, end); }
     @keyframes px-pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { .panel:not([hidden]) { animation: none; } }
   </style>

@@ -11,7 +11,7 @@ const TEMPLATE_HTML = `
       --_px-focus: var(--px-focus, #4ca7d8);
       --_px-backdrop: var(--px-backdrop, rgba(20, 35, 46, 0.42));
       --_px-font-display: var(--px-font-display, 'Silkscreen', ui-monospace, monospace);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
       display: contents;
     }
 
@@ -21,7 +21,7 @@ const TEMPLATE_HTML = `
       background-color: var(--_px-surface);
       color: var(--_px-fg);
       border: 0;
-      border-left: 2px solid var(--_px-border);
+      border-left: var(--px-bw, 1px) solid var(--_px-border);
       padding: 0;
       margin: 0 0 0 auto;
       width: min(var(--_drawer-w, 440px), 100vw);
@@ -29,27 +29,33 @@ const TEMPLATE_HTML = `
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      font-family: var(--_px-font-mono);
+      font-family: var(--_px-font-body);
     }
 
     :host([side="left"]) dialog:modal {
       margin: 0 auto 0 0;
       border-left: 0;
-      border-right: 2px solid var(--_px-border);
+      border-right: var(--px-bw, 1px) solid var(--_px-border);
     }
 
     :host([size="sm"]) dialog:modal { --_drawer-w: 320px; }
     :host([size="lg"]) dialog:modal { --_drawer-w: 620px; }
     :host([size="full"]) dialog:modal { --_drawer-w: 100vw; border: 0; }
 
-    dialog[open] { display: flex; flex-direction: column; animation: slide-in-r 160ms ease-out; }
-    dialog[data-closing] { animation: slide-out-r 160ms ease-in forwards; }
-    :host([side="left"]) dialog[open] { animation: slide-in-l 160ms ease-out; }
-    :host([side="left"]) dialog[data-closing] { animation: slide-out-l 160ms ease-in forwards; }
+    dialog[open] { display: flex; flex-direction: column; animation: slide-in-r var(--px-motion-md, 140ms) steps(4, end); }
+    dialog[data-closing] { animation: slide-out-r var(--px-motion-md, 140ms) steps(4, end) forwards; }
+    :host([side="left"]) dialog[open] { animation: slide-in-l var(--px-motion-md, 140ms) steps(4, end); }
+    :host([side="left"]) dialog[data-closing] { animation: slide-out-l var(--px-motion-md, 140ms) steps(4, end) forwards; }
 
-    dialog::backdrop { background-color: var(--_px-backdrop); overflow: hidden; overscroll-behavior: contain; }
-    dialog[open]::backdrop { animation: dr-bd-in 160ms ease-out; }
-    dialog[data-closing]::backdrop { animation: dr-bd-out 160ms ease-in forwards; }
+    dialog::backdrop {
+      background-color: var(--_px-backdrop);
+      background-image: repeating-conic-gradient(var(--px-dither-color, rgba(0, 0, 0, 0.16)) 0% 25%, transparent 0% 50%);
+      background-size: 4px 4px;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog[open]::backdrop { animation: dr-bd-in var(--px-motion-md, 140ms) steps(3, end); }
+    dialog[data-closing]::backdrop { animation: dr-bd-out var(--px-motion-md, 140ms) steps(3, end) forwards; }
 
     @keyframes slide-in-r { from { transform: translateX(32px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     @keyframes slide-out-r { from { transform: translateX(0); opacity: 1; } to { transform: translateX(32px); opacity: 0; } }
@@ -64,8 +70,9 @@ const TEMPLATE_HTML = `
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--_px-surface-2);
+      height: 52px;
+      padding: 0 20px;
+      border-bottom: var(--px-bw, 1px) solid var(--_px-border);
     }
 
     .title {
@@ -94,7 +101,7 @@ const TEMPLATE_HTML = `
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 16px 20px;
+      padding: 24px 20px;
       font-size: var(--px-text-md, 14px);
       overscroll-behavior: contain;
     }

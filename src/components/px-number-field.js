@@ -21,7 +21,7 @@ const TEMPLATE_HTML = `
       align-items: stretch;
       height: var(--px-h-md, 36px);
       background-color: var(--_px-input);
-      border: 1px solid var(--px-border, #d0dde5);
+      border: var(--px-bw, 1px) solid var(--px-border, #d0dde5);
       box-sizing: border-box;
     }
 
@@ -42,8 +42,8 @@ const TEMPLATE_HTML = `
       display: grid;
       place-items: center;
     }
-    button.dec { border-inline-end: 1px solid var(--px-border, #d0dde5); }
-    button.inc { border-inline-start: 1px solid var(--px-border, #d0dde5); }
+    button.dec { border-inline-end: var(--px-bw, 1px) solid var(--px-border, #d0dde5); }
+    button.inc { border-inline-start: var(--px-bw, 1px) solid var(--px-border, #d0dde5); }
     button:hover { background-color: color-mix(in srgb, var(--_px-surface-2) 82%, var(--_px-fg)); }
 
     input {

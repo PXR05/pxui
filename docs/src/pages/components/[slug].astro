@@ -56,7 +56,10 @@ const { item, prev, next } = Astro.props;
   </div>
 
   <section class="doc-api">
-    <h2 class="doc-api-title">Api reference</h2>
+    <div class="px-pane-header">
+      <span>API Reference</span>
+      <span class="px-muted">{item.api.length} entries</span>
+    </div>
     <div class="px-table-wrap doc-api-wrap">
       <table class="px-table px-table-compact">
         <thead>
@@ -83,7 +86,7 @@ const { item, prev, next } = Astro.props;
 
   <div class="pager">
     {prev ? (
-      <a class="px-btn" href={`/components/${prev.slug}`}>
+      <a class="px-btn" data-variant="outline" data-size="sm" href={`/components/${prev.slug}`}>
         <PxDocIcon name="arrow-left" size={14} />
         <span>{prev.title}</span>
       </a>
@@ -91,7 +94,7 @@ const { item, prev, next } = Astro.props;
       <span />
     )}
     {next ? (
-      <a class="px-btn" href={`/components/${next.slug}`}>
+      <a class="px-btn" data-variant="outline" data-size="sm" href={`/components/${next.slug}`}>
         <span>{next.title}</span>
         <PxDocIcon name="arrow-right" size={14} />
       </a>
@@ -105,8 +108,8 @@ const { item, prev, next } = Astro.props;
   .doc-header {
     display: grid;
     gap: 12px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--px-border);
+    padding: 32px;
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .doc-title-row {
@@ -119,46 +122,49 @@ const { item, prev, next } = Astro.props;
   .doc-title {
     margin: 0;
     font-family: var(--px-font-display);
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
     line-height: 1.08;
-    text-box: trim-both cap alphabetic;
   }
 
   .doc-summary {
     margin: 0;
     max-width: 64ch;
-    font-size: 0.96rem;
+    font-size: 0.9rem;
   }
 
   .doc-examples {
-    display: grid;
-    gap: 28px;
+    display: flex;
+    flex-direction: column;
   }
 
   .doc-api {
-    display: grid;
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    border-top: var(--px-bw, 1px) solid var(--px-border);
   }
 
-  .doc-api-title {
-    margin: 0;
-    font-family: var(--px-font-display);
-    font-size: 1.15rem;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--px-border);
-    color: var(--px-fg);
+  .doc-api > .px-pane-header {
+    height: 40px;
+    padding: 0 32px;
   }
 
   .doc-api-wrap {
-    border: 1px solid var(--px-border);
+    border: 0 !important;
+  }
+
+  .doc-api-wrap :global(.px-table th),
+  .doc-api-wrap :global(.px-table td) {
+    padding: 12px 24px;
   }
 
   .pager {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--px-border);
+    padding: 18px 32px;
+    border-top: var(--px-bw, 1px) solid var(--px-border);
+    background-color: var(--px-surface-2);
   }
 </style>

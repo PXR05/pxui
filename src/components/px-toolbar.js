@@ -31,12 +31,13 @@ export class PxToolbar extends BaseElement {
           align-items: stretch;
           gap: 0;
           padding: 0;
+          min-height: var(--px-h-md, 36px);
           background-color: var(--px-surface, #ffffff);
-          border: 1px solid var(--px-border, #d0dde5);
+          border: var(--px-bw, 1px) solid var(--px-border, #d0dde5);
         }
         ::slotted(*) {
           border: 0 !important;
-          border-inline-end: 1px solid var(--px-border, #d0dde5) !important;
+          border-inline-end: var(--px-bw, 1px) solid var(--px-border, #d0dde5) !important;
           height: auto;
         }
         ::slotted(:last-child) {

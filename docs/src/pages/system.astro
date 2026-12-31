@@ -6,13 +6,14 @@ import { CATEGORIES, CATALOG } from "../data/catalog";
 const chapters = [
   ["principles", "01", "Principles"],
   ["typography", "02", "Typography"],
-  ["color", "03", "Color & themes"],
-  ["spacing", "04", "Spacing & layers"],
-  ["surfaces", "05", "Surfaces & frames"],
-  ["motion", "06", "Dither & motion"],
-  ["states", "07", "States"],
-  ["architecture", "08", "Accessibility"],
-  ["setup", "09", "Setup & map"],
+  ["color", "03", "Color and themes"],
+  ["spacing", "04", "Layout and spacing"],
+  ["surfaces", "05", "Surfaces and bezels"],
+  ["motion", "06", "Dither and motion"],
+  ["states", "07", "Interaction states"],
+  ["feedback", "08", "Sound and keyboard"],
+  ["architecture", "09", "Accessibility"],
+  ["setup", "10", "Setup and map"],
 ];
 
 const colorGroups = [
@@ -21,7 +22,7 @@ const colorGroups = [
     ["--px-bg", "--px-surface", "--px-surface-2", "--px-surface-input"],
   ],
   [
-    "Text & borders",
+    "Text and borders",
     ["--px-fg", "--px-fg-muted", "--px-border", "--px-border-strong"],
   ],
   [
@@ -31,15 +32,40 @@ const colorGroups = [
   ["Status", ["--px-success", "--px-warning", "--px-danger", "--px-focus"]],
 ] as const;
 
+const themeCards = [
+  ["slate", "Slate", "dark", "Dark hairline", "Accent"],
+  ["paper", "Paper", "light", "Static e-ink", "Accent"],
+  ["lcd", "LCD", "light", "Olive matrix", "Accent"],
+  ["phosphor", "Phosphor", "dark", "Amber terminal", "Accent"],
+  ["base", "Base", "light", "Light mono", "Outline"],
+  ["base", "Base", "dark", "Dark mono", "Outline"],
+  ["cloud", "Cloud", "light", "Light sky", "Accent"],
+  ["cloud", "Cloud", "dark", "Dark sky", "Accent"],
+  ["stone", "Stone", "light", "Light moss", "Accent"],
+  ["stone", "Stone", "dark", "Dark moss", "Accent"],
+  ["wood", "Wood", "light", "Light amber", "Accent"],
+  ["wood", "Wood", "dark", "Dark amber", "Accent"],
+] as const;
+
 const spaces = [
-  ["--px-space-1", "4px", "Tight inner badge/icon spacing"],
-  ["--px-space-2", "8px", "Inline label & control inner gaps"],
-  ["--px-space-3", "12px", "Compact cell & table inner padding"],
-  ["--px-space-4", "16px", "Default cell & card inner padding"],
-  ["--px-space-5", "24px", "Large panel inner padding"],
-  ["--px-h-sm", "32px", "Compact toolbar, toggle & pagination min-height"],
-  ["--px-h-md", "36px", "Default button, input & select min-height"],
-  ["--px-h-lg", "44px", "Hero & primary CTA min-height"],
+  ["--px-space-1", "4px", "Tight badge and icon spacing"],
+  ["--px-space-2", "8px", "Inline label and control gaps"],
+  ["--px-space-3", "12px", "Compact cell and table padding"],
+  ["--px-space-4", "16px", "Default cell and card padding"],
+  ["--px-space-5", "24px", "Large panel padding"],
+  ["--px-space-6", "32px", "Section inner padding"],
+  ["--px-h-sm", "32px", "Compact toolbar, toggle, and pagination height"],
+  ["--px-h-md", "36px", "Default button, input, and select height"],
+  ["--px-h-lg", "44px", "Large action button height"],
+  ["--px-bw", "1px", "Hairline border width (1px or 2px)"],
+];
+
+const layoutPrimitives = [
+  [".px-shell", "Centered outer frame with hairline side borders and a 1440px max width"],
+  [".px-grid-flush", "Edge-to-edge CSS grid using 1px background gaps over --px-border"],
+  [".px-stack-flush", "Vertical stack of sections separated by shared hairline dividers"],
+  [".px-bar", "Full-width horizontal bar for headers, toolbars, and footers"],
+  [".px-cell", "Padded content cell inside a flush grid or stack"],
 ];
 
 const typeScale = [
@@ -48,7 +74,6 @@ const typeScale = [
     "Silkscreen",
     "clamp(1.9rem, 4vw, 2.8rem)",
     "1.08",
-    "Page titles",
     "px-display",
     "1.9rem",
   ],
@@ -57,52 +82,60 @@ const typeScale = [
     "Silkscreen",
     "1.25rem",
     "1.2",
-    "Section titles, modal headers",
     "px-display",
     "1.2rem",
   ],
   [
-    "UI Label",
+    "UI label",
     "Departure Mono",
     "0.75rem",
     "1.2",
-    "Buttons, tabs, badges, nav",
     "px-meta",
     "0.78rem",
   ],
   [
     "Body",
-    "IBM Plex Mono",
-    "0.94rem",
+    "Space Grotesk",
+    "0.96rem",
     "1.62",
-    "Paragraphs, inputs, descriptions",
-    "px-mono",
-    "0.92rem",
+    "px-body",
+    "0.96rem",
   ],
   [
     "Code",
     "IBM Plex Mono",
     "0.8rem",
     "1.5",
-    "Snippets, tokens, tables",
     "px-mono",
     "0.8rem",
   ],
 ];
 
 const setupCode = `import '@polyzero/ui/css';
-import '@polyzero/ui';
+import '@polyzero/ui';`;
 
-// Set theme and mode on <html> or any container:
-// data-px-theme="base | cloud | stone | wood"
-// data-px-mode="light | dark"`;
+const htmlAttrsCode = `<html
+  data-px-theme="slate"
+  data-px-mode="dark"
+  data-px-border="1"
+  data-px-sound="on"
+>`;
+
+const soundCode = `import { sound, installGridNav } from '@polyzero/ui';
+
+sound.setSoundEnabled(true);
+sound.playTick();
+sound.playToggle(true);
+sound.playStep(1);
+
+installGridNav(document.querySelector('[data-px-nav="grid"]'));`;
 ---
 
 <GuideLayout
   title="System"
   description="Design system documentation for pxui."
   heading="Design system"
-  lead={`pxui is a pixel UI kit built on CSS tokens, native HTML, and Web Components. This page covers the rules, tokens, and patterns shared across all ${CATALOG.length} components.`}
+  lead={`Tokens, layout rules, themes, and architecture shared across all ${CATALOG.length} components in pxui.`}
   tocTitle="System"
   toc={chapters}
 >
@@ -112,41 +145,39 @@ import '@polyzero/ui';
       <h2>Principles</h2>
     </div>
     <p>
-      Every component follows four constraints. Keeping them strict stops
-      individual controls from drifting and makes themes predictable across
-      light and dark modes.
+      Every component follows four rules so individual controls stay consistent
+      across light mode, dark mode, and every built-in theme.
     </p>
     <div class="grid-2">
       <div class="sys-note">
-        <strong>Zero radius, zero shadow</strong>
+        <strong>Sharp corners and flat surfaces</strong>
         <p>
-          <code>border-radius: 0</code> and <code>box-shadow: none</code> are
-          enforced globally. Hard corners keep pixel art, borders, and
-          typography aligned on the same grid.
+          Global <code>border-radius: 0</code> and <code>box-shadow: none</code>{" "}
+          keep borders, pixel art, and monospace type aligned on the same grid.
         </p>
       </div>
       <div class="sys-note">
         <strong>Edge-to-edge hairline grid</strong>
         <p>
-          No outer paddings—only inner cell padding. Elements adapt to cell
-          width and height, and separation is handled by non-overlapping 1px
-          borders, surface contrast, or typography.
+          Containers avoid outer gutters and rely on inner cell padding instead,
+          so adjacent panels share single non-overlapping borders via{" "}
+          <code>--px-bw</code>.
         </p>
       </div>
       <div class="sys-note">
         <strong>Native HTML first</strong>
         <p>
-          Buttons, checkboxes, radios, sliders, meters, progress, and
-          disclosures stay native elements styled with classes. Custom elements
-          exist only when state or keyboard logic is required.
+          Buttons, checkboxes, radios, sliders, meters, progress bars, and
+          disclosures remain plain HTML elements styled with classes, while Web
+          Components handle stateful or keyboard-heavy controls.
         </p>
       </div>
       <div class="sys-note">
-        <strong>Zero runtime weight</strong>
+        <strong>Zero runtime dependencies</strong>
         <p>
-          No framework runtime, no icon package, no build step required for
-          consumers. Import the CSS and ES modules directly in Svelte, React,
-          Vue, Astro, or plain HTML.
+          The package ships plain CSS and ES modules with no framework runtime
+          or icon bundle, so it works directly in React, Svelte, Vue, Astro, or
+          static HTML.
         </p>
       </div>
     </div>
@@ -158,9 +189,11 @@ import '@polyzero/ui';
       <h2>Typography</h2>
     </div>
     <p>
-      Three monospace fonts split display, UI chrome, and reading text.
-      Departure Mono sits between Silkscreen and IBM Plex Mono so controls still
-      feel pixel-native without hurting legibility.
+      Space Grotesk handles body copy and form inputs for comfortable reading,
+      while Departure Mono labels buttons, tabs, and navigation so controls keep
+      a crisp pixel feel in normal sentence case. Silkscreen is available for
+      display accents, and IBM Plex Mono is reserved for code blocks and numeric
+      readouts.
     </p>
 
     <div class="px-table-wrap guide-table-wrap">
@@ -174,7 +207,7 @@ import '@polyzero/ui';
           </tr>
         </thead>
         <tbody>
-          {typeScale.map(([role, font, size, lh, _use, cls, sampleSize]) => (
+          {typeScale.map(([role, font, size, lh, cls, sampleSize]) => (
             <tr>
               <td>
                 <strong>{role}</strong>
@@ -201,11 +234,12 @@ import '@polyzero/ui';
       <span class="px-meta px-muted sys-meta-sm">
         Release note · Departure Mono
       </span>
-      <h3 class="px-display sys-sample-heading">Version 0.1.0</h3>
+      <h3 class="sys-sample-heading">Version 0.2.0</h3>
       <p class="sys-sample-body">
-        IBM Plex Mono carries paragraphs, table data, and form values.
-        Silkscreen anchors page titles. Departure Mono labels buttons, tabs,
-        badges, and navigation links.
+        Space Grotesk handles paragraphs, table copy, and form inputs, while
+        Departure Mono labels buttons, tabs, badges, and navigation links.
+        IBM Plex Mono formats code snippets and tabular numbers, and Silkscreen
+        is available through <code>.px-display</code> for block headings.
       </p>
       <div class="row">
         <button
@@ -214,7 +248,7 @@ import '@polyzero/ui';
           data-variant="primary"
           data-size="sm"
         >
-          Deploy
+          Save
         </button>
         <button
           type="button"
@@ -232,13 +266,13 @@ import '@polyzero/ui';
   <section id="color" class="guide-section">
     <div class="guide-section-head">
       <span class="guide-num">03</span>
-      <h2>Color &amp; themes</h2>
+      <h2>Color and themes</h2>
     </div>
     <p>
-      Components never reference raw hex values. They read semantic tokens bound
-      via CSS <code>light-dark()</code> with a <code>prefers-color-scheme</code>{" "}
-      fallback. Switch the header theme and mode controls to inspect every
-      swatch below live.
+      Components read semantic CSS tokens bound through <code>light-dark()</code>{" "}
+      with a <code>prefers-color-scheme</code> fallback, so switching themes
+      never requires overriding component styles. Open the Config menu in the
+      header to test every swatch below live.
     </p>
 
     <div class="sys-color-groups">
@@ -261,219 +295,74 @@ import '@polyzero/ui';
     </div>
 
     <p class="sys-p-mt">
-      Four themes ship out of the box, each supporting light and dark mode on{" "}
-      <code>&lt;html&gt;</code> or any scoped subtree:
+      Eight themes ship in <code>tokens.css</code> and can be applied to{" "}
+      <code>&lt;html&gt;</code> or any nested container via{" "}
+      <code>data-px-theme</code> and <code>data-px-mode</code>. Four hardware
+      themes (<code>slate</code>, <code>paper</code>, <code>lcd</code>,{" "}
+      <code>phosphor</code>) sit alongside four material themes (<code>base</code>,{" "}
+      <code>cloud</code>, <code>stone</code>, <code>wood</code>).
     </p>
     <div class="grid-2">
-      <div class="sys-theme-card" data-px-theme="base" data-px-mode="light">
-        <div class="row-between">
-          <strong class="px-display">Base</strong>
-          <span class="px-meta px-muted">light · mono</span>
+      {themeCards.map(([theme, label, mode, note, secondBtn]) => (
+        <div class="sys-theme-card" data-px-theme={theme} data-px-mode={mode}>
+          <div class="row-between">
+            <strong class="sys-theme-name">{label}</strong>
+            <span class="px-meta px-muted">{note}</span>
+          </div>
+          <div class="row">
+            <button
+              type="button"
+              class="px-btn"
+              data-variant="primary"
+              data-size="sm"
+            >
+              Primary
+            </button>
+            <button
+              type="button"
+              class="px-btn"
+              data-variant={secondBtn === "Outline" ? "outline" : "accent"}
+              data-size="sm"
+            >
+              {secondBtn}
+            </button>
+          </div>
         </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="outline"
-            data-size="sm"
-          >
-            Outline
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="base" data-px-mode="dark">
-        <div class="row-between">
-          <strong class="px-display">Base</strong>
-          <span class="px-meta px-muted">dark · mono</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="outline"
-            data-size="sm"
-          >
-            Outline
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="cloud" data-px-mode="light">
-        <div class="row-between">
-          <strong class="px-display">Cloud</strong>
-          <span class="px-meta px-muted">light · sky</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Accent
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="cloud" data-px-mode="dark">
-        <div class="row-between">
-          <strong class="px-display">Cloud</strong>
-          <span class="px-meta px-muted">dark · sky</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Accent
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="stone" data-px-mode="light">
-        <div class="row-between">
-          <strong class="px-display">Stone</strong>
-          <span class="px-meta px-muted">light · moss</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Moss
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="stone" data-px-mode="dark">
-        <div class="row-between">
-          <strong class="px-display">Stone</strong>
-          <span class="px-meta px-muted">dark · moss</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Moss
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="wood" data-px-mode="light">
-        <div class="row-between">
-          <strong class="px-display">Wood</strong>
-          <span class="px-meta px-muted">light · amber</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Amber
-          </button>
-        </div>
-      </div>
-      <div class="sys-theme-card" data-px-theme="wood" data-px-mode="dark">
-        <div class="row-between">
-          <strong class="px-display">Wood</strong>
-          <span class="px-meta px-muted">dark · amber</span>
-        </div>
-        <div class="row">
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="primary"
-            data-size="sm"
-          >
-            Primary
-          </button>
-          <button
-            type="button"
-            class="px-btn"
-            data-variant="accent"
-            data-size="sm"
-          >
-            Amber
-          </button>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 
   <section id="spacing" class="guide-section">
     <div class="guide-section-head">
       <span class="guide-num">04</span>
-      <h2>Spacing &amp; layers</h2>
+      <h2>Layout and spacing</h2>
     </div>
     <p>
-      Spacing follows a 4px inner-padding grid with zero outer gutters. Use{" "}
-      <code>.px-grid</code> (<code>gap: 1px</code> over <code>--px-border</code>
-      ) so adjacent cells share single non-overlapping 1px dividers, keep inner
-      cell padding at <code>12px–16px</code>, and size controls with adaptive{" "}
-      <code>--px-h-sm</code> / <code>--px-h-md</code> / <code>--px-h-lg</code>{" "}
-      tokens plus the integer type ramp (<code>12px / 13px / 14px / 16px</code>
-      ).
+      Spacing follows a 4px inner-padding scale, and interactive controls share
+      three uniform heights (<code>32px</code>, <code>36px</code>, and{" "}
+      <code>44px</code>) so buttons, inputs, selects, and custom elements align
+      on the same row. Border thickness is controlled separately through{" "}
+      <code>data-px-border="1"</code> or <code>data-px-border="2"</code>.
     </p>
+
+    <div class="px-table-wrap guide-table-wrap">
+      <table class="px-table px-table-compact">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          {layoutPrimitives.map(([cls, desc]) => (
+            <tr>
+              <td><code>{cls}</code></td>
+              <td>{desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
     <div class="sys-panel">
       {spaces.map(([tok, val, use]) => (
@@ -489,9 +378,9 @@ import '@polyzero/ui';
     </div>
 
     <p class="sys-p-mt">
-      All stylesheets declare explicit CSS cascade layers in{" "}
-      <code>@polyzero/ui/css</code>. Consumer styles placed outside these layers
-      win automatically without specificity hacks:
+      Stylesheets declare explicit CSS cascade layers inside{" "}
+      <code>@polyzero/ui/css</code> so any unlayered app CSS overrides library
+      defaults cleanly without specificity battles.
     </p>
     <div class="sys-layers">
       <span>pxui.tokens</span>
@@ -505,12 +394,12 @@ import '@polyzero/ui';
   <section id="surfaces" class="guide-section">
     <div class="guide-section-head">
       <span class="guide-num">05</span>
-      <h2>Surfaces &amp; frames</h2>
+      <h2>Surfaces and bezels</h2>
     </div>
     <p>
-      Decorative material rails and RLE pixel SVG modal caps are opt-in
-      utilities. Default components stay neutral and minimal so they fit any
-      layout.
+      Material rails, procedural SVG bezels, and pixel dialog frames are
+      opt-in utilities. Standard components stay flat by default, and you can
+      layer decorative borders only where a panel or modal needs extra emphasis.
     </p>
     <div class="grid-3">
       <div class="px-cloud-panel sys-tile">.px-cloud-panel</div>
@@ -543,29 +432,30 @@ import '@polyzero/ui';
         Preview wood frame
       </button>
     </div>
+    <p class="sys-p-mt">
+      For crisp notched frames at any pixel size, call{" "}
+      <code>pixelGrid.renderBezelSvg(&#123; w, h, notch, cornerTicks &#125;)</code>{" "}
+      to generate an inline SVG using the active theme tokens.
+    </p>
   </section>
 
   <section id="motion" class="guide-section">
     <div class="guide-section-head">
       <span class="guide-num">06</span>
-      <h2>Dither &amp; motion</h2>
+      <h2>Dither and motion</h2>
     </div>
     <p>
-      Dither patterns add subtle texture using pure CSS gradients, with no image
-      assets. Motion stays short (<code>80ms–160ms</code>) so controls feel
-      immediate, and every animation disables under{" "}
-      <code>prefers-reduced-motion: reduce</code>.
+      Ordered 4x4 Bayer dither utilities add texture and backdrop depth using
+      pure CSS gradients with no image files. Transitions stay between{" "}
+      <code>75ms</code> and <code>160ms</code> so controls respond immediately,
+      and both <code>data-px-theme="paper"</code> and{" "}
+      <code>prefers-reduced-motion: reduce</code> disable motion automatically.
     </p>
-    <div class="grid-3">
-      <div data-dither-box class="px-dither-25 sys-dither-tile">
-        .px-dither-25
-      </div>
-      <div data-dither-box class="px-dither-50 sys-dither-tile">
-        .px-dither-50
-      </div>
-      <div data-dither-box class="px-dither-dots sys-dither-tile">
-        .px-dither-dots
-      </div>
+    <div class="grid-2">
+      <div data-dither-box class="px-dither-12 sys-dither-tile">.px-dither-12</div>
+      <div data-dither-box class="px-dither-25 sys-dither-tile">.px-dither-25</div>
+      <div data-dither-box class="px-dither-50 sys-dither-tile">.px-dither-50</div>
+      <div data-dither-box class="px-dither-75 sys-dither-tile">.px-dither-75</div>
     </div>
     <div>
       <button type="button" class="px-btn" data-size="sm" id="replay-dither">
@@ -583,9 +473,9 @@ import '@polyzero/ui';
         </thead>
         <tbody>
           <tr>
-            <td>Button press / hover</td>
-            <td>80ms / 120ms</td>
-            <td>ease</td>
+            <td>Button, checkbox, and nav hover</td>
+            <td>75ms</td>
+            <td>ease-out</td>
           </tr>
           <tr>
             <td>Menus, popovers, selects, combobox</td>
@@ -598,8 +488,8 @@ import '@polyzero/ui';
             <td>cubic-bezier(0.22, 1, 0.36, 1)</td>
           </tr>
           <tr>
-            <td>Dialog / alert-dialog / toast</td>
-            <td>140ms–150ms</td>
+            <td>Dialog, alert dialog, and toast</td>
+            <td>140ms to 150ms</td>
             <td>ease-out / ease-in</td>
           </tr>
           <tr>
@@ -609,8 +499,8 @@ import '@polyzero/ui';
           </tr>
           <tr>
             <td>Bayer mask reveal</td>
-            <td>400ms</td>
-            <td>ease-out</td>
+            <td>140ms</td>
+            <td>steps(4, end)</td>
           </tr>
         </tbody>
       </table>
@@ -623,9 +513,11 @@ import '@polyzero/ui';
       <h2>Interaction states</h2>
     </div>
     <p>
-      Focus uses a <code>2px</code> solid outline in <code>--px-focus</code>{" "}
-      with offset. Validation errors use <code>aria-invalid="true"</code> so
-      styling and accessibility stay coupled.
+      Keyboard focus draws a <code>2px</code> solid outline in{" "}
+      <code>--px-focus</code> with an outward offset so focus rings remain
+      visible against any theme. Validation errors hook onto{" "}
+      <code>aria-invalid="true"</code> so visual state and assistive technology
+      stay in sync.
     </p>
     <div class="grid-2">
       <div class="sys-panel sys-panel-stack">
@@ -651,15 +543,37 @@ import '@polyzero/ui';
     </div>
   </section>
 
-  <section id="architecture" class="guide-section">
+  <section id="feedback" class="guide-section">
     <div class="guide-section-head">
       <span class="guide-num">08</span>
-      <h2>Accessibility &amp; architecture</h2>
+      <h2>Sound and keyboard</h2>
     </div>
     <p>
-      Shadow DOM encapsulates structure and styles, while semantic relationships
-      stay inside a single tree so screen readers never lose references across
-      shadow boundaries.
+      An opt-in Web Audio synthesizer generates short microswitch clicks on{" "}
+      <code>pointerdown</code> and directional detents when turning knobs,
+      dragging faders, or stepping number fields. Enable it globally with{" "}
+      <code>data-px-sound="on"</code> or call the <code>sound</code> helper
+      directly.
+    </p>
+    <p>
+      Any grid container tagged with <code>data-px-nav="grid"</code> supports
+      2D keyboard traversal with Arrow keys or <code>H</code>, <code>J</code>,{" "}
+      <code>K</code>, and <code>L</code> once <code>installGridNav()</code> is
+      attached.
+    </p>
+    <CodeBlock code={soundCode} label="Sound and grid nav" />
+  </section>
+
+  <section id="architecture" class="guide-section">
+    <div class="guide-section-head">
+      <span class="guide-num">09</span>
+      <h2>Accessibility and architecture</h2>
+    </div>
+    <p>
+      Custom elements use Shadow DOM for internal markup and styling while
+      keeping semantic relationships in the same tree so screen readers resolve
+      labels and states reliably. Every exported component and helper is safe to
+      import in Node during SSR.
     </p>
     <div class="px-table-wrap guide-table-wrap">
       <table class="px-table">
@@ -671,7 +585,7 @@ import '@polyzero/ui';
         </thead>
         <tbody>
           <tr>
-            <td>Modals &amp; drawers</td>
+            <td>Modals and drawers</td>
             <td>
               Native <code>&lt;dialog&gt;</code> with{" "}
               <code>overscroll-behavior: contain</code>, <code>closedby</code>{" "}
@@ -682,7 +596,7 @@ import '@polyzero/ui';
             <td>Tabs</td>
             <td>
               Light DOM tabs and panels so <code>aria-labelledby</code> resolves
-              natively; <code>hidden="until-found"</code> with{" "}
+              natively, paired with <code>hidden="until-found"</code> and{" "}
               <code>beforematch</code>.
             </td>
           </tr>
@@ -691,15 +605,23 @@ import '@polyzero/ui';
             <td>
               <code>px-combobox</code>, <code>px-select</code>,{" "}
               <code>px-number-field</code>, and <code>px-switch</code> use{" "}
-              <code>ElementInternals</code>.
+              <code>ElementInternals</code> for native form submission and reset.
+            </td>
+          </tr>
+          <tr>
+            <td>Instrument controls</td>
+            <td>
+              <code>px-knob</code>, <code>px-fader</code>, <code>px-xy-pad</code>,
+              and <code>px-led-matrix</code> expose ARIA roles, pointer capture,
+              wheel support, and keyboard increments.
             </td>
           </tr>
           <tr>
             <td>Keyboard</td>
             <td>
-              Roving <code>tabindex</code> on tabs, toggle groups, and toolbars.
-              Nested popups call <code>stopPropagation()</code> on{" "}
-              <code>Escape</code>.
+              Roving <code>tabindex</code> on tabs, toggle groups, and toolbars,
+              with <code>stopPropagation()</code> on <code>Escape</code> inside
+              nested popups.
             </td>
           </tr>
           <tr>
@@ -716,10 +638,16 @@ import '@polyzero/ui';
 
   <section id="setup" class="guide-section">
     <div class="guide-section-head">
-      <span class="guide-num">09</span>
-      <h2>Setup &amp; component map</h2>
+      <span class="guide-num">10</span>
+      <h2>Setup and component map</h2>
     </div>
+    <p>
+      Import the stylesheet and register all Web Components once at your app
+      entrypoint, then configure theme, mode, border width, and sound via HTML
+      data attributes.
+    </p>
     <CodeBlock code={setupCode} label="Entrypoint" />
+    <CodeBlock code={htmlAttrsCode} label="HTML attributes" />
 
     <div class="sys-map-grid">
       {CATEGORIES.map((category) => {
@@ -740,10 +668,6 @@ import '@polyzero/ui';
       })}
     </div>
   </section>
-
-  <p class="sys-closing">
-    In the end, this is all just a guide, treat it as one, not a strict rule.
-  </p>
 
   <px-dialog id="sys-dlg-cloud" frame="cloud" label="Cloud frame preview">
     <span slot="title">Cloud frame</span>
@@ -798,10 +722,6 @@ import '@polyzero/ui';
 </GuideLayout>
 
 <style>
-  .sys-row-mt {
-    margin-top: 8px;
-  }
-
   .sys-p-mt {
     margin-top: 6px;
   }
@@ -816,6 +736,8 @@ import '@polyzero/ui';
 
   .sys-sample-heading {
     margin: 4px 0 8px;
+    font-family: var(--px-font-meta);
+    font-weight: 400;
     font-size: 1.3rem;
   }
 
@@ -848,7 +770,7 @@ import '@polyzero/ui';
 
   .sys-note {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     padding: 18px;
     display: grid;
     gap: 6px;
@@ -856,7 +778,8 @@ import '@polyzero/ui';
 
   .sys-note strong {
     font-family: var(--px-font-meta);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
+    font-weight: 400;
   }
 
   .sys-note p {
@@ -865,34 +788,9 @@ import '@polyzero/ui';
     color: var(--px-fg-muted);
   }
 
-  .sys-dodont {
-    padding: 16px 18px;
-    background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
-    border-inline-start: 4px solid var(--px-success);
-    font-size: 0.84rem;
-  }
-
-  .sys-dodont[data-kind="dont"] {
-    border-inline-start-color: var(--px-danger);
-  }
-
-  .sys-dodont-label {
-    font-family: var(--px-font-meta);
-    font-size: 0.72rem;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .sys-dodont p {
-    margin: 0;
-    color: var(--px-fg-muted);
-  }
-
   .sys-specimen-card {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     padding: 24px;
   }
 
@@ -908,8 +806,7 @@ import '@polyzero/ui';
 
   .sys-subhead {
     font-family: var(--px-font-meta);
-    font-size: 0.74rem;
-    font-weight: 700;
+    font-size: 0.78rem;
     color: var(--px-fg);
   }
 
@@ -921,7 +818,7 @@ import '@polyzero/ui';
 
   .sys-swatch {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     padding: 8px;
     display: grid;
     gap: 6px;
@@ -930,21 +827,27 @@ import '@polyzero/ui';
 
   .sys-swatch-fill {
     height: 36px;
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .sys-theme-card {
     padding: 18px;
     background-color: var(--px-bg);
     color: var(--px-fg);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     display: grid;
     gap: 12px;
   }
 
+  .sys-theme-name {
+    font-family: var(--px-font-meta);
+    font-weight: 400;
+    font-size: 0.94rem;
+  }
+
   .sys-panel {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     padding: 18px;
   }
 
@@ -984,27 +887,27 @@ import '@polyzero/ui';
 
   .sys-layers span {
     font-family: var(--px-font-meta);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     padding: 6px 10px;
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .sys-tile {
     padding: 22px;
     font-family: var(--px-font-meta);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     text-align: center;
   }
 
   .sys-dither-tile {
     height: 72px;
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     display: grid;
     place-items: center;
     font-family: var(--px-font-meta);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
   }
 
   .sys-map-grid {
@@ -1015,7 +918,7 @@ import '@polyzero/ui';
 
   .sys-map-card {
     background-color: var(--px-surface);
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
     padding: 16px;
     display: grid;
     gap: 12px;
@@ -1030,8 +933,8 @@ import '@polyzero/ui';
 
   .sys-map-links a {
     font-family: var(--px-font-meta);
-    font-size: 0.7rem;
-    padding: 3px 8px;
+    font-size: 0.72rem;
+    padding: 4px 8px;
     background-color: var(--px-surface-2);
     color: var(--px-fg);
     text-decoration: none;
@@ -1040,13 +943,5 @@ import '@polyzero/ui';
   .sys-map-links a:hover {
     background-color: var(--px-accent);
     color: var(--px-accent-fg);
-  }
-
-  .sys-closing {
-    margin: 0;
-    padding-top: 24px;
-    border-top: 1px solid var(--px-border);
-    color: var(--px-fg-muted);
-    font-size: 0.9rem;
   }
 </style>

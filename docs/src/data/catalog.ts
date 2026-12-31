@@ -17,6 +17,7 @@ export interface DocItem {
 }
 
 export const CATEGORIES = [
+  "Workbench & Instruments",
   "Primitives & Forms",
   "Overlays",
   "Disclosure & Navigation",
@@ -1205,6 +1206,330 @@ pxToast({
     api: [
       [".px-dither-25/50/75/dots", "class", "Pure-CSS dither patterns."],
       [".px-dither-in", "class", "Bayer mask reveal animation."],
+      [".px-dither-backdrop", "class", "Ordered 50% Bayer overlay screen."],
+      [".px-dither-shadow", "class", "Offset 1-bit dithered drop shadow."],
+    ],
+  },
+  {
+    slug: "split",
+    title: "Split Pane",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Resizable 1px hairline tiling pane with pointer and keyboard resize.",
+    examples: [
+      {
+        title: "Horizontal Hairline Split",
+        defaultOpen: true,
+        preview: `<div style="height: 200px;">
+  <px-split ratio="38" min="20" max="80">
+    <div slot="start" class="px-pane">
+      <div class="px-pane-header"><span>Rack A</span><span class="px-muted">38%</span></div>
+      <div class="px-pane-body">Drag the 1px center divider or focus it and press arrow keys. Double-click to reset.</div>
+    </div>
+    <div slot="end" class="px-pane">
+      <div class="px-pane-header"><span>Inspector</span><span class="px-muted">62%</span></div>
+      <div class="px-pane-body">Child borders collapse automatically against the hairline seam.</div>
+    </div>
+  </px-split>
+</div>`,
+        code: `<px-split ratio="38" min="20" max="80">
+  <div slot="start" class="px-pane">...</div>
+  <div slot="end" class="px-pane">...</div>
+</px-split>`,
+      },
+    ],
+    api: [
+      ["ratio", "attr/prop", "Initial split percentage (default 34)."],
+      ["orientation", "attr", "horizontal (default) | vertical"],
+      ["min / max", "attr", "Clamp bounds in percent (default 18 / 82)."],
+      ["px-resize", "event", "Fires with { ratio } when resized."],
+    ],
+  },
+  {
+    slug: "command",
+    title: "Command Palette",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Keyboard-first command bar modal with instant filter and Bayer backdrop.",
+    examples: [
+      {
+        title: "Trigger Command Palette",
+        defaultOpen: true,
+        preview: `<div class="row">
+  <button type="button" class="px-btn" data-variant="primary" data-open="ex-command">Open Palette</button>
+  <span class="px-meta px-muted">Or press Ctrl+K anywhere on this site.</span>
+</div>
+<px-command id="ex-command" placeholder="Run an action...">
+  <button type="button" data-value="build" data-group="Task" data-shortcut="B">Run production build</button>
+  <button type="button" data-value="clear" data-group="Log" data-shortcut="C">Clear telemetry stream</button>
+  <button type="button" data-value="reset" data-group="Rack" data-shortcut="R">Reset all dials</button>
+</px-command>`,
+        code: `<px-command hotkey placeholder="Type a command...">
+  <button type="button" data-value="build" data-group="Task" data-shortcut="B">Run build</button>
+</px-command>`,
+      },
+    ],
+    api: [
+      ["hotkey", "attr", "Binds global Ctrl+K / Cmd+K toggle."],
+      ["showModal() / close()", "method", "Opens or closes the palette."],
+      ["px-select", "event", "Fires with { value, label, group }."],
+    ],
+  },
+  {
+    slug: "knob",
+    title: "Rotary Knob",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Form-associated stepped pixel SVG rotary encoder with drag, wheel, and keyboard input.",
+    examples: [
+      {
+        title: "Hardware Dials",
+        defaultOpen: true,
+        preview: `<div class="px-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 360px;">
+  <div style="display: grid; place-items: center; padding: 14px 8px;">
+    <px-knob label="Gain" min="-24" max="12" value="-3" step="1" unit="dB"></px-knob>
+  </div>
+  <div style="display: grid; place-items: center; padding: 14px 8px;">
+    <px-knob label="Cutoff" min="80" max="16000" value="4200" step="100" unit="Hz"></px-knob>
+  </div>
+  <div style="display: grid; place-items: center; padding: 14px 8px;">
+    <px-knob label="Mix" min="0" max="100" value="65" step="5" unit="%"></px-knob>
+  </div>
+</div>`,
+        code: `<px-knob label="Gain" min="-24" max="12" value="-3" step="1" unit="dB"></px-knob>`,
+      },
+    ],
+    api: [
+      ["min / max / step / value", "attr/prop", "Numeric bounds and step increment."],
+      ["unit / label", "attr", "Unit suffix and caption above dial."],
+      ["px-change", "event", "Fires with { value } on drag, wheel, or key step."],
+    ],
+  },
+  {
+    slug: "fader",
+    title: "Vertical Fader",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Form-associated vertical pixel-grid mixer fader with integer tick rail and notched cap.",
+    examples: [
+      {
+        title: "Channel Strip Faders",
+        defaultOpen: true,
+        preview: `<div class="px-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 320px;">
+  <div style="display: grid; place-items: center; padding: 12px 8px;">
+    <px-fader label="CH 1" min="-48" max="6" value="-6" step="1" unit="dB"></px-fader>
+  </div>
+  <div style="display: grid; place-items: center; padding: 12px 8px;">
+    <px-fader label="CH 2" min="-48" max="6" value="-12" step="1" unit="dB"></px-fader>
+  </div>
+  <div style="display: grid; place-items: center; padding: 12px 8px;">
+    <px-fader label="MAIN" min="-48" max="6" value="0" step="1" unit="dB"></px-fader>
+  </div>
+</div>`,
+        code: `<px-fader label="MAIN" min="-48" max="6" value="0" step="1" unit="dB"></px-fader>`,
+      },
+    ],
+    api: [
+      ["min / max / step / value", "attr/prop", "Numeric bounds and quantized step."],
+      ["unit / label", "attr", "Unit suffix and channel caption."],
+      ["px-change", "event", "Fires with { value } on drag, wheel, or keyboard step."],
+    ],
+  },
+  {
+    slug: "xy-pad",
+    title: "XY Vector Pad",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "2D integer pixel-grid controller with live crosshair, notched reticle, and Arrow/HJKL navigation.",
+    examples: [
+      {
+        title: "Filter Cutoff & Resonance",
+        defaultOpen: true,
+        preview: `<px-xy-pad label-x="CUT" label-y="RES" x="62" y="38" min-x="0" max-x="100" min-y="0" max-y="100" step="2"></px-xy-pad>`,
+        code: `<px-xy-pad label-x="CUT" label-y="RES" x="62" y="38" step="2"></px-xy-pad>`,
+      },
+    ],
+    api: [
+      ["x / y", "attr/prop", "Current 2D coordinates."],
+      ["min-x / max-x / min-y / max-y", "attr", "Axis bounds (default 0..100)."],
+      ["px-change", "event", "Fires with { x, y } on drag or Arrow/HJKL step."],
+    ],
+  },
+  {
+    slug: "sparkline",
+    title: "Pixel Sparkline",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Quantized pixel-lattice waveform and metric plot with Bresenham line, bar, and Bayer-dither area modes.",
+    examples: [
+      {
+        title: "Dither Area & Discrete Bars",
+        defaultOpen: true,
+        preview: `<div style="display: grid; gap: 12px; max-width: 380px;">
+  <px-sparkline label="DSP LOAD" unit="%" mode="area" cols="48" rows="16" min="0" max="100" values="18,24,22,35,44,41,58,64,52,61,70,66,54,48,56,62"></px-sparkline>
+  <px-sparkline label="SPECTRUM" unit="dB" mode="bar" cols="32" rows="12" min="0" max="100" values="20,45,78,92,84,66,52,70,88,60,40,28,36,54,42,22"></px-sparkline>
+</div>`,
+        code: `<px-sparkline label="DSP LOAD" unit="%" mode="area" values="18,24,35,58,64,52,70"></px-sparkline>`,
+      },
+    ],
+    api: [
+      ["values", "attr", "Comma or space separated numeric samples."],
+      ["mode", "attr", "area (default) | line | bar."],
+      ["push(val)", "method", "Appends a live sample and shifts the window."],
+    ],
+  },
+  {
+    slug: "led-matrix",
+    title: "LED Matrix",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Interactive pixel-grid dot matrix and step-sequencer pad aligned strictly to --px-unit.",
+    examples: [
+      {
+        title: "Interactive 8×4 Step Pattern",
+        defaultOpen: true,
+        preview: `<px-led-matrix cols="8" rows="4" cell-size="5" interactive active-col="2" pattern="10001000001000101010101001010010"></px-led-matrix>`,
+        code: `<px-led-matrix cols="8" rows="4" interactive pattern="10001000001000101010101001010010"></px-led-matrix>`,
+      },
+    ],
+    api: [
+      ["cols / rows / cell-size", "attr", "Grid dimensions and cell size in --px-unit multiples."],
+      ["interactive / active-col", "attr", "Enables click-drag painting and playhead highlight."],
+      ["px-change", "event", "Fires with { col, row, active, pattern }."],
+    ],
+  },
+  {
+    slug: "meter-bar",
+    title: "Segmented Meter",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "Discrete LED/VU segmented bar graph with warning, hot, and peak-hold zones.",
+    examples: [
+      {
+        title: "Stereo Output Levels",
+        defaultOpen: true,
+        preview: `<div style="display: grid; gap: 10px; max-width: 420px;">
+  <px-meter-bar label="CH-L" value="64" peak="82" segments="24" unit="%"></px-meter-bar>
+  <px-meter-bar label="CH-R" value="88" peak="96" segments="24" unit="%"></px-meter-bar>
+</div>`,
+        code: `<px-meter-bar label="CH-L" value="64" peak="82" segments="24" unit="%"></px-meter-bar>`,
+      },
+    ],
+    api: [
+      ["value / peak / max", "attr/prop", "Current level, peak-hold marker, and ceiling."],
+      ["segments", "attr", "Discrete segment count (4–48, default 20)."],
+      ["warn / hot", "attr", "Warning and hot threshold percentages (70 / 90)."],
+    ],
+  },
+  {
+    slug: "log-view",
+    title: "Log View",
+    category: "Workbench & Instruments",
+    kind: "Web Component",
+    summary: "High-density hairline event inspector with level filtering and live search.",
+    examples: [
+      {
+        title: "Telemetry Stream",
+        defaultOpen: true,
+        preview: `<div style="height: 200px;">
+  <px-log-view>
+    <template data-log data-time="16:04:01" data-level="info" data-tag="dsp">Audio graph initialized at 48kHz / 24-bit</template>
+    <template data-log data-time="16:04:02" data-level="warn" data-tag="buf">Buffer headroom dropped to 128 samples</template>
+    <template data-log data-time="16:04:04" data-level="err" data-tag="io">Clock sync drift exceeded 0.4ms threshold</template>
+  </px-log-view>
+</div>`,
+        code: `<px-log-view>
+  <template data-log data-time="16:04:01" data-level="info" data-tag="dsp">Audio graph ready</template>
+</px-log-view>`,
+      },
+    ],
+    api: [
+      ["push({ time, level, tag, message })", "method", "Appends a live log entry."],
+      ["clear()", "method", "Empties the log stream."],
+    ],
+  },
+  {
+    slug: "hairline-grid",
+    title: "Hairline Grid & Shell",
+    category: "Workbench & Instruments",
+    kind: "CSS Primitive",
+    summary: "Edge-to-edge tiled grid primitives (.px-shell, .px-grid-flush, .px-pane, .px-bar, .px-status-bar) locked to --px-unit.",
+    examples: [
+      {
+        title: "Edge-to-Edge Tiled Layout",
+        defaultOpen: true,
+        preview: `<div class="px-pane" style="max-width: 560px;">
+  <div class="px-pane-header">
+    <span>Workspace Shell</span>
+    <span class="px-muted">3 cols · flush</span>
+  </div>
+  <div class="px-grid-flush" data-cols="3">
+    <div class="px-cell" data-pad="sm">
+      <div class="px-meta px-muted">CPU</div>
+      <strong class="px-display">24%</strong>
+    </div>
+    <div class="px-cell" data-pad="sm">
+      <div class="px-meta px-muted">MEM</div>
+      <strong class="px-display">4.2G</strong>
+    </div>
+    <div class="px-cell" data-pad="sm">
+      <div class="px-meta px-muted">LAT</div>
+      <strong class="px-display">1.8ms</strong>
+    </div>
+  </div>
+  <div class="px-status-bar" style="border: 0; border-top: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border);">
+    <span class="px-status-item" data-tone="accent">ONLINE</span>
+    <span class="px-status-item" data-push>PIXEL-LOCKED</span>
+  </div>
+</div>`,
+        code: `<div class="px-shell">
+  <div class="px-bar"><span>App Header</span><span>v1.0</span></div>
+  <div class="px-grid-flush" data-cols="3">
+    <div class="px-cell">Pane A</div>
+    <div class="px-cell">Pane B</div>
+    <div class="px-cell">Pane C</div>
+  </div>
+  <div class="px-status-bar">
+    <span class="px-status-item" data-tone="accent">READY</span>
+  </div>
+</div>`,
+      },
+    ],
+    api: [
+      [".px-shell", "class", "Full-height outer hairline rail container."],
+      [".px-grid / .px-grid-flush", "class", "Zero-double-border hairline grid; supports data-cols=\"2|3|4\"."],
+      [".px-stack-flush / .px-bar / .px-cell", "class", "Composable vertical seams, flush bars, and padded grid cells."],
+      ["data-px-unit", "attr", "1 | 2 | 3 | 4 — sets global --px-unit and border width --px-bw."],
+    ],
+  },
+  {
+    slug: "tactile",
+    title: "Tactile Audio & Grid Nav",
+    category: "Workbench & Instruments",
+    kind: "Foundation",
+    summary: "Zero-dependency Web Audio micro-clicks (data-px-sound) and spatial keyboard navigation (data-px-nav=\"grid\").",
+    examples: [
+      {
+        title: "Spatial Grid Navigation (Arrows or H/J/K/L)",
+        defaultOpen: true,
+        preview: `<div class="px-grid" data-px-nav="grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 420px;">
+  <button type="button" class="px-btn" data-variant="ghost">A1</button>
+  <button type="button" class="px-btn" data-variant="ghost">A2</button>
+  <button type="button" class="px-btn" data-variant="ghost">A3</button>
+  <button type="button" class="px-btn" data-variant="ghost">A4</button>
+  <button type="button" class="px-btn" data-variant="ghost">B1</button>
+  <button type="button" class="px-btn" data-variant="ghost">B2</button>
+  <button type="button" class="px-btn" data-variant="ghost">B3</button>
+  <button type="button" class="px-btn" data-variant="ghost">B4</button>
+</div>`,
+        code: `<html data-px-sound="on">
+  <div class="px-grid" data-px-nav="grid">...</div>
+</html>`,
+      },
+    ],
+    api: [
+      ["data-px-sound=\"on\"", "attr", "Enables procedural Web Audio feedback on <html>."],
+      ["data-px-nav=\"grid\"", "attr", "Enables Arrow + HJKL spatial focus traversal inside any grid."],
     ],
   },
 ];

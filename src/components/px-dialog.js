@@ -27,7 +27,7 @@ const TEMPLATE_HTML = `
       --_px-focus: var(--px-focus, #4ca7d8);
       --_px-backdrop: var(--px-backdrop, rgba(20, 35, 46, 0.42));
       --_px-font-display: var(--px-font-display, 'Silkscreen', ui-monospace, monospace);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
       display: contents;
     }
 
@@ -42,7 +42,7 @@ const TEMPLATE_HTML = `
       max-height: calc(100dvh - 2rem);
       width: 100%;
       overflow: hidden;
-      font-family: var(--_px-font-mono);
+      font-family: var(--_px-font-body);
     }
 
     :host([size="sm"]) dialog:modal { --_dialog-w: 26rem; }
@@ -58,13 +58,23 @@ const TEMPLATE_HTML = `
       }
     }
 
-    dialog[open] { display: flex; flex-direction: column; animation: dialog-in 150ms ease-out; }
-    dialog[data-closing] { animation: dialog-out 150ms ease-in forwards; }
-    dialog::backdrop { background-color: var(--_px-backdrop); overflow: hidden; overscroll-behavior: contain; }
-    dialog[open]::backdrop { animation: backdrop-in 150ms ease-out; }
-    dialog[data-closing]::backdrop { animation: backdrop-out 150ms ease-in forwards; }
+    dialog[open] { display: flex; flex-direction: column; animation: dialog-in var(--px-motion-md, 140ms) steps(4, end); }
+    dialog[data-closing] { animation: dialog-out var(--px-motion-md, 140ms) steps(4, end) forwards; }
+    dialog::backdrop {
+      background-color: var(--_px-backdrop);
+      background-image: repeating-conic-gradient(var(--px-dither-color, rgba(0, 0, 0, 0.16)) 0% 25%, transparent 0% 50%);
+      background-size: 4px 4px;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog[open]::backdrop { animation: backdrop-in var(--px-motion-md, 140ms) steps(3, end); }
+    dialog[data-closing]::backdrop { animation: backdrop-out var(--px-motion-md, 140ms) steps(3, end) forwards; }
 
-    @keyframes dialog-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes dialog-in {
+      0% { opacity: 0; transform: translateY(8px); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM0,2h1v1H0zM2,2h1v1H2z' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM0,2h1v1H0zM2,2h1v1H2z' fill='%23000'/%3E%3C/svg%3E"); }
+      50% { opacity: 0.75; transform: translateY(4px); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM1,1h1v1H1zM3,1h1v1H3zM0,2h1v1H0zM2,2h1v1H2zM1,3h1v1H1zM3,3h1v1H3z' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM1,1h1v1H1zM3,1h1v1H3zM0,2h1v1H0zM2,2h1v1H2zM1,3h1v1H1zM3,3h1v1H3z' fill='%23000'/%3E%3C/svg%3E"); }
+      100% { opacity: 1; transform: translateY(0); -webkit-mask-image: none; mask-image: none; }
+    }
     @keyframes dialog-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
     @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
     @keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
@@ -86,7 +96,7 @@ const TEMPLATE_HTML = `
       overflow: hidden;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
-      border: 2px solid var(--_px-border);
+      border: var(--px-bw, 1px) solid var(--_px-border);
     }
 
     :host([frame="cloud"]) .face {

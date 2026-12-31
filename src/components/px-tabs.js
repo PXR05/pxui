@@ -19,6 +19,8 @@ const TEMPLATE_HTML = `
     .root {
       display: flex;
       flex-direction: column;
+      height: 100%;
+      min-height: 0;
     }
 
     :host([orientation="vertical"]) .root {
@@ -27,19 +29,25 @@ const TEMPLATE_HTML = `
     }
 
     .tablist {
+      flex-shrink: 0;
       display: flex;
       flex-wrap: nowrap;
       align-items: stretch;
+      min-height: var(--px-h-md, 36px);
+      height: var(--px-h-md, 36px);
       overflow-x: auto;
       gap: 0;
       background-color: var(--_px-surface-slot);
-      border-bottom: 1px solid var(--px-border, #d0dde5);
+      border-bottom: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border, #d0dde5);
       padding: 0;
       scrollbar-width: thin;
+      box-sizing: border-box;
     }
     :host([orientation="vertical"]) .tablist {
       border-bottom: 0;
-      border-inline-end: 1px solid var(--px-border, #d0dde5);
+      border-inline-end: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border, #d0dde5);
+      height: auto;
+      min-height: 0;
     }
 
     :host([orientation="vertical"]) .tablist {
@@ -52,21 +60,25 @@ const TEMPLATE_HTML = `
     ::slotted([slot="tab"]) {
       position: relative;
       flex: none;
+      display: inline-flex;
+      align-items: center;
       appearance: none;
       font: inherit;
       font-family: var(--_px-font-meta);
       font-size: var(--px-text-xs, 12px);
       font-weight: 400;
+      line-height: 1;
       color: var(--_px-fg-muted);
       background-color: transparent;
       border: 0;
-      border-inline-end: 1px solid var(--px-border, #d0dde5);
-      border-bottom: 2px solid transparent;
-      padding: 10px 16px;
+      border-inline-end: var(--px-bw, var(--px-unit, 2px)) solid var(--px-border, #d0dde5);
+      border-bottom: var(--px-bw, var(--px-unit, 2px)) solid transparent;
+      padding: 0 14px;
+      height: 100%;
       cursor: pointer;
       white-space: nowrap;
       margin: 0;
-      transition: background-color 140ms ease, color 140ms ease;
+      transition: background-color var(--px-motion-fast, 90ms) steps(2, end), color var(--px-motion-fast, 90ms) steps(2, end);
     }
 
     ::slotted([slot="tab"]:hover) {
@@ -101,6 +113,7 @@ const TEMPLATE_HTML = `
 
     .panels {
       flex: 1;
+      min-height: 0;
       display: grid;
       background-color: var(--_px-surface);
       color: var(--_px-fg);
@@ -109,6 +122,8 @@ const TEMPLATE_HTML = `
     ::slotted([slot="panel"]) {
       grid-area: 1 / 1;
       min-width: 0;
+      min-height: 0;
+      height: 100%;
     }
 
     ::slotted([slot="panel"]:not([hidden])) {

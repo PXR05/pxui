@@ -402,3 +402,68 @@ export const STONE_BOT_RECTS = _stoneBot.body;
 export const STONE_BOT_RUNES = _stoneBot.runes;
 export const WOOD_TOP_RECTS = buildWoodTop();
 export const WOOD_BOT_RECTS = buildWoodBot();
+
+/**
+ * Procedural pixel-stepped hardware bezel generator.
+ * Uses CSS custom properties by default so the output adapts to light/dark themes.
+ */
+export function buildBezelFrame({
+  w = 64,
+  h = 32,
+  notch = 2,
+  stroke = 'var(--px-border-strong, #5eaee6)',
+  fill = 'var(--px-surface, #10141c)',
+  accent = 'var(--px-accent, #5eaee6)',
+  cornerTicks = true
+} = {}) {
+  const grid = makeGrid(h, w);
+  const n = Math.max(0, Math.min(notch, Math.floor(Math.min(w, h) / 4)));
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const cutTL = x + y < n;
+      const cutTR = (w - 1 - x) + y < n;
+      const cutBL = x + (h - 1 - y) < n;
+      const cutBR = (w - 1 - x) + (h - 1 - y) < n;
+      if (cutTL || cutTR || cutBL || cutBR) continue;
+
+      const onEdge =
+        x === 0 ||
+        x === w - 1 ||
+        y === 0 ||
+        y === h - 1 ||
+        x + y === n ||
+        (w - 1 - x) + y === n ||
+        x + (h - 1 - y) === n ||
+        (w - 1 - x) + (h - 1 - y) === n;
+
+      grid[y][x] = onEdge ? stroke : fill;
+    }
+  }
+
+  if (cornerTicks && w >= 12 && h >= 12) {
+    const o = Math.max(2, n);
+    plotPts(
+      grid,
+      [
+        [o, o], [o + 1, o], [o, o + 1],
+        [w - 1 - o, o], [w - 2 - o, o], [w - 1 - o, o + 1],
+        [o, h - 1 - o], [o + 1, h - 1 - o], [o, h - 2 - o],
+        [w - 1 - o, h - 1 - o], [w - 2 - o, h - 1 - o], [w - 1 - o, h - 2 - o]
+      ],
+      accent
+    );
+  }
+
+  return rle(grid);
+}
+
+export function renderBezelSvg(options = {}) {
+  const { w = 64, h = 32, stretch = false, className = 'px-bezel-svg' } = options;
+  const rects = buildBezelFrame(options);
+  return renderPixelSvg({ w, h, rects, stretch, className });
+}
+
+export function svgToDataUri(svg) {
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}

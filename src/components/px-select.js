@@ -14,11 +14,11 @@ const TEMPLATE_HTML = `
       --_px-accent-fg: var(--px-accent-fg, #0e1e29);
       --_px-border: var(--px-border, #d0dde5);
       --_px-focus: var(--px-focus, #4ca7d8);
-      --_px-font-mono: var(--px-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+      --_px-font-body: var(--px-font-body, 'Space Grotesk', system-ui, sans-serif);
       --_px-font-meta: var(--px-font-meta, 'Space Mono', ui-monospace, monospace);
       display: block;
       position: relative;
-      font-family: var(--_px-font-mono);
+      font-family: var(--_px-font-body);
     }
 
     :host([disabled]) { opacity: 0.55; pointer-events: none; }
@@ -36,7 +36,7 @@ const TEMPLATE_HTML = `
       gap: 4px;
       background-color: var(--_px-input);
       color: var(--_px-fg);
-      border: 1px solid var(--_px-border);
+      border: var(--px-bw, 1px) solid var(--_px-border);
       cursor: pointer;
       text-align: left;
     }
@@ -76,7 +76,7 @@ const TEMPLATE_HTML = `
       max-height: 220px;
       overflow-y: auto;
       background-color: var(--_px-surface);
-      border: 2px solid var(--_px-border);
+      border: var(--px-bw, 1px) solid var(--_px-border);
     }
 
     .listbox[hidden] { display: none; }

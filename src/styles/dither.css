@@ -6,7 +6,7 @@
   }
 
   .px-dither-25 {
-    --_d: var(--px-dither-size, 4px);
+    --_d: var(--px-dither-size, calc(var(--px-unit, 2px) * 2));
     background-image:
       linear-gradient(45deg, var(--px-dither-color) 25%, transparent 25%),
       linear-gradient(-45deg, transparent 75%, var(--px-dither-color) 75%);
@@ -15,7 +15,7 @@
   }
 
   .px-dither-50 {
-    --_d: var(--px-dither-size, 4px);
+    --_d: var(--px-dither-size, calc(var(--px-unit, 2px) * 2));
     background-image:
       linear-gradient(45deg, var(--px-dither-color) 25%, transparent 25%),
       linear-gradient(-45deg, var(--px-dither-color) 25%, transparent 25%),
@@ -26,7 +26,7 @@
   }
 
   .px-dither-75 {
-    --_d: var(--px-dither-size, 4px);
+    --_d: var(--px-dither-size, calc(var(--px-unit, 2px) * 2));
     background-image: conic-gradient(
       var(--px-dither-color) 90deg,
       transparent 90deg 180deg,
@@ -37,8 +37,8 @@
   }
 
   .px-dither-dots {
-    --_d: var(--px-dither-size, 8px);
-    background-image: radial-gradient(var(--px-dither-color) 1px, transparent 1px);
+    --_d: var(--px-dither-size, calc(var(--px-unit, 2px) * 4));
+    background-image: radial-gradient(var(--px-dither-color) calc(var(--px-unit, 2px) * 0.5), transparent calc(var(--px-unit, 2px) * 0.5));
     background-size: var(--_d) var(--_d);
   }
 
@@ -95,14 +95,72 @@
     50% { opacity: 1; }
   }
 
-  .px-dither-in { animation: px-dither-in 0.4s ease-out both; }
-  .px-float { animation: px-float 6.5s ease-in-out infinite; }
+  .px-dither-in { animation: px-dither-in var(--px-motion-md, 140ms) steps(4, end) both; }
+  .px-dither-out { animation: px-dither-out var(--px-motion-md, 140ms) steps(4, end) forwards; }
+  .px-float { animation: px-float 6.5s steps(6, end) infinite; }
   .px-float:is(:hover, :focus-within) { animation-play-state: paused; }
-  .px-rune-glow { animation: px-rune-glow 3.8s ease-in-out infinite; }
+  .px-rune-glow { animation: px-rune-glow 3.8s steps(4, end) infinite; }
   .px-pulse { animation: px-pulse 0.9s steps(2, end) infinite; }
+
+  @keyframes px-dither-out {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    33% {
+      opacity: 0.8;
+      transform: translateY(2px);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM1,1h1v1H1zM3,1h1v1H3zM0,2h1v1H0zM2,2h1v1H2zM1,3h1v1H1zM3,3h1v1H3z' fill='%23000'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM1,1h1v1H1zM3,1h1v1H3zM0,2h1v1H0zM2,2h1v1H2zM1,3h1v1H1zM3,3h1v1H3z' fill='%23000'/%3E%3C/svg%3E");
+    }
+    66% {
+      opacity: 0.4;
+      transform: translateY(4px);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM0,2h1v1H0zM2,2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0,0h1v1H0zM2,0h1v1H2zM0,2h1v1H0zM2,2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(6px);
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  .px-dither-backdrop {
+    background-color: var(--px-backdrop);
+    background-image: repeating-conic-gradient(var(--px-dither-color) 0% 25%, transparent 0% 50%);
+    background-size: 4px 4px;
+  }
+
+  .px-dither-shadow {
+    position: relative;
+  }
+
+  .px-dither-shadow::after {
+    content: "";
+    position: absolute;
+    inset: 4px -4px -4px 4px;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-conic-gradient(var(--px-border-strong) 0% 25%, transparent 0% 50%);
+    background-size: 4px 4px;
+    opacity: 0.45;
+  }
+
+  .px-scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--px-scanline, rgba(0, 0, 0, 0.06)) 0 1px,
+      transparent 1px 3px
+    );
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .px-dither-in,
+    .px-dither-out,
     .px-float,
     .px-rune-glow,
     .px-pulse,

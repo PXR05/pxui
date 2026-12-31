@@ -32,10 +32,17 @@ const brandMarkSvg = faviconRaw
 ---
 
 <!doctype html>
-<html lang="en" data-px-theme="cloud">
+<html lang="en" data-px-theme="slate" data-px-border="1">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/SpaceGrotesk-Regular.woff2"
+      crossorigin
+    />
     <link
       rel="preload"
       as="font"
@@ -87,12 +94,29 @@ const brandMarkSvg = faviconRaw
     <script is:inline>
       try {
         const t = localStorage.getItem("pxui-theme");
-        if (t === "base" || t === "cloud" || t === "stone" || t === "wood") {
+        if (
+          t === "slate" ||
+          t === "paper" ||
+          t === "lcd" ||
+          t === "phosphor" ||
+          t === "base" ||
+          t === "cloud" ||
+          t === "stone" ||
+          t === "wood"
+        ) {
           document.documentElement.dataset.pxTheme = t;
         }
         const m = localStorage.getItem("pxui-mode");
         if (m === "light" || m === "dark") {
           document.documentElement.dataset.pxMode = m;
+        }
+        const s = localStorage.getItem("pxui-sound");
+        if (s === "on") {
+          document.documentElement.dataset.pxSound = "on";
+        }
+        const b = localStorage.getItem("pxui-border");
+        if (b === "1" || b === "2") {
+          document.documentElement.dataset.pxBorder = b;
         }
       } catch {}
     </script>
@@ -161,6 +185,85 @@ const brandMarkSvg = faviconRaw
       </nav>
     </px-drawer>
 
+    <px-drawer
+      id="site-config-drawer"
+      side="right"
+      size="sm"
+      label="Configuration"
+    >
+      <span slot="title">Config</span>
+      <div class="cfg-stack">
+        <section class="cfg-section">
+          <div class="cfg-label">Theme</div>
+          <div class="px-grid cfg-theme-grid" data-cols="2">
+            {[
+              ["slate", "Slate", "swatch-slate"],
+              ["paper", "Paper", "swatch-paper"],
+              ["lcd", "LCD", "swatch-lcd"],
+              ["phosphor", "Phosphor", "swatch-phosphor"],
+              ["base", "Base", "swatch-base"],
+              ["cloud", "Cloud", "swatch-cloud"],
+              ["stone", "Stone", "swatch-stone"],
+              ["wood", "Wood", "swatch-wood"],
+            ].map(([id, label, swatch]) => (
+              <button type="button" class="cfg-theme-btn" data-cfg-theme={id} aria-pressed="false">
+                <span class={`cfg-swatch ${swatch}`}></span>
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section class="cfg-section">
+          <div class="cfg-label">Mode</div>
+          <div class="px-btn-group cfg-full-group">
+            <button type="button" class="px-btn" data-cfg-mode="light" aria-pressed="false">Light</button>
+            <button type="button" class="px-btn" data-cfg-mode="dark" aria-pressed="false">Dark</button>
+          </div>
+        </section>
+
+        <section class="cfg-section">
+          <div class="cfg-label">Border</div>
+          <div class="px-btn-group cfg-full-group">
+            <button type="button" class="px-btn" data-cfg-border="1" aria-pressed="true">1px</button>
+            <button type="button" class="px-btn" data-cfg-border="2" aria-pressed="false">2px</button>
+          </div>
+        </section>
+
+        <section class="cfg-section">
+          <div class="cfg-label">Sound</div>
+          <px-switch id="cfg-sound-switch">Click sounds</px-switch>
+        </section>
+      </div>
+    </px-drawer>
+
+    <px-command
+      id="global-command"
+      hotkey
+      placeholder="Jump to component, switch substrate, toggle audio..."
+    >
+      <button type="button" data-value="theme:slate" data-group="Substrate">Theme: Slate (Studio Rack)</button>
+      <button type="button" data-value="theme:paper" data-group="Substrate">Theme: Paper (E-Ink)</button>
+      <button type="button" data-value="theme:lcd" data-group="Substrate">Theme: LCD (Matrix)</button>
+      <button type="button" data-value="theme:phosphor" data-group="Substrate">Theme: Phosphor (CRT)</button>
+      <button type="button" data-value="theme:base" data-group="Material">Theme: Base</button>
+      <button type="button" data-value="theme:cloud" data-group="Material">Theme: Cloud</button>
+      <button type="button" data-value="theme:stone" data-group="Material">Theme: Stone</button>
+      <button type="button" data-value="theme:wood" data-group="Material">Theme: Wood</button>
+      <button type="button" data-value="action:mode" data-group="Display">Toggle light / dark mode</button>
+      <button type="button" data-value="action:border" data-group="Display">Toggle border width (1px / 2px)</button>
+      <button type="button" data-value="action:sound" data-group="Audio">Toggle tactile Web Audio SFX</button>
+      <button type="button" data-value="nav:/" data-group="Page">Home workbench</button>
+      <button type="button" data-value="nav:/components" data-group="Page">All components</button>
+      <button type="button" data-value="nav:/system" data-group="Page">Design system</button>
+      <button type="button" data-value="nav:/docs" data-group="Page">Install &amp; docs</button>
+      {CATALOG.map((item) => (
+        <button type="button" data-value={`nav:/components/${item.slug}`} data-group={item.category}>
+          {item.title}
+        </button>
+      ))}
+    </px-command>
+
     <slot />
     <script>
       import "../scripts/client.ts";
@@ -220,5 +323,77 @@ const brandMarkSvg = faviconRaw
   .mobile-nav-link[aria-current="page"] {
     background-color: var(--px-surface-2);
     font-weight: 600;
+  }
+
+  .cfg-stack {
+    display: grid;
+    gap: 24px;
+  }
+
+  .cfg-section {
+    display: grid;
+    gap: 10px;
+  }
+
+  .cfg-label {
+    font-family: var(--px-font-meta);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--px-fg-muted);
+    line-height: 1;
+  }
+
+  .cfg-theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cfg-theme-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--px-h-md, 36px);
+    padding: 0 12px;
+    font-family: var(--px-font-meta);
+    font-size: 12px;
+    color: var(--px-fg);
+    background-color: var(--px-surface);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .cfg-theme-btn:hover {
+    background-color: var(--px-surface-2);
+  }
+
+  .cfg-theme-btn[aria-pressed="true"] {
+    background-color: var(--px-accent);
+    color: var(--px-accent-fg);
+    font-weight: 700;
+  }
+
+  .cfg-swatch {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    flex: none;
+  }
+
+  .swatch-slate { background: #38bdf8; border: 1px solid #11151c; }
+  .swatch-paper { background: #f4f1ea; border: 1px solid #111110; }
+  .swatch-lcd { background: #9bc269; border: 1px solid #1c2614; }
+  .swatch-phosphor { background: #ffb000; border: 1px solid #12100b; }
+  .swatch-base { background: #111111; border: 1px solid #888; }
+  .swatch-cloud { background: #3c94c4; }
+  .swatch-stone { background: #5a8257; }
+  .swatch-wood { background: #c98832; }
+
+  .cfg-full-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .cfg-full-group > .px-btn {
+    width: 100%;
   }
 </style>

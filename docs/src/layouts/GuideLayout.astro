@@ -59,42 +59,51 @@ const { title, description, heading, lead, tocTitle, toc } = Astro.props;
   }
 
   .guide-shell {
-    max-width: 1120px;
+    max-width: var(--px-shell-max, 1440px);
     margin: 0 auto;
-    padding: 36px 24px 96px;
+    padding: 0;
+    border-inline: var(--px-bw, 1px) solid var(--px-border);
+    background-color: var(--px-surface);
     display: grid;
-    grid-template-columns: 200px minmax(0, 760px);
-    gap: 56px;
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: 0;
     align-items: start;
+    box-sizing: border-box;
   }
 
   .guide-toc {
     position: sticky;
-    top: 82px;
+    top: 52px;
     display: grid;
-    gap: 4px;
+    gap: 0;
+    border-inline-end: var(--px-bw, 1px) solid var(--px-border);
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .guide-toc-title {
     font-family: var(--px-font-meta);
-    font-size: 0.72rem;
+    font-size: 11px;
     font-weight: 700;
+    line-height: 1;
     color: var(--px-fg);
-    padding: 0 8px 8px;
+    background-color: var(--px-surface-2);
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
+    padding: 12px 20px;
   }
 
   .guide-toc-link {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 8px;
+    padding: 10px 20px;
     font-family: var(--px-font-meta);
-    font-size: 0.72rem;
+    font-size: 12px;
+    line-height: 1.2;
     color: var(--px-fg-muted);
     text-decoration: none;
     transition:
-      color 120ms ease,
-      background-color 120ms ease;
+      color var(--px-motion-fast, 90ms) steps(2, end),
+      background-color var(--px-motion-fast, 90ms) steps(2, end);
   }
 
   .guide-toc-link:hover {
@@ -104,21 +113,24 @@ const { title, description, heading, lead, tocTitle, toc } = Astro.props;
 
   .guide-toc-num {
     opacity: 0.6;
-    font-size: 0.68rem;
+    font-size: 11px;
     flex: none;
+    font-variant-numeric: tabular-nums;
   }
 
   .guide-main {
     display: grid;
-    gap: 64px;
+    gap: 44px;
+    padding: 40px 44px 80px;
     min-width: 0;
+    max-width: 960px;
   }
 
   .guide-intro {
     display: grid;
     gap: 12px;
     padding-bottom: 32px;
-    border-bottom: 1px solid var(--px-border);
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .guide-h1 {
@@ -146,7 +158,7 @@ const { title, description, heading, lead, tocTitle, toc } = Astro.props;
     align-items: baseline;
     gap: 12px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--px-border);
+    border-bottom: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .guide-main :global(.guide-section-head h2) {
@@ -171,7 +183,7 @@ const { title, description, heading, lead, tocTitle, toc } = Astro.props;
   }
 
   .guide-main :global(.guide-table-wrap) {
-    border: 1px solid var(--px-border);
+    border: var(--px-bw, 1px) solid var(--px-border);
   }
 
   .guide-main :global(.guide-section > p) {
